@@ -41,6 +41,9 @@
   .note a{font-weight:600;color:var(--ink);text-decoration:none}
   .note a:hover{text-decoration:underline}
 
+  .out{position:fixed;right:28px;top:20px;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border:1px solid #d5dbe4;border-radius:8px;background:#fff;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
+  .out:hover{background:#f7f8fa}
+  .out svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .sim{position:fixed;right:24px;bottom:24px;display:inline-flex;align-items:center;height:34px;padding:0 14px;border:1px dashed #b5bcc9;border-radius:999px;background:#fff;font-size:12.5px;font-weight:500;color:var(--muted);text-decoration:none}
   .sim:hover{color:var(--ink);border-color:var(--ink)}
   @media (max-width:480px){.card{padding:32px 22px 26px;border-radius:24px}}
@@ -53,11 +56,14 @@
   <p class="lead">Thanks for signing up. We're opening access gradually and will email you at <b id="em">name@company.com</b> within 2 business days when yours is ready.</p>
   <p class="note">Questions? Write to <a href="mailto:hello@cygnos.ai">hello@cygnos.ai</a></p>
 </main>
+<a class="out" href="login.html" id="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Log out</a>
 <a class="sim" href="onboard.html">I'm off the waitlist</a>
 <script>
 /* Waitlist for the mock-up. Shows the email saved on the sign-up screen. */
 (function(){
   try{const e=sessionStorage.getItem("cygnos-email");if(e)document.getElementById("em").textContent=e}catch(_){}
+  /* Log out clears what this tab remembered, then goes back to the sign-in screen. */
+  document.getElementById("out").addEventListener("click",()=>{try{sessionStorage.clear()}catch(_){}});
 })();
 </script>
 </body>
