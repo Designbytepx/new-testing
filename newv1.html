@@ -1825,6 +1825,9 @@
         <a class="nav__item" href="#">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>AI landscape
         </a>
+        <a class="nav__item" href="ai-drill-down.html" target="_top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>AI adoption
+        </a>
         <a class="nav__item" href="sources.html">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>Sources
         </a>
@@ -2820,8 +2823,8 @@ window.CYG_FINDINGS = {
     /* Overview opens in the same page: the sidebar links switch between it and Findings without leaving the preview. */
     (function () {
       var main = document.querySelector('.main'), links = document.querySelectorAll('.side .nav .nav__item'), ovLink = links[0], fLink = links[1];
-      var srcLink = links[4], brLink = links[5];
-      var alLink = links[3], setLink = links[6];
+      var srcLink = links[5], brLink = links[6];
+      var alLink = links[3], setLink = links[7];
       /* Findings is kept ready in a framed copy of findings.html, so opening it from the menu is instant like Score. */
       var ff = null;
       function makeFF() {
