@@ -378,15 +378,27 @@
         <a class="nav__item" href="newv1.html?go=3">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>AI landscape
         </a>
-        <a class="nav__item" href="newv1.html?go=4">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>Sources
+        <a class="nav__item" href="ai-drill-down.html" target="_top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>AI adoption
         </a>
         <a class="nav__item" href="newv1.html?go=5">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>Sources
+        </a>
+        <a class="nav__item" href="newv1.html?go=6">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></svg>Briefs
+        </a>
+        <a class="nav__item" href="employee.html" target="_top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Employees
         </a>
         <a class="nav__item is-section" href="settings.html" aria-current="page" aria-expanded="true">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Settings<svg class="ico nav__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></a>
-        <div class="nav__sub" role="group" aria-label="Settings"><button type="button" class="nav__subitem is-active" data-view="users">Users</button><button type="button" class="nav__subitem" data-view="employees">Employees</button><button type="button" class="nav__subitem" data-view="permissions">Permissions</button></div>
+        <div class="nav__sub" role="group" aria-label="Settings"><button type="button" class="nav__subitem is-active" data-view="users">Users</button><button type="button" class="nav__subitem" data-view="permissions">Permissions</button></div>
+        <a class="nav__item" href="configurations.html" target="_top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Configurations<svg class="ico nav__chev" viewBox="0 0 24 24" aria-hidden="true" style="margin-left:auto;width:16px;height:16px;color:#6b7385"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+        <a class="nav__item" href="audit-log.html" target="_top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3.5 2"/></svg>Audit log
+        </a>
       </nav>
 
       <nav class="quick" aria-label="Quick access">
@@ -452,32 +464,6 @@
       </div>
 
       <!-- ===== Permissions ===== -->
-      <div class="view" id="view-employees" hidden>
-        <section class="hero">
-          <h1>Employees</h1>
-          <p>Everyone at your company whose AI use Cygnos tracks. <span class="stat stat--dormant e-upd" id="e-upd"></span></p>
-        </section>
-        <div class="e-note" id="e-unl" hidden><span id="e-unl-t"></span><button type="button" class="tbtn" id="e-unl-go">Review</button></div>
-        <div class="ftools">
-          <div class="ftools__l">
-            <label class="fsearch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="e-q" type="search" placeholder="Search by name, email or ID" aria-label="Search employees"></label>
-            <span class="ovpw"><button type="button" class="pillbtn" id="e-team-btn" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="pl">Team</span></button>
-              <div class="fpop" id="e-team-pop" role="dialog" aria-label="Team" hidden><h3>Team</h3><div class="fpop__list" id="e-team-list"></div><button type="button" class="fpop__apply" id="e-team-apply">Apply</button></div></span>
-            <button type="button" class="pillclear" id="e-clear" hidden>Clear filters</button>
-          </div>
-          <div class="ftools__r"><button type="button" class="tbtn" id="e-add"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add employee</button><button type="button" class="tbtn" id="e-tpl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5"/></svg>Template</button><label class="tbtn" id="e-up" style="cursor:pointer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5"/><path d="M12 17.5v-5M9.5 15l2.5-2.5 2.5 2.5"/></svg>Upload sheet<input type="file" id="e-file" accept=".csv,text/csv" hidden></label><button type="button" class="tbtn" id="e-export"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M5 13v6.5h14V13"/></svg><span id="e-export-l">Export</span></button></div>
-        </div>
-        <div class="tablewrap">
-          <table class="ftable etable">
-            <thead><tr><th><input type="checkbox" class="rowchk" id="e-all" aria-label="Select all employees on this page"></th><th>ID</th><th>Name</th><th>Designation</th><th>Team</th><th>Work email</th><th><span class="sr" style="position:absolute;left:-9999px">Actions</span></th></tr></thead>
-            <tbody id="e-body"></tbody>
-          </table>
-        </div>
-        <div class="pager">
-          <div class="pager__l"><span>Rows per page</span><div class="fd-dd"><button type="button" class="fd-rng" id="e-pg-btn" aria-haspopup="listbox" aria-expanded="false"><span id="e-pg-size"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fd-rngmenu" id="e-pg-menu" role="listbox" hidden></div></div></div>
-          <div class="pager__r"><span class="pager__range" id="e-pg-range"></span><button type="button" class="pg-btn" id="e-pg-prev" aria-label="Previous page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="pg-btn" id="e-pg-next" aria-label="Next page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
-        </div>
-      </div>
       <div class="view" id="view-permissions" hidden>
         <section class="hero">
           <h1>Permissions</h1>
@@ -505,18 +491,6 @@
     <div class="dp__foot"><button type="button" class="tbtn" data-close>Cancel</button><button type="button" class="tbtn tbtn--primary" id="ue-save">Save changes</button></div>
   </aside>
 
-  <!-- Edit employee -->
-  <aside class="dp" id="ee" role="dialog" aria-modal="true" aria-labelledby="ee-title" aria-hidden="true">
-    <div class="dp__bar"><button type="button" class="dbtn" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div class="dp__scroll">
-      <h2 class="dp__title" id="ee-title">Edit employee</h2>
-      <dl class="dp-props" id="ee-props"></dl>
-      <label class="bd-lbl" for="ee-desig">Designation</label><input class="bd-in" id="ee-desig" type="text" autocomplete="off">
-      <label class="bd-lbl" for="ee-team">Team</label><select class="bd-in" id="ee-team"></select>
-      <p class="bd-err" id="ee-err" hidden></p>
-    </div>
-    <div class="dp__foot"><button type="button" class="tbtn" data-close>Cancel</button><button type="button" class="tbtn tbtn--primary" id="ee-save">Save changes</button></div>
-  </aside>
   <!-- Invite user -->
   <div class="cm-scrim" id="ui-scrim" hidden></div>
   <div class="cm" id="ui" role="dialog" aria-modal="true" aria-labelledby="ui-title" hidden>
@@ -543,17 +517,7 @@
       <div class="cm__foot"><button type="button" class="tbtn" id="ur-cancel">Cancel</button><button type="button" class="tbtn tbtn--primary" id="ur-save">Add role</button></div>
     </div>
   </div>
-  <!-- Employees: one dialog for adding, editing, bulk team change, the sheet preview and the unlisted people -->
-  <div class="cm-scrim" id="ef-scrim" hidden></div>
-  <div class="cm" id="ef" role="dialog" aria-modal="true" aria-labelledby="ef-title" hidden>
-    <div class="cm__box cm__box--form" tabindex="-1">
-      <div class="cm__head"><h2 id="ef-title"></h2><button type="button" class="dbtn" id="ef-close" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-      <p class="cm__sub" id="ef-sub"></p>
-      <div id="ef-body"></div>
-      <p class="bd-err" id="ef-err" hidden></p>
-      <div class="cm__foot"><button type="button" class="tbtn" id="ef-cancel">Cancel</button><button type="button" class="tbtn tbtn--primary" id="ef-ok">OK</button></div>
-    </div>
-  </div>  <div class="dp-scrim" id="scrim" aria-hidden="true"></div>
+  <div class="dp-scrim" id="scrim" aria-hidden="true"></div>
 
   <div class="menu" id="menu" role="menu" hidden></div>
   <div class="cm-scrim" id="cm-scrim" hidden></div>
@@ -1043,9 +1007,9 @@
 
     /* ---------- Settings side menu ---------- */
     function show(v) {
-      closeMenu(); $('view-users').hidden = v !== 'users'; $('view-employees').hidden = v !== 'employees'; $('view-permissions').hidden = v !== 'permissions';
+      closeMenu(); $('view-users').hidden = v !== 'users'; $('view-permissions').hidden = v !== 'permissions';
       document.querySelectorAll('.nav__subitem').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-view') === v); });
-      document.title = 'Settings · ' + ({ users: 'Users', employees: 'Employees', permissions: 'Permissions' })[v];
+      document.title = 'Settings · ' + ({ users: 'Users', permissions: 'Permissions' })[v];
       try { history.replaceState(null, '', '#' + v); } catch (x) {}
     }
     /* Unsaved permission changes: asking before leaving the page, whether through the sub menu, the sidebar or closing the tab */
@@ -1079,244 +1043,173 @@
       var head = document.querySelector('.nav__item.is-section'), sub = document.querySelector('.nav__sub'); if (!head || !sub) return;
       head.addEventListener('click', function (e) { e.preventDefault(); var open = sub.hidden; sub.hidden = !open; head.setAttribute('aria-expanded', String(open)); });
     })();
-    /* ---------- Employees ---------- */
-    /* The list comes from the sheet uploaded during onboarding: ID, name, designation, team and work email (the unique ID). */
-    var EMP_RAW = [
-      'Alex Reed|Chief Executive Officer|Leadership', 'Jordan Brooks|Chief Operating Officer|Leadership', 'Taylor Hayes|Chief Financial Officer|Leadership',
-      'Casey Lane|IT Administrator|IT Admin', 'Riley Cole|Systems Engineer|IT Admin', 'Avery Blake|Security Analyst|IT Admin', 'Jamie Dean|IT Support Lead|IT Admin',
-      'Morgan Hall|Finance Manager|Finance', 'Skyler Wells|Financial Analyst|Finance', 'Parker Carter|Accounts Payable Lead|Finance', 'Rowan Bennett|Procurement Analyst|Finance',
-      'Sam Monroe|Engineering Manager|Engineering', 'Drew Hart|Senior Software Engineer|Engineering', 'Kai Frost|Software Engineer|Engineering', 'Quinn Grant|Data Engineer|Engineering', 'Charlie Shaw|DevOps Engineer|Engineering', 'Robin Stone|QA Engineer|Engineering',
-      'Sage Fields|Head of Operations|Operations', 'Ellis Marsh|Delivery Manager|Operations', 'Finley Rivers|Project Coordinator|Operations', 'Harper Banks|Business Analyst|Operations', 'Reese Cross|Operations Associate|Operations',
-      'Alex Hall|VP of Sales|Sales', 'Jordan Wells|Account Executive|Sales', 'Taylor Carter|Sales Development Rep|Sales', 'Casey Bennett|Account Manager|Sales', 'Riley Monroe|Sales Operations Analyst|Sales',
-      'Avery Hart|Head of Marketing|Marketing', 'Jamie Frost|Content Strategist|Marketing', 'Morgan Grant|Growth Marketer|Marketing', 'Skyler Shaw|Brand Manager|Marketing',
-      'Parker Stone|HR Director|HR', 'Rowan Fields|Talent Acquisition Lead|HR', 'Sam Marsh|HR Business Partner|HR', 'Drew Rivers|People Operations Associate|HR',
-      'Kai Banks|Customer Support Manager|Customer support', 'Quinn Cross|Support Specialist|Customer support', 'Charlie Reed|Support Specialist|Customer support', 'Robin Brooks|Customer Success Manager|Customer support', 'Sage Hayes|Support Agent|Customer support',
-      'Ellis Lane|Design Lead|Design', 'Finley Cole|Product Designer|Design', 'Harper Blake|UX Researcher|Design', 'Reese Dean|Visual Designer|Design'
-    ];
-    function empId(n) { return 'EMP-' + ('000' + n).slice(-3); }
-    var emps = EMP_RAW.map(function (r, i) { var p = r.split('|'); return { id: empId(i + 1), email: p[0].toLowerCase().replace(/ /g, '.') + '@kestrelvane.com', name: p[0], desig: p[1], team: p[2], left: false }; });
-    var TOOLS_SEEN = ['ChatGPT Enterprise', 'Claude for Work', 'Microsoft 365 Copilot', 'GitHub Copilot'];
-    /* people who hold a seat in a tool but are not on the list (the sample of what the admin accounts would return) */
-    var unl = [['temp.analyst', 0, 2], ['intern.design', 1, 9], ['shared.support', 0, 0], ['contractor.dev', 3, 4], ['trial.sales', 2, 74], ['ops.automation', 1, 1], ['guest.finance', 2, 118]].map(function (x) { return { email: x[0] + '@kestrelvane.com', tool: TOOLS_SEEN[x[1]], last: x[2] }; });
-    var setAside = [];
-    var eQ = '', eTeams = [], ePage = 1, eSize = 10, eSel = {}, eUpdated = fmt(new Date(NOW - 5 * DAY));
-    var DEFAULT_TEAMS = ['Customer support', 'Design', 'Engineering', 'Finance', 'HR', 'IT Admin', 'Leadership', 'Marketing', 'Operations', 'Sales'];
-    function nextEmpId() { var n = 0; emps.forEach(function (e) { var m = /(\d+)$/.exec(e.id); if (m) n = Math.max(n, +m[1]); }); return empId(n + 1); }
-    function empById(id) { for (var i = 0; i < emps.length; i++) if (emps[i].id === id) return emps[i]; return null; }
-    function empFiltered() { return emps.filter(function (e) { var s = (e.id + ' ' + e.email + ' ' + e.name + ' ' + e.desig).toLowerCase(); return (!eTeams.length || eTeams.indexOf(e.team) > -1) && s.indexOf(eQ) > -1; }); }
-    function empTeams() { var t = DEFAULT_TEAMS.slice(); emps.forEach(function (e) { if (e.team && e.team !== '\u2014' && t.indexOf(e.team) < 0) t.push(e.team); }); return t.sort(); }
-    function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
-
-    function renderEmployees() {
-      Object.keys(eSel).forEach(function (id) { if (!empById(id)) delete eSel[id]; });
-      var all = empFiltered(), pages = Math.max(1, Math.ceil(all.length / eSize)); ePage = Math.min(Math.max(ePage, 1), pages);
-      var from = (ePage - 1) * eSize, rows = all.slice(from, from + eSize);
-      $('e-upd').textContent = 'Updated ' + eUpdated;
-      $('e-unl').hidden = !unl.length; $('e-unl-t').textContent = unl.length === 1 ? '1 person has a seat but is not on your list.' : unl.length + ' people have a seat but are not on your list.';
-      $('e-clear').hidden = !(eQ || eTeams.length);
-      $('e-pg-range').textContent = all.length ? (from + 1) + '\u2013' + (from + rows.length) + ' of ' + all.length : '0 of 0';
-      $('e-pg-size').textContent = eSize; $('e-pg-prev').disabled = ePage <= 1; $('e-pg-next').disabled = ePage >= pages;
-      $('e-pg-menu').innerHTML = SIZES.map(function (n) { return '<button type="button" class="fd-opt" role="option" data-n="' + n + '" aria-selected="' + (n === eSize) + '"><i></i><span>' + n + ' rows</span></button>'; }).join('');
-      $('e-body').innerHTML = rows.length ? rows.map(function (e) {
-        return '<tr data-id="' + esc(e.id) + '" class="' + (e.left ? 'is-left ' : '') + (eSel[e.id] ? 'is-checked' : '') + '"><td><input type="checkbox" class="rowchk" aria-label="Select ' + esc(e.name) + '"' + (eSel[e.id] ? ' checked' : '') + '></td><td>' + esc(e.id) + '</td><td>' + esc(e.name) + (e.left ? '<span class="stat stat--dormant">Left</span>' : '') + '</td><td>' + esc(e.desig) + '</td><td>' + esc(e.team) + '</td><td>' + esc(e.email) + '</td><td><button type="button" class="dbtn u-more" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for ' + esc(e.name) + '">' + ic(ICONS.more) + '</button></td></tr>';
-      }).join('') : '<tr class="empty"><td colspan="7">No employees match your filters.</td></tr>';
-      syncESel(rows);
-    }
-    function pickedEmps() { return emps.filter(function (e) { return eSel[e.id]; }); }
-    function syncESel(rows) {
-      rows = rows || []; var n = rows.filter(function (e) { return eSel[e.id]; }).length, total = Object.keys(eSel).length, a = $('e-all');
-      a.checked = rows.length > 0 && n === rows.length; a.indeterminate = n > 0 && n < rows.length; a.disabled = !rows.length;
-      $('e-export-l').textContent = total ? 'Export (' + total + ')' : 'Export';
-    }
-    function pageEmps() { return Array.prototype.map.call(document.querySelectorAll('#e-body tr[data-id]'), function (tr) { return empById(tr.getAttribute('data-id')); }); }
-    $('e-all').addEventListener('change', function (ev) { pageEmps().forEach(function (e) { if (ev.target.checked) eSel[e.id] = true; else delete eSel[e.id]; }); renderEmployees(); });
-    $('e-body').addEventListener('change', function (ev) {
-      var c = ev.target.closest('.rowchk'); if (!c) return; var tr = c.closest('tr'), id = tr.getAttribute('data-id');
-      if (c.checked) eSel[id] = true; else delete eSel[id]; tr.classList.toggle('is-checked', c.checked); syncESel(pageEmps());
-    });
-
-    /* one dialog for every form on this page */
-    var efCb = null;
-    function fdlg(o) {
-      closeMenu(); $('ef-title').textContent = o.title; $('ef-sub').textContent = o.sub || ''; $('ef-sub').hidden = !o.sub;
-      $('ef-body').innerHTML = o.body; $('ef-err').hidden = true;
-      var ok = $('ef-ok'); ok.textContent = o.ok; ok.className = 'tbtn ' + (o.danger ? 'tbtn--danger' : 'tbtn--primary'); $('ef-cancel').hidden = !!o.noCancel;
-      $('ef').querySelector('.cm__box').classList.toggle('cm__box--wide', !!o.wide); efCb = o.onOk || null; $('ef-scrim').hidden = false; $('ef').hidden = false;
-      var f = $('ef-body').querySelector('input:not([disabled]),select'); (f || $('ef').querySelector('.cm__box')).focus({ preventScroll: true });
-    }
-    function efClose() { $('ef-scrim').hidden = true; $('ef').hidden = true; efCb = null; }
-    function efErr(m) { $('ef-err').textContent = m; $('ef-err').hidden = false; return false; }
-    function efVal(id) { return $(id).value.trim(); }
-    $('ef-ok').addEventListener('click', function () { if (!efCb) { efClose(); return; } if (efCb() !== false) efClose(); });
-    $('ef-cancel').addEventListener('click', efClose); $('ef-close').addEventListener('click', efClose); $('ef-scrim').addEventListener('click', efClose);
-    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('ef').hidden) { ev.stopPropagation(); efClose(); } }, true);
-    function fld(label, id, val, o) { o = o || {}; return '<label class="bd-lbl" for="' + id + '">' + label + '</label><input class="bd-in" id="' + id + '" type="' + (o.type || 'text') + '" autocomplete="off" value="' + esc(val || '') + '"' + (o.disabled ? ' disabled' : '') + (o.list ? ' list="ef-teams"' : '') + '>'; }
-    function teamOptions(cur) { var t = empTeams(); if (cur && cur !== '\u2014' && t.indexOf(cur) < 0) t.push(cur); return (cur && cur !== '\u2014' ? '' : '<option value="">Select team</option>') + t.map(function (x) { return '<option' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join(''); }
-    function teamFld(val) { return '<label class="bd-lbl" for="ef-team">Team</label><select class="bd-in" id="ef-team">' + teamOptions(val) + '</select>'; }
-
-    /* edit, add, bulk change, mark as left, remove */
-    var editingEmp = null;
-    function editEmpDlg(e) {
-      editingEmp = e; $('ee-title').textContent = 'Edit ' + e.name; $('ee-err').hidden = true;
-      /* the ID, name and email are fixed: they come from the sheet, so they are shown, not edited */
-      $('ee-props').innerHTML = '<div class="dp-prop"><dt>' + ic('<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>') + 'ID</dt><dd>' + esc(e.id) + '</dd></div>' +
-        '<div class="dp-prop"><dt>' + ic(ICONS.person) + 'Name</dt><dd>' + esc(e.name) + '</dd></div>' +
-        '<div class="dp-prop"><dt>' + ic(ICONS.mail) + 'Work email</dt><dd class="dp-val">' + esc(e.email) + '</dd></div>';
-      $('ee-desig').value = e.desig === '\u2014' ? '' : e.desig; $('ee-team').innerHTML = teamOptions(e.team);
-      var tr = document.querySelector('#e-body tr[data-id="' + e.id + '"]'); if (tr) tr.classList.add('is-selected');
-      showPanel('ee', 'ee-desig');
-    }
-    $('ee-save').addEventListener('click', function () {
-      var t = $('ee-team').value; if (!t) { $('ee-err').textContent = 'Choose a team.'; $('ee-err').hidden = false; return; }
-      editingEmp.desig = $('ee-desig').value.trim() || '\u2014'; editingEmp.team = t; hidePanel(); renderEmployees(); toast('Changes saved');
-    });    function addEmpDlg() {
-      fdlg({ title: 'Add an employee', sub: 'Add a new hire or anyone missing from your sheet', ok: 'Add employee',
-        body: fld('Name', 'ef-name', '') + fld('Designation', 'ef-desig', '') + teamFld('') + fld('Work email', 'ef-email', '', { type: 'email' }),
-        onOk: function () {
-          var n = efVal('ef-name'), em = efVal('ef-email').toLowerCase(), t = efVal('ef-team');
-          if (!n) return efErr('Enter a name.'); if (!validEmail(em)) return efErr('Enter a valid work email.'); if (!t) return efErr('Choose a team.');
-          if (emps.some(function (x) { return x.email === em; })) return efErr('That work email is already on the list.');
-          emps.push({ id: nextEmpId(), email: em, name: n, desig: efVal('ef-desig') || '\u2014', team: t, left: false });
-          unl = unl.filter(function (u) { return u.email !== em; }); renderEmployees(); toast(n + ' added');
-        } });
-    }
-    function leftDlg(list) {
-      var one = list.length === 1;
-      ask({ title: one ? 'Mark ' + list[0].name + ' as left?' : 'Mark ' + list.length + ' employees as left?', msg: (one ? 'They stay' : 'They stay') + ' on the list, marked as Left. Cygnos flags any seats they still hold in your tools. You can mark them as active again.', ok: 'Mark as left', danger: false }, function () {
-        list.forEach(function (e) { e.left = true; }); eSel = {}; renderEmployees(); toast(one ? list[0].name + ' marked as left' : plural(list.length, 'employee', 'employees') + ' marked as left');
-      });
-    }
-    function removeDlg(list) {
-      var one = list.length === 1;
-      ask({ title: one ? 'Remove ' + list[0].name + ' from the list?' : 'Remove ' + list.length + ' employees from the list?', msg: 'They are taken off this list. Any seats they hold in your tools stay, and they will show as people who use your tools but are not on the list. You can add them again later.', ok: 'Remove', danger: true }, function () {
-        list.forEach(function (e, i) { var k = (e.email.length + i) % TOOLS_SEEN.length; unl.push({ email: e.email, tool: TOOLS_SEEN[k], last: (e.email.length * 3 + i) % 28 + 1 }); });
-        var ids = {}; list.forEach(function (e) { ids[e.id] = true; }); emps = emps.filter(function (e) { return !ids[e.id]; }); eSel = {}; renderEmployees();
-        toast(one ? list[0].name + ' removed' : plural(list.length, 'employee', 'employees') + ' removed');
-      });
-    }
-    function empMenu(e) {
-      return [{ icon: 'edit', label: 'Edit team or designation', run: function () { editEmpDlg(e); } },
-        e.left ? { icon: 'play', label: 'Mark as active', run: function () { e.left = false; renderEmployees(); toast(e.name + ' marked as active'); } } : { icon: 'pause', label: 'Mark as left', run: function () { leftDlg([e]); } },
-        '-', { icon: 'mail', label: 'Copy work email', run: function () { copyText(e.email, 'Email'); } }, { icon: 'idcard', label: 'Copy ID', run: function () { copyText(e.id, 'ID'); } },
-        '-', { icon: 'trash', label: 'Remove from list', bad: true, run: function () { removeDlg([e]); } }];
-    }
-    $('e-body').addEventListener('click', function (ev) {
-      var b = ev.target.closest('.u-more'); if (!b) return; ev.stopPropagation();
-      var e = empById(b.closest('tr').getAttribute('data-id')); if (!e) return; if (menuFor === b) closeMenu(); else openMenu(b, empMenu(e));
-    });
-    $('e-add').addEventListener('click', addEmpDlg);
-
-    /* accounts that hold a seat but are not on the list: the admin decides what each one is */
-    function nameFromEmail(em) { return em.split('@')[0].split(/[._]/).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' '); }
-    function lastLabel2(d) { return d === 0 ? 'Used today' : d === 1 ? 'Last used yesterday' : d < 60 ? 'Last used ' + d + ' days ago' : 'Not used for ' + d + ' days'; }
-    function unlBody() {
-      var teams = empTeams().map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('');
-      return '<div class="e-list">' + unl.map(function (u, i) {
-        return '<div class="e-list__row" data-i="' + i + '"><div class="e-list__who"><b>' + esc(u.email) + '</b><small>Seat in ' + esc(u.tool) + ' \u00b7 ' + (u.last >= 60 ? '<span class="e-warn">' + lastLabel2(u.last) + '</span>' : lastLabel2(u.last)) + '</small></div>' +
-          '<div class="e-list__act"><select class="bd-in" data-ua="' + i + '" aria-label="What is ' + esc(u.email) + '?"><option value="">Choose\u2026</option><option value="add">Add to list</option><option value="left">Mark as left</option><option value="not">Not an employee</option></select>' +
-          '<select class="bd-in" data-ut="' + i + '" aria-label="Team for ' + esc(u.email) + '" hidden><option value="">Team</option>' + teams + '</select></div></div>';
-      }).join('') + '</div>';
-    }
-    $('e-unl-go').addEventListener('click', function () {
-      fdlg({ title: 'People not on your list', sub: 'These people hold a seat in one of your tools, but their email is not in your sheet. Say what each one is.', ok: 'Apply', wide: true, body: unlBody(),
-        onOk: function () {
-          var plan = [];
-          for (var i = 0; i < unl.length; i++) {
-            var a = $('ef-body').querySelector('[data-ua="' + i + '"]').value; if (!a) continue;
-            var t = $('ef-body').querySelector('[data-ut="' + i + '"]').value;
-            if (a === 'add' && !t) return efErr('Choose a team for ' + unl[i].email + '.');
-            plan.push({ u: unl[i], a: a, t: t });
-          }
-          if (!plan.length) return efErr('Choose what to do for at least one account.');
-          var n = { add: 0, left: 0, not: 0 };
-          plan.forEach(function (p) {
-            n[p.a]++;
-            if (p.a === 'add') emps.push({ id: nextEmpId(), email: p.u.email, name: nameFromEmail(p.u.email), desig: '\u2014', team: p.t, left: false });
-            else if (p.a === 'left') emps.push({ id: nextEmpId(), email: p.u.email, name: nameFromEmail(p.u.email), desig: '\u2014', team: '\u2014', left: true });
-            else setAside.push(p.u);
-          });
-          var gone = {}; plan.forEach(function (p) { gone[p.u.email] = true; }); unl = unl.filter(function (u) { return !gone[u.email]; });
-          renderEmployees();
-          toast([n.add ? n.add + ' added' : '', n.left ? n.left + ' marked as left' : '', n.not ? n.not + ' set aside' : ''].filter(Boolean).join(', '));
-        } });
-    });
-    $('ef-body').addEventListener('change', function (ev) {
-      var a = ev.target.closest('[data-ua]'); if (!a) return;
-      var t = $('ef-body').querySelector('[data-ut="' + a.getAttribute('data-ua') + '"]'); t.hidden = a.value !== 'add'; if (a.value !== 'add') t.value = '';
-    });
-    /* search, team filter and paging */
-    $('e-q').addEventListener('input', function (ev) { eQ = ev.target.value.trim().toLowerCase(); ePage = 1; renderEmployees(); });
-    var eTeamPop = $('e-team-pop'), eTeamBtn = $('e-team-btn');
-    function eTeamLabel() { eTeamBtn.querySelector('.pl').textContent = !eTeams.length ? 'Team' : eTeams.length === 1 ? 'Team: ' + eTeams[0] : 'Team: ' + eTeams.length; eTeamBtn.classList.toggle('is-active', eTeams.length > 0); }
-    function closeETeam() { eTeamPop.hidden = true; eTeamBtn.setAttribute('aria-expanded', 'false'); }
-    eTeamBtn.addEventListener('click', function (ev) {
-      ev.stopPropagation(); var open = eTeamPop.hidden; closeMenu();
-      if (open) $('e-team-list').innerHTML = empTeams().map(function (t) { return '<label class="fchk"><input type="checkbox" value="' + esc(t) + '"' + (eTeams.indexOf(t) > -1 ? ' checked' : '') + '><span>' + esc(t) + '</span></label>'; }).join('');
-      eTeamPop.hidden = !open; eTeamBtn.setAttribute('aria-expanded', String(open));
-    });
-    eTeamPop.addEventListener('click', function (ev) { ev.stopPropagation(); });
-    $('e-team-apply').addEventListener('click', function () { eTeams = Array.prototype.filter.call(eTeamPop.querySelectorAll('input'), function (i) { return i.checked; }).map(function (i) { return i.value; }); closeETeam(); eTeamLabel(); ePage = 1; renderEmployees(); });
-    document.addEventListener('click', closeETeam);
-    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeETeam(); });
-    $('e-clear').addEventListener('click', function () { eTeams = []; eQ = ''; ePage = 1; $('e-q').value = ''; eTeamLabel(); renderEmployees(); });
-    function ePgMenu(open) { $('e-pg-menu').hidden = !open; $('e-pg-btn').setAttribute('aria-expanded', String(open)); }
-    $('e-pg-btn').addEventListener('click', function (ev) { ev.stopPropagation(); ePgMenu($('e-pg-menu').hidden); });
-    $('e-pg-menu').addEventListener('click', function (ev) { var o = ev.target.closest('[data-n]'); if (!o) return; eSize = +o.getAttribute('data-n'); ePage = 1; ePgMenu(false); renderEmployees(); });
-    document.addEventListener('click', function (ev) { if (!ev.target.closest('#e-pg-menu') && !ev.target.closest('#e-pg-btn')) ePgMenu(false); });
-    $('e-pg-prev').addEventListener('click', function () { ePage--; renderEmployees(); });
-    $('e-pg-next').addEventListener('click', function () { ePage++; renderEmployees(); });
-
-    /* CSV out (template and export) */
-    function csvCell(v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-    function download(name, text) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
-    $('e-tpl').addEventListener('click', function () { download('cygnos-employees-template.csv', 'ID,Name,Designation,Team,Work email\nEMP-001,Alex Morgan,Product Manager,Operations,alex.morgan@company.com\n'); toast('Template saved'); });
-    $('e-export').addEventListener('click', function () {
-      var rows = pickedEmps(); if (!rows.length) rows = empFiltered();
-      download('cygnos-employees.csv', 'ID,Name,Designation,Team,Work email\n' + rows.map(function (e) { return [e.id, e.name, e.desig, e.team, e.email].map(csvCell).join(','); }).join('\n') + '\n');
-      toast(plural(rows.length, 'employee', 'employees') + ' exported');
-    });
-
-    /* Upload a sheet: read it, show what would change, and only then apply it */
-    function parseCsv(t) {
-      return String(t).split(/\r?\n/).map(function (l) { var out = [], cur = '', q = false; for (var i = 0; i < l.length; i++) { var c = l[i]; if (q) { if (c === '"' && l[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; } else if (c === '"') q = true; else if (c === ',') { out.push(cur.trim()); cur = ''; } else cur += c; } out.push(cur.trim()); return out; }).filter(function (r) { return r[0]; });
-    }
-    function sheetRows(text) {
-      var seen = {}, list = [];
-      parseCsv(text).forEach(function (c) {
-        var at = -1; c.forEach(function (v, i) { if (at < 0 && v.indexOf('@') > -1) at = i; }); if (at < 0) return;
-        var em = c[at].toLowerCase(), rest = c.filter(function (v, i) { return i !== at; }); if (!validEmail(em) || seen[em]) return; seen[em] = true;
-        var hasId = rest.length >= 4; list.push({ id: hasId ? rest[0] : '', email: em, name: rest[hasId ? 1 : 0] || '\u2014', desig: rest[hasId ? 2 : 1] || '\u2014', team: rest[hasId ? 3 : 2] || '\u2014' });
-      });
-      return list;
-    }
-    function previewSheet(list) {
-      var cur = {}; emps.forEach(function (e) { cur[e.email] = e; });
-      var add = [], chg = [], inSheet = {}, DASH = '\u2014';
-      list.forEach(function (n) {
-        inSheet[n.email] = true; var c = cur[n.email];
-        if (!c) add.push(n); else if ((n.name !== DASH && n.name !== c.name) || (n.desig !== DASH && n.desig !== c.desig) || (n.team !== DASH && n.team !== c.team)) chg.push({ cur: c, nw: n });
-      });
-      var miss = emps.filter(function (e) { return !inSheet[e.email] && !e.left; });
-      if (!add.length && !chg.length && !miss.length) { toast('The sheet matches your list. Nothing to change.'); return; }
-      fdlg({ title: 'Update the list from your sheet?', sub: 'Nothing changes until you confirm.', ok: 'Update list',
-        body: '<div class="e-diff"><div><b>' + add.length + '</b><span>New</span></div><div><b>' + chg.length + '</b><span>Changed</span></div><div><b>' + miss.length + '</b><span>Missing from the sheet</span></div></div>' +
-          (miss.length ? '<label class="e-chk"><input type="checkbox" class="rowchk" id="ef-miss" checked>Mark the ' + plural(miss.length, 'person', 'people') + ' missing from the sheet as left</label>' : ''),
-        onOk: function () {
-          var used = {}; emps.forEach(function (e) { used[e.id] = true; });
-          add.forEach(function (n) { var id = n.id && !used[n.id] ? n.id : nextEmpId(); used[id] = true; emps.push({ id: id, email: n.email, name: n.name, desig: n.desig, team: n.team, left: false }); unl = unl.filter(function (u) { return u.email !== n.email; }); });
-          chg.forEach(function (x) { if (x.nw.name !== DASH) x.cur.name = x.nw.name; if (x.nw.desig !== DASH) x.cur.desig = x.nw.desig; if (x.nw.team !== DASH) x.cur.team = x.nw.team; });
-          var marked = 0; if (miss.length && $('ef-miss').checked) { miss.forEach(function (e) { e.left = true; }); marked = miss.length; }
-          eUpdated = fmt(NOW); eSel = {}; renderEmployees();
-          toast(plural(add.length, 'added', 'added') + ', ' + chg.length + ' changed' + (marked ? ', ' + marked + ' marked as left' : ''));
-        } });
-    }
-    $('e-file').addEventListener('change', function (ev) {
-      var f = ev.target.files[0]; if (!f) return; var r = new FileReader();
-      r.onload = function () { var list = sheetRows(r.result); ev.target.value = ''; if (!list.length) { toast('No rows with a work email were found'); return; } previewSheet(list); };
-      r.readAsText(f);
-    });
-    renderEmployees();
-    renderUsers(); renderRoles(); show({ '#permissions': 'permissions', '#employees': 'employees' }[location.hash] || 'users');
+    renderUsers(); renderRoles(); show({ '#permissions': 'permissions' }[location.hash] || 'users');
   </script>
+<script>
+/* Notifications panel and account menu for pages other than Overview (newv1.html has its own). */
+(function () {
+  if (window.parent !== window && /[?&]frame\b/.test(location.search)) return; /* inside the app frame, the app's own menus are used */
+  var bell = document.querySelector('.top__right .bell, .hbar__bell');
+  var av = document.querySelector('.top__right .avatar');
+  function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
+  var BELL = svg('<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/>');
+  var style = document.createElement('style');
+  style.textContent =
+    '.tb-ico svg, .tb-panel svg, .tb-menu svg, .tb-prof svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }' +
+    '.tb-ico { cursor: pointer; border-radius: 50%; }' +
+    '.tb-prof { position: relative; display: inline-block; }' +
+    '.tb-prof button.tb-av { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid #e3e8ee; border-radius: 50%; background: #fff; color: #4f566b; cursor: pointer; }' +
+    '.tb-prof button.tb-av svg { width: 16px; height: 16px; }' +
+    '.tb-menu { position: absolute; z-index: 200; top: calc(100% + 6px); right: 0; width: 210px; padding: 4px; border: 1px solid #e3e8ee; border-radius: 10px; background: #fff; box-shadow: 0 6px 20px rgba(26,31,54,.12); text-align: left; }' +
+    '.tb-menu[hidden] { display: none; }' +
+    '.tb-who { padding: 7px 10px 9px; margin-bottom: 4px; border-bottom: 1px solid #edf0f4; line-height: 1.35; }' +
+    '.tb-who b { display: block; font-size: 13px; font-weight: 600; } .tb-who span { display: block; font-size: 12px; color: #6b7385; }' +
+    '.tb-out { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 10px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 13px; font-weight: 500; text-align: left; cursor: pointer; }' +
+    '.tb-out:hover { background: #f5f6f8; } .tb-out svg { width: 15px; height: 15px; color: #6b7385; }' +
+    '.tb-scrim { position: fixed; inset: 0; z-index: 210; background: rgba(26,31,54,.32); }' +
+    '.tb-panel { position: fixed; z-index: 211; top: 0; right: 0; bottom: 0; width: min(440px, 100%); display: flex; flex-direction: column; background: #fff; color: #1a1f36; text-align: left; }' +
+    '.tb-scrim[hidden], .tb-panel[hidden] { display: none; }' +
+    '.tb-scroll { flex: 1; overflow-y: auto; padding: 0 24px 36px; } .tb-none { margin: 18px 0 0; font-size: 14px; color: #6b7385; } .tb-foot { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 24px; border-top: 1px solid #edf0f4; background: #fff; } .tb-btn { display: inline-flex; align-items: center; border: 1px solid #d5dbe4; border-radius: 6px; height: 32px; padding: 0 12px; background: #fff; color: #1a1f36; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; } .tb-btn:disabled { opacity: .4; cursor: default; } .tb-btn--dark { border-color: #262626; background: #262626; color: #fff; }' +
+    '.tb-bar { display: flex; justify-content: flex-end; align-items: center; height: 52px; margin-right: -8px; }' +
+    '.tb-x { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 6px; background: none; cursor: pointer; } .tb-x svg { width: 18px; height: 18px; }' +
+    '.tb-panel h2 { margin: 0; font-size: 17px; font-weight: 700; }' +
+    '.tb-list { margin: 18px 0 0; padding: 0; list-style: none; } .tb-list li + li { border-top: 1px solid #edf0f4; }' +
+    '.tb-msg { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 12px; padding: 14px 8px; margin: 0 -8px; border-radius: 10px; color: inherit; text-decoration: none; }' +
+    'a.tb-msg:hover { background: #fafbfc; }' +
+    '.tb-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #f5f6f8; color: #4f566b; } .tb-ic svg { width: 17px; height: 17px; }' +
+    '.tb-ic--crit { background: #fdecea; color: #d3262b; } .tb-ic--late { background: #fbe3c4; color: #9a5a12; }' +
+    '.tb-h { display: block; font-size: 14px; font-weight: 600; } .tb-t { display: block; margin-top: 2px; font-size: 14px; line-height: 1.5; color: #3b4252; }' +
+    '.tb-d { display: block; margin-top: 4px; font-size: 12.5px; color: #6b7385; } .tb-d.is-late { color: #b5651d; }';
+  document.head.appendChild(style);
+
+  if (bell) {
+    /* the same two items the Overview panel shows */
+    var item = function (cls, icon, head, text, due, late) {
+      return '<li><a class="tb-msg" href="newv1.html?go=1"><span class="tb-ic ' + cls + '">' + svg(icon) + '</span><span><span class="tb-h">' + head + '</span><span class="tb-t">' + text + '</span><span class="tb-d' + (late ? ' is-late' : '') + '">' + due + '</span></span></a></li>';
+    };
+    var scrim = document.createElement('div'); scrim.className = 'tb-scrim'; scrim.hidden = true;
+    var panel = document.createElement('aside'); panel.className = 'tb-panel'; panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Notifications');
+    panel.innerHTML = '<div class="tb-scroll"><div class="tb-bar"><button type="button" class="tb-x" aria-label="Close">' + svg('<path d="M6 6l12 12M18 6 6 18"/>') + '</button></div><h2>Notifications</h2><ul class="tb-list">' +
+      '<li><div class="tb-msg"><span class="tb-ic">' + BELL + '</span><span><span class="tb-h">Welcome back, Mark</span><span class="tb-t">Here is what needs you now.</span></span></div></li>' +
+      item('tb-ic--crit', '<path d="M5 21V4M5 4.5h12l-3 4 3 4H5"/>', 'Critical finding', '14 AI seats are still active for people who have left; 3 were used in September.', 'Due 16/10/26') +
+      item('tb-ic--late', '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/>', 'Overdue finding', 'The client-intake agent has had no named owner since 14 September.', 'Due 21/09/26', true) + '</ul></div><div class="tb-foot"><button type="button" class="tb-btn tb-read">Read all</button><a class="tb-btn tb-btn--dark" href="configurations.html#notifications" target="_top">Manage notifications</a></div>';
+    var readAll = panel.querySelector('.tb-read');
+    var markRead = function () {
+      var l = panel.querySelector('.tb-list'); if (l) l.outerHTML = '<p class="tb-none">No new notifications.</p>';
+      readAll.disabled = true; var dot = document.createElement('style'); dot.textContent = '.bell::after, .hbar__bell::after, .hbar__bell > i, .hbar__bell > b { display: none !important; }'; document.head.appendChild(dot);
+    };
+    readAll.addEventListener('click', function () { markRead(); try { sessionStorage.setItem('cygRead', '1'); } catch (x) {} });
+    try { if (sessionStorage.getItem('cygRead')) setTimeout(markRead, 0); } catch (x) {}
+    document.body.appendChild(scrim); document.body.appendChild(panel);
+    var shut = function () { panel.hidden = scrim.hidden = true; };
+    var open = function (e) { e.preventDefault(); e.stopPropagation(); panel.hidden = scrim.hidden = false; panel.querySelector('.tb-x').focus(); };
+    bell.classList.add('tb-ico'); bell.setAttribute('role', 'button'); bell.setAttribute('tabindex', '0'); bell.setAttribute('aria-label', 'Notifications');
+    bell.addEventListener('click', open);
+    bell.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') open(e); });
+    scrim.addEventListener('click', shut); panel.querySelector('.tb-x').addEventListener('click', shut);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+  }
+
+  if (av) {
+    var wrap = document.createElement('div'); wrap.className = 'tb-prof';
+    wrap.innerHTML = '<button type="button" class="tb-av" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu">' + svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>') + '</button><div class="tb-menu" role="menu" hidden><div class="tb-who"><b>Mark</b><span>Kestrel Vane Consulting</span></div><button type="button" class="tb-out" role="menuitem">' + svg('<path d="M9 4.5H6.5A1.5 1.5 0 0 0 5 6v12a1.5 1.5 0 0 0 1.5 1.5H9M15 8l4 4-4 4M19 12H9"/>') + 'Log out</button></div>';
+    av.parentNode.replaceChild(wrap, av);
+    var btn = wrap.querySelector('.tb-av'), menu = wrap.querySelector('.tb-menu');
+    var set = function (on) { menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(menu.hidden); });
+    menu.addEventListener('click', function (e) { e.stopPropagation(); });
+    wrap.querySelector('.tb-out').addEventListener('click', function () { location.href = 'login.html'; });
+    document.addEventListener('click', function () { set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  }
+})();
+</script>
+<script>
+/* Account pop-up: opens from the name at the top of the account menu. Sample data only. */
+(function () {
+  var whos = document.querySelectorAll('.prof__who, .tb-who'); if (!whos.length) return;
+  function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
+  var USER = svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>'), SHIELD = svg('<path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6c3 0 5.5-1 8-3 2.5 2 5 3 8 3z"/><path d="m9 12 2 2 4-4"/>'), PLUS = svg('<path d="M12 5v14M5 12h14"/>');
+  var style = document.createElement('style');
+  style.textContent = [
+    '.ac-open { cursor: pointer; border-radius: 6px; } .ac-open:hover, .ac-open:focus-visible { background: #f5f6f8; outline: none; }',
+    '.ac-scrim { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 16px; background: rgba(26,31,54,.4); }',
+    '.ac-scrim[hidden], .ac [hidden] { display: none !important; }',
+    '.ac { position: relative; display: grid; grid-template-columns: 220px minmax(0,1fr); width: min(860px, 100%); height: min(600px, 100%); overflow: hidden; border-radius: 12px; background: #fff; color: #1a1f36; box-shadow: 0 20px 50px rgba(26,31,54,.24); text-align: left; }',
+    '.ac svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }',
+    '.ac button { font: inherit; color: inherit; cursor: pointer; }',
+    '.ac-side { padding: 28px 14px; background: #fafbfc; border-right: 1px solid #edf0f4; }',
+    '.ac-side h2 { margin: 0; padding: 0 10px; font-size: 22px; font-weight: 700; } .ac-side p { margin: 4px 0 20px; padding: 0 10px; font-size: 13px; color: #6b7385; }',
+    '.ac-tab { display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; margin-bottom: 2px; padding: 0 10px; border: 0; border-radius: 8px; background: none; font-size: 14px; text-align: left; }',
+    '.ac-tab[aria-selected="true"] { background: #ececec; font-weight: 600; }',
+    '.ac-body { overflow-y: auto; padding: 24px 28px; } .ac-body h3 { margin: 0 0 16px; font-size: 17px; font-weight: 700; }',
+    '.ac-row { display: grid; grid-template-columns: 150px minmax(0,1fr) auto; gap: 12px; align-items: start; padding: 20px 0; border-top: 1px solid #edf0f4; font-size: 14px; }',
+    '.ac-row > b { font-weight: 500; line-height: 30px; } .ac-row > .ac-btn { justify-self: end; } .ac-val { min-height: 30px; line-height: 30px; overflow-wrap: anywhere; }',
+    '.ac-pic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #ececec; color: #4f566b; } .ac-pic svg { width: 26px; height: 26px; }',
+    '.ac-btn { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px; border: 1px solid #d5dbe4; border-radius: 6px; background: #fff; font-size: 13px !important; font-weight: 500; white-space: nowrap; }',
+    '.ac-btn--dark { border-color: #262626; background: #262626; color: #fff !important; } .ac-btn--bad { color: #d3262b !important; }',
+    '.ac-tag { margin-left: 8px; padding: 2px 7px; border-radius: 4px; background: #f0f1f4; font-size: 12px; color: #4f566b; }',
+    '.ac-x { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: none; }',
+    '.ac-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .ac-form input { flex: 1; min-width: 160px; height: 30px; padding: 0 10px; border: 1px solid #d5dbe4; border-radius: 6px; font: inherit; font-size: 13.5px; }',
+    '.ac-note { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: #6b7385; }',
+    '@media (max-width: 640px) { .ac { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .ac-side { padding: 16px 14px; border-right: 0; border-bottom: 1px solid #edf0f4; } .ac-side p { margin-bottom: 8px; } .ac-row { grid-template-columns: 1fr; gap: 6px; } .ac-row > :last-child { justify-self: start; } }'
+  ].join('');
+  document.head.appendChild(style);
+  var scrim = document.createElement('div'); scrim.className = 'ac-scrim'; scrim.hidden = true;
+  scrim.innerHTML = '<div class="ac" role="dialog" aria-modal="true" aria-label="Account">' +
+    '<div class="ac-side"><h2>Account</h2><p>Manage your account info.</p><div role="tablist">' +
+      '<button type="button" class="ac-tab" role="tab" data-tab="profile">' + USER + 'Profile</button><button type="button" class="ac-tab" role="tab" data-tab="security">' + SHIELD + 'Security</button></div></div>' +
+    '<div class="ac-body">' +
+      '<section data-pane="profile"><h3>Profile details</h3>' +
+        '<div class="ac-row"><b>Profile</b><div><div style="display:flex;align-items:center;gap:12px"><span class="ac-pic">' + USER + '</span><span id="ac-name">Mark</span></div><div class="ac-form" id="ac-nameform" hidden><input id="ac-namein" aria-label="Your name"><button type="button" class="ac-btn ac-btn--dark" data-act="savename">Save</button></div></div><button type="button" class="ac-btn" data-act="editname">Update profile</button></div>' +
+        '<div class="ac-row"><b>Email addresses</b><div><div id="ac-mails"><div class="ac-val">mark@kestrelvane.com<span class="ac-tag">Primary</span></div></div><div class="ac-form" id="ac-mailform" hidden><input id="ac-mailin" type="email" placeholder="name@company.com" aria-label="New email address"><button type="button" class="ac-btn ac-btn--dark" data-act="savemail">Add</button></div></div><button type="button" class="ac-btn" data-act="addmail">' + PLUS + 'Add email address</button></div>' +
+        '<div class="ac-row"><b>Connected accounts</b><div><span class="ac-note" hidden style="line-height:30px;margin:0">Connecting accounts is not set up in this prototype.</span></div><button type="button" class="ac-btn" data-act="connect">' + PLUS + 'Connect account</button></div>' +
+      '</section>' +
+      '<section data-pane="security"><h3>Security</h3>' +
+        '<div class="ac-row"><b>Password</b><div><div class="ac-val">\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022</div><span class="ac-note" hidden>Changing the password is not set up in this prototype.</span></div><button type="button" class="ac-btn" data-act="password">Update password</button></div>' +
+        '<div class="ac-row"><b>Active devices</b><div><div class="ac-val">Windows<span class="ac-tag">This device</span></div><span class="ac-note">Chrome<br>Bengaluru, India<br>Active now</span></div><span></span></div>' +
+        '<div class="ac-row"><b>Delete account</b><div><span class="ac-note" hidden style="line-height:30px;margin:0">Deleting an account is not set up in this prototype.</span></div><button type="button" class="ac-btn ac-btn--bad" data-act="delete">Delete account</button></div>' +
+      '</section>' +
+    '</div><button type="button" class="ac-x" aria-label="Close">' + svg('<path d="M6 6l12 12M18 6 6 18"/>') + '</button></div>';
+  document.body.appendChild(scrim);
+  function $(id) { return document.getElementById(id); }
+  function tab(k) {
+    scrim.querySelectorAll('.ac-tab').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === k)); });
+    scrim.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== k; });
+  }
+  function shut() { scrim.hidden = true; }
+  function open(e) {
+    e.stopPropagation();
+    document.querySelectorAll('.prof__menu, .tb-menu').forEach(function (m) { m.hidden = true; });
+    document.querySelectorAll('#prof-btn, .tb-av').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+    scrim.querySelectorAll('.ac-form, .ac-note[hidden]').forEach(function (n) { if (n.classList.contains('ac-form')) n.hidden = true; });
+    tab('profile'); scrim.hidden = false; scrim.querySelector('.ac-x').focus();
+  }
+  whos.forEach(function (w) {
+    w.classList.add('ac-open'); w.setAttribute('role', 'menuitem'); w.setAttribute('tabindex', '0'); w.setAttribute('aria-haspopup', 'dialog');
+    w.addEventListener('click', open);
+    w.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(e); } });
+  });
+  scrim.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (e.target === scrim || e.target.closest('.ac-x')) return shut();
+    var t = e.target.closest('.ac-tab'); if (t) return tab(t.getAttribute('data-tab'));
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var a = b.getAttribute('data-act');
+    if (a === 'editname') { $('ac-nameform').hidden = false; $('ac-namein').value = $('ac-name').textContent; $('ac-namein').focus(); }
+    else if (a === 'savename') {
+      var n = $('ac-namein').value.trim(); if (!n) return; $('ac-name').textContent = n; $('ac-nameform').hidden = true;
+      document.querySelectorAll('.prof__who b, .tb-who b').forEach(function (x) { x.textContent = n; });
+    }
+    else if (a === 'addmail') { $('ac-mailform').hidden = false; $('ac-mailin').focus(); }
+    else if (a === 'savemail') {
+      var i = $('ac-mailin'); if (!i.value.trim() || !i.checkValidity()) { i.reportValidity(); return; }
+      var d = document.createElement('div'); d.className = 'ac-val'; d.textContent = i.value.trim(); $('ac-mails').appendChild(d); i.value = ''; $('ac-mailform').hidden = true;
+    }
+    else { b.closest('.ac-row').querySelector('.ac-note').hidden = false; }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+})();
+</script>
 </body>
 </html>

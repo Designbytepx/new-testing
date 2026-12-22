@@ -447,6 +447,7 @@
     .ad-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .ad-dh { margin-top: 43px; padding: 0 2px 14px; }
     .ad-dh h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .ad-dsub { margin: 4px 0 0; font-size: 14px; color: var(--muted); font-weight: 400; }
     .ad-card--rows { margin-top: 0; padding: 4px 20px; }
     .ad-card--rows .ad-dep { margin-top: 0; }
     /* stacked: donut card on top, then the stages */
@@ -477,6 +478,12 @@
     .ad-kp > div:first-child { padding-left: 0; border-left: 0; }
     .ad-kp b { display: block; font-size: 17px; font-weight: 600; color: var(--ink); }
     .ad-kp .l { display: block; margin-top: 6px; font-size: 15px; color: var(--ink); }
+    .ad-i { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin: 0 0 0 6px; padding: 0; border: 1px solid #aab2c0; border-radius: 50%; background: #fff; color: #6b7585; font: 600 10px/1 inherit; font-family: inherit; vertical-align: 1px; cursor: help; }
+    .ad-i:hover, .ad-i:focus-visible { border-color: #3f8f8b; color: #3f8f8b; outline: none; }
+    .ad-i:focus-visible { box-shadow: 0 0 0 3px rgba(63,143,139,.25); }
+    .ad-bu { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .ad-bu li { position: relative; padding-left: 16px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+    .ad-bu li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: #aab2c0; }
     .ad-kp .s { display: block; margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--muted); }
     @media (max-width: 800px) { .ad-kp { grid-template-columns: 1fr; gap: 20px; } .ad-kp > div { padding: 0; border-left: 0; } }
     #ad-sort-btn { gap: 8px; }
@@ -1150,7 +1157,7 @@
 .tp .tp-rec p{ margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 .tp .tp-rec .tbtn{ margin-top: 10px; }
 .tp .dp__title{ margin-bottom: 6px; }
-.tp .tp-for{ margin: 0 0 22px; font-size: 14px; }
+.tp #tp-title{ margin-bottom: 18px; }
 #e-teams-body tr{ cursor: default; }
 .rt-grid{ margin-bottom: 28px; }
 .e-peoph{ margin: 36px 0 14px; font-size: 15px; font-weight: 600; color: var(--ink); }
@@ -1173,6 +1180,7 @@
 .tp .tp-fopt .ico{ display: none; flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tp .tp-fopt[aria-selected="true"] .ico{ display: block; }
 .ad-card .ad-sub.ad-pn{ margin: -12px 0 14px; }
+#e-adoption .ad-card > .ad-sub.ad-pn.sbc__lg{ margin: 12px 0 0; }
 .ad-2 .pyr__v, .pyr__v{ font-size: 13.5px; font-weight: 600; color: var(--ink); }
 .ad-2 .pyr__r:not(.pyr__hd) .pyr__t{ position: relative; }
 .ad-2 .pyr__r:not(.pyr__hd) .pyr__t::after{ content: ''; position: absolute; top: 50%; left: calc(50% + var(--w) / 2 + 10px); right: -40px; border-top: 1.5px dotted #c5ccd8; }
@@ -1369,6 +1377,10 @@
 #view-team .tm-att{ font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; }
 #view-team .tm-gm{ flex: 1; min-width: 0; color: var(--muted); }
 #view-team .tm-gbtn{ margin-left: auto; flex: none; white-space: nowrap; }
+#view-team .tm-gb{ background: #fff9e0; border-color: #f4e6a8; }
+#view-team .tm-gb .tm-gbtn{ background: #fff; }
+#view-team .tm-gb .tm-att, #view-team .tm-gb .tm-gm{ color: #7a4b00; }
+#view-team .tm-gb .tm-att{ font-weight: 600; }
 #view-team .tm-pie{ display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin: 0; }
 #view-team .tm-donut{ flex: none; width: 168px; height: 168px; }
 #view-team .tm-dn{ font-size: 24px; font-weight: 600; fill: var(--ink); }
@@ -1389,6 +1401,19 @@
 #view-team .tm-ub{ display: flex; align-items: center; gap: 10px; min-width: 0; }
 #view-team .tm-ub i{ flex: none; display: block; height: 14px; min-width: 6px; border-radius: 4px; transition: opacity .12s ease; }
 #view-team .tm-ub b{ font-weight: 600; font-variant-numeric: tabular-nums; }
+#view-team .tm-ub i{ width: calc((100% - 84px) * var(--f)); }
+/* Most used: upright columns, count above each bar and name below; All tools and hand-picked stay as rows */
+#view-team #tm-ubody.is-v{ position: relative; flex-direction: row; justify-content: space-evenly; align-items: stretch; overflow: hidden; padding: 30px 0 0 34px; }
+#view-team #tm-ubody.is-v .tm-ax{ position: absolute; left: 34px; right: 0; top: 30px; bottom: 30px; pointer-events: none; }
+#view-team #tm-ubody.is-v .tm-ax span{ position: absolute; left: 0; right: 0; height: 1px; background: #edf0f4; }
+#view-team #tm-ubody.is-v .tm-ax span:first-of-type{ background: #c3cad5; }
+#view-team #tm-ubody.is-v .tm-ax em{ position: absolute; right: 100%; top: -8px; margin-right: 10px; font-style: normal; font-size: 12px; line-height: 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#view-team #tm-ubody.is-v .tm-ax small{ position: absolute; left: -34px; top: -30px; font-size: 12px; color: var(--muted); }
+#view-team #tm-ubody.is-v .tm-urow{ position: relative; display: flex; flex-direction: column-reverse; align-items: center; flex: 1 1 0; min-width: 0; max-width: 140px; min-height: 0; padding: 0 4px; border-radius: 6px; }
+#view-team #tm-ubody.is-v .tm-un{ flex: none; height: 30px; line-height: 30px; max-width: 100%; text-align: center; }
+#view-team #tm-ubody.is-v .tm-ub{ flex: 1; min-height: 0; width: 100%; flex-direction: column-reverse; align-items: center; gap: 0; }
+#view-team #tm-ubody.is-v .tm-ub i{ width: 48px; height: calc(100% * var(--f)); min-height: 2px; border-radius: 4px 4px 0 0; }
+#view-team #tm-ubody.is-v .tm-ub b{ flex: none; height: 22px; line-height: 20px; white-space: nowrap; }
 #view-team #tm-ubody:has([aria-pressed="true"]) .tm-urow:not([aria-pressed="true"]) .tm-ub i{ opacity: .35; }
 #view-team .tm-uctl{ margin-left: auto; }
 #view-team .tm-col{ display: flex; flex-direction: column; min-width: 0; }
@@ -1447,14 +1472,72 @@
 #view-employees .hero h1#ad-head{ max-width: 920px; }
 #view-employees .hero #ad-head .hl-g{ color: #2e8b57; }
 #view-employees .hero #ad-head .hl-r{ color: #c8342c; }
+#view-employees .ad-pts{ display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 17px; font-weight: 600; color: var(--ink); }
+#view-employees .ad-pts li{ display: flex; align-items: center; gap: 10px; }
+#view-employees .pf-pts{ margin: 4px 0 4px; font-size: 15px; font-weight: 500; }
+#view-employees .ad-pts li::before{ content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #98a1b2; }
 #view-employees .hero-meta{ grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
 #view-employees .hero-meta p{ margin: 0; }
+#view-employees .ad-pts + .hero-meta{ margin-top: 16px; }
+#view-employees .hero{ position: relative; }
+#view-employees .hero h1#ad-head{ padding-right: 140px; }
+#view-employees .hero .hero-meta{ margin: 10px 0 0; }
+#view-employees .hero .ad-pts{ margin-top: 16px; }
+/* Scope tabs: no scrolling arrows; overflow goes into the More menu */
+#view-employees #aa-top .ad__view{ position: relative; background: none; }
+#view-employees #aa-top .ad__view::after{ content: ""; position: absolute; left: -40px; right: -40px; bottom: 0; height: 1px; background: #cfd5de; z-index: 0; pointer-events: none; }
+#view-employees #aa-top .sc-pill{ border-color: #cfd5de; }
+@media (max-width: 980px){ #view-employees #aa-top .ad__view::after{ left: -20px; right: -20px; } }
+#view-employees #aa-top .sc-pill{ position: relative; z-index: 1; }
+#view-employees #aa-top .sc-pill[aria-pressed="true"]{ z-index: 2; }
+#view-employees #e-adoption > .sc-sub{ margin-top: 28px; }
+#view-employees #aa-top #sc-prev, #view-employees #aa-top #sc-next{ display: none !important; }
+#view-employees #aa-top .sc-pills{ overflow: visible; max-width: none; }
+#view-employees #aa-top .sc-more{ gap: 6px; }
+#view-employees #aa-top .sc-more svg{ width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sc-pop{ position: fixed; z-index: 60; width: 220px; max-width: calc(100vw - 24px); max-height: 320px; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(20,24,40,.12); padding: 6px; }
+.sc-pop[hidden]{ display: none; }
+.sc-pop__q{ margin: 2px 2px 6px; height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 14px; }
+.sc-pop__l{ overflow-y: auto; display: grid; gap: 2px; }
+.sc-pop__i{ display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: 14px; color: var(--ink); text-align: left; cursor: pointer; }
+.sc-pop__i:hover, .sc-pop__i:focus-visible{ background: #f1f3f6; outline: none; }
+.sc-pop__i b{ font-weight: 600; color: var(--muted); }
+.sc-pop__e{ margin: 8px 10px; font-size: 14px; color: var(--muted); }
+
+#view-employees .hero > .e-hbtns{ position: absolute; top: 0; right: 0; bottom: auto; margin: 0; padding: 0; }
+#view-employees #aa-top .ad__view #e-actlog{ margin: 0; }
 #view-employees .hero-meta .ad__lede{ font-size: 16px; line-height: 1.5; color: var(--muted); }
 #view-employees .hero-meta .ad__sub{ display: inline-flex; align-items: center; height: 24px; padding-inline: 8px; border-radius: 4px; background: #e6e8ec; font-size: 12.5px; font-weight: 500; color: #4d5362; }
 #view-employees .etabs{ display: none; }
 #view-employees #aa-top{ margin-top: 24px; }
 #view-employees #aa-top .ad__view{ margin-top: 0; }
-#view-employees #aa-top{ padding-bottom: 0; margin-bottom: 24px; }
+#view-employees #aa-top{ padding-bottom: 0; margin-bottom: 0; }
+/* scope tabs: folder tabs joined to the panel that holds everything they change */
+#view-employees #aa-top .ad__view{ align-items: flex-end; background: linear-gradient(var(--line), var(--line)) bottom / 100% 1px no-repeat; }
+#view-employees #aa-top .sc-car{ align-items: flex-end; }
+#view-employees #aa-top .sc-pills{ gap: 2px; padding: 0; align-items: flex-end; }
+#view-employees #aa-top .ad__view{ gap: 8px; }
+#view-employees #aa-top .sc-car{ gap: 8px; }
+#view-employees #aa-top .sc-pills{ order: 1; flex: 0 1 auto; max-width: 100%; }
+/* equal-width tabs, like browser tabs: same size, even spacing, label centred and trimmed if it is too long */
+#view-employees #aa-top .sc-pill{ flex: 0 0 164px; width: 164px; justify-content: center; padding: 0 10px; }
+#view-employees #aa-top .sc-pill span{ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#view-employees #aa-top #sc-prev{ order: 2; margin-left: 4px; }
+#view-employees #aa-top #sc-next{ order: 3; }
+#view-employees #aa-top .sc-arr{ width: 30px; height: 30px; margin-bottom: 0; align-self: center; border-radius: 8px; }
+#view-employees #aa-top{ margin-top: 28px; }
+#view-employees #aa-top .e-hbtns{ margin-bottom: 5px; }
+#view-employees #aa-top .sc-pill{ height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px 10px 0 0; background: #eef0f4; box-shadow: none; color: var(--muted); }
+#view-employees #aa-top .sc-pill:hover{ background: #e6e9ee; }
+#view-employees #aa-top .sc-pill[aria-pressed="true"]{ border-color: var(--line); border-bottom-color: #fff; background: #fff; box-shadow: none; color: var(--ink); font-weight: 600; }
+/* tabs sit flush like browser tabs; a thin line divides neighbours and is hidden beside the selected tab */
+#view-employees #aa-top .sc-pills{ gap: 0; }
+#view-employees #aa-top .sc-pill:not([aria-pressed="true"]){ border-color: transparent; }
+#view-employees #aa-top .sc-pill + .sc-pill::before{ content: ""; position: absolute; left: -1px; top: 11px; bottom: 11px; width: 1px; background: #c3cad5; pointer-events: none; }
+#view-employees #aa-top .sc-pill[aria-pressed="true"]::before, #view-employees #aa-top .sc-pill[aria-pressed="true"] + .sc-pill::before{ display: none; }
+#view-employees #e-adoption{ padding: 0; border: 0; border-radius: 0; background: none; }
+#view-employees #e-adoption > .sc-ttl{ margin: 0; font-size: 20px; font-weight: 700; color: var(--ink); }
+#view-employees #e-adoption > .sc-sub{ margin: 24px 0 20px; font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
 #view-employees #aa-top .e-hbtns{ position: static; margin: 0 0 0 auto; padding: 0; }
 .ad-dtag{ display: inline-flex; align-items: center; height: 24px; margin: 0 2px; padding-inline: 8px; border-radius: 4px; background: #e6e8ec; font-size: 12.5px; font-weight: 500; color: #4d5362; white-space: nowrap; vertical-align: 1px; }
 #e-people.in-adoption .rt-card{ display: none; }
@@ -1467,8 +1550,22 @@
 .src-tb tr:last-child td{ border-bottom: 0; }
 .src-tb th:nth-child(1){ width: 17%; } .src-tb th:nth-child(2){ width: 15%; } .src-tb th:nth-child(3){ width: 20%; } .src-tb th:nth-child(4), .src-tb th:nth-child(5){ width: 10%; }
 .sbc__lg{ display: flex; gap: 18px; }
-.sbc__lg i{ display: inline-block; width: 18px; height: 10px; border-radius: 2px; background: linear-gradient(90deg, #1f8a5b 0 25%, #3b7ddd 25% 50%, #8e6bd8 50% 75%, #f0a63a 75%); margin-right: 6px; }
+.sbc__lg i{ display: inline-block; width: 18px; height: 10px; border-radius: 2px; background: linear-gradient(90deg, #90cfc2 0 25%, #9abbf5 25% 50%, #b3a6ed 50% 75%, #f6c47f 75%); margin-right: 6px; }
 .sbc__lg i.is-last{ background: #c9d0da; }
+#e-adoption .sbc--solo .sbc__r{ grid-template-columns: 110px minmax(0, 1fr) 72px; column-gap: 24px; }
+#e-adoption .sbc .sbc__r > b{ font-variant-numeric: tabular-nums; }
+.sbc__lg{ align-items: center; }
+.ad-rhr{ display: flex; align-items: center; gap: 16px; }
+#cmp-sw{ display: contents; }
+.sbc__sw{ display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 13.5px; color: var(--ink); cursor: pointer; }
+.sbc__sw.is-off{ color: var(--muted); cursor: default; }
+.sbc__sw input{ position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sbc__sw b{ position: relative; width: 30px; height: 18px; border-radius: 999px; background: #cfd5de; transition: background .15s; flex: none; }
+.sbc__sw b::after{ content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.sbc__sw input:checked + b{ background: #3f8f8b; }
+.sbc__sw input:checked + b::after{ transform: translateX(12px); }
+.sbc__sw input:focus-visible + b{ box-shadow: 0 0 0 3px rgba(63,143,139,.3); }
+.sbc__sw.is-off b{ display: none; }
 .sbc{ height: 255px; display: flex; flex-direction: column; justify-content: space-between; }
 .sbc .sbc__r{ display: grid; grid-template-columns: 96px 1fr 84px 84px; column-gap: 16px; align-items: center; height: 33px; margin: 0; padding: 0; font-size: 13.5px; }
 .sbc .sbc__hd{ height: 18px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
@@ -1564,7 +1661,7 @@
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>AI landscape
         </a>
         <a class="nav__item is-active" href="ai-drill-down.html" target="_top" aria-current="page">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>AI adoption
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>AI adoption
         </a>
         <a class="nav__item" href="newv1.html?go=5">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>Sources
@@ -1572,8 +1669,17 @@
         <a class="nav__item" href="newv1.html?go=6">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></svg>Briefs
         </a>
+        <a class="nav__item" href="employee.html" target="_top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Employees
+        </a>
         <a class="nav__item" href="settings.html" target="_top">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Settings
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Settings<svg class="ico nav__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+        <a class="nav__item" href="configurations.html" target="_top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Configurations<svg class="ico nav__chev" viewBox="0 0 24 24" aria-hidden="true" style="margin-left:auto;width:16px;height:16px;color:#6b7385"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+        <a class="nav__item" href="audit-log.html" target="_top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3.5 2"/></svg>Audit log
         </a>
       </nav>
 
@@ -1642,13 +1748,16 @@
       <!-- ===== Permissions ===== -->
       <div class="view" id="view-employees" hidden>
         <section class="hero">
+          <div class="e-hbtns"><button type="button" class="tbtn e-actlog" id="e-actlog" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Activity log</button></div>
           <h1 id="ad-head" aria-live="polite">AI adoption</h1>
+          <div class="ad__meta hero-meta"><p class="ad__sub">9 Nov – 8 Dec 2026</p></div>
+          <ul class="ad-pts" id="ad-pts" aria-live="polite"></ul>
           
-          <div class="ad__meta hero-meta"><p class="ad__sub">9 Nov – 8 Dec 2026</p></div><span id="e-upd" hidden></span>
+          <span id="e-upd" hidden></span>
         </section>
         <div class="pcards pcards--6 etabs" role="tablist" aria-label="Employees"><button type="button" class="pcard is-on" role="tab" data-et="adoption" aria-selected="true"><b>Adoption</b></button><button type="button" class="pcard" role="tab" data-et="people" aria-selected="false"><b>Teams</b></button></div>
         <div id="aa-top">
-          <div class="ad__view"><div class="sc-car"><button type="button" class="sc-arr" id="sc-prev" aria-label="Scroll departments left" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><div class="sc-pills" id="sc-pills" role="group" aria-label="Viewing"></div><button type="button" class="sc-arr" id="sc-next" aria-label="Scroll departments right" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><div class="e-hbtns"><button type="button" class="tbtn e-actlog" id="e-actlog" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Activity log</button></div></div></div>
+          <div class="ad__view"><div class="sc-car"><button type="button" class="sc-arr" id="sc-prev" aria-label="Scroll departments left" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><div class="sc-pills" id="sc-pills" role="group" aria-label="Viewing"></div><button type="button" class="sc-arr" id="sc-next" aria-label="Scroll departments right" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div></div>
         <div id="e-adoption"></div>
 <div id="aa"><section class="ad">
 <!-- Ramp -->
@@ -1662,6 +1771,7 @@
           <div class="ph"><h2>People and their AI use</h2>
           
           </div>
+          <ul class="ad-pts pf-pts" id="pf-pts"></ul>
           <div class="ftools" id="pf"><div class="ftools__l">
             <label class="fsearch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="pf-q" type="search" placeholder="Search by name or ID" aria-label="Search people"></label>
             <span class="ovpw"><button type="button" class="pillbtn" data-pf="stage" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="pl">Stage</span></button><div class="fpop" role="dialog" aria-label="Stage" hidden><h3>Stage</h3><div class="fpop__list"></div><button type="button" class="fpop__apply">Apply</button></div></span><span class="ovpw"><button type="button" class="pillbtn" data-pf="surf" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="pl">Surfaces</span></button><div class="fpop" role="dialog" aria-label="Surfaces" hidden><h3>Surfaces</h3><div class="fpop__list"></div><button type="button" class="fpop__apply">Apply</button></div></span><span class="ovpw"><button type="button" class="pillbtn" data-pf="tool" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="pl">Tools</span></button><div class="fpop" role="dialog" aria-label="Tools" hidden><h3>Tools</h3><div class="fpop__list"></div><button type="button" class="fpop__apply">Apply</button></div></span><span class="ovpw"><button type="button" class="pillbtn" data-pf="dept" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="pl">Department</span></button><div class="fpop" role="dialog" aria-label="Department" hidden><h3>Department</h3><div class="fpop__list"></div><button type="button" class="fpop__apply">Apply</button></div></span>
@@ -1716,7 +1826,7 @@
               <span class="ovpw"><button type="button" class="pillbtn" data-uf="src" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="pl">Source</span></button><div class="fpop" role="dialog" aria-label="Source" hidden><h3>Source</h3><div class="fpop__list"></div><button type="button" class="fpop__apply">Apply</button></div></span><span class="ovpw"><button type="button" class="pillbtn" data-uf="dept" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="pl">Department</span></button><div class="fpop" role="dialog" aria-label="Department" hidden><h3>Department</h3><div class="fpop__list"></div><button type="button" class="fpop__apply">Apply</button></div></span>
               <button type="button" class="pillclear" id="uf-clear" hidden>Clear filters</button>
             </div></div>
-            <div class="tbw uf-w"><table class="tb"><thead><tr><th>Machine or app</th><th>Source</th><th>Department</th><th>Seen</th><th>What to do</th><th></th></tr></thead><tbody id="uf-body"><tr><td class="nm"><code>demo-inst-002</code></td><td>Claude Code</td><td>Finance</td><td><span class="ad-dtag">6 Oct – 6 Dec</span></td><td class="uf-do">Records from this machine claim to be someone else. Run cygnos init --actor &lt;id&gt; on that machine.</td><td><button type="button" class="tbtn" data-copy="cygnos init --actor <id>">Copy command</button></td></tr><tr><td class="nm"><code>demo-inst-build-server</code></td><td>Anthropic SDK</td><td>No department yet</td><td><span class="ad-dtag">6 Oct – 4 Dec</span></td><td class="uf-do">Run cygnos init --actor &lt;id&gt; on that machine.</td><td><button type="button" class="tbtn" data-copy="cygnos init --actor <id>">Copy command</button></td></tr><tr><td class="nm"><code>demo-app-trip-concierge</code></td><td>Not named</td><td>No department yet</td><td><span class="ad-dtag">9 Nov – 5 Dec</span></td><td class="uf-do">Run cygnos init on each machine, so its records name the machine they came from.</td><td></td></tr><tr><td class="nm"><code>demo-app-legacy-reporting</code></td><td>Older proxy</td><td>No department yet</td><td><span class="ad-dtag">9 Nov – 4 Dec</span></td><td class="uf-do">If it is a person's work, run cygnos init --actor &lt;id&gt; on the machine that sends it.</td><td></td></tr><tr id="uf-none" hidden><td colspan="6">Nothing matches these filters.</td></tr></tbody></table></div>
+            <div class="tbw uf-w"><table class="tb"><thead><tr><th>Machine or app name</th><th>Source</th><th>Department</th><th>Seen</th><th>What to do</th><th></th></tr></thead><tbody id="uf-body"><tr><td class="nm"><code>demo-inst-002</code></td><td>Claude Code</td><td>Finance</td><td><span class="ad-dtag">6 Oct – 6 Dec</span></td><td class="uf-do">Records from this machine claim to be someone else. Run cygnos init --actor &lt;id&gt; on that machine.</td><td><button type="button" class="tbtn" data-copy="cygnos init --actor <id>">Copy command</button></td></tr><tr><td class="nm"><code>demo-inst-build-server</code></td><td>Anthropic SDK</td><td>No department yet</td><td><span class="ad-dtag">6 Oct – 4 Dec</span></td><td class="uf-do">Run cygnos init --actor &lt;id&gt; on that machine.</td><td><button type="button" class="tbtn" data-copy="cygnos init --actor <id>">Copy command</button></td></tr><tr><td class="nm"><code>demo-app-trip-concierge</code></td><td>Not named</td><td>No department yet</td><td><span class="ad-dtag">9 Nov – 5 Dec</span></td><td class="uf-do">Run cygnos init on each machine, so its records name the machine they came from.</td><td></td></tr><tr><td class="nm"><code>demo-app-legacy-reporting</code></td><td>Older proxy</td><td>No department yet</td><td><span class="ad-dtag">9 Nov – 4 Dec</span></td><td class="uf-do">If it is a person's work, run cygnos init --actor &lt;id&gt; on the machine that sends it.</td><td></td></tr><tr id="uf-none" hidden><td colspan="6">Nothing matches these filters.</td></tr></tbody></table></div>
             <p class="mu uf-note">Replace &lt;id&gt; with that person’s id before running a command.</p>
             <div class="pager">
               <div class="pager__l"><span>Rows per page</span><div class="fd-rng"><select id="uf-size" aria-label="Rows per page"><option>10</option><option>25</option><option>50</option></select><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
@@ -1913,10 +2023,10 @@
   <aside class="dp tp" id="tp" role="dialog" aria-modal="true" aria-labelledby="tp-title" aria-hidden="true">
     <div class="dp__bar"><button type="button" class="dbtn" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="dp__scroll">
-      <h2 class="dp__title" id="tp-title"><span id="tp-head">Set a goal</span></h2><p class="dp__sub tp-for" id="tp-name"></p>
+      <h2 class="dp__title" id="tp-title"><span id="tp-head">Set a goal</span></h2>
       
       <section class="tp-sec">
-        <h3 class="tp-h">Your goal</h3>
+        
         <div id="tp-rec"></div>
         <div id="tp-form">
           <div class="tp-learn">
@@ -2924,7 +3034,7 @@
     }
     function tpOpen(t) {
       tpTeam = t; tpEditing = false; tpPicks = []; $('tp-err').hidden = true;
-      $('tp-name').textContent = t + ' team'; $('tp-head').textContent = tgoals[t] ? 'Team goal' : 'Set a goal'; $('tp-title-in').value = ''; $('tp-target').value = '';
+      $('tp-head').textContent = tgoals[t] ? 'Team goal' : 'Set a goal'; $('tp-title-in').value = ''; $('tp-target').value = '';
       tpFrom($('tp-from').value || TP_FROM[0]);
       tpGClose(); tpFClose(); tpGoal(); showPanel('tp', 'tp-title');
     }
@@ -2984,7 +3094,7 @@
         e.tools = t.slice(0, nt).join(', '); e.surf = SF.slice(0, ns).join(', ');
       });
     })();
-    var PYR = [['Habitual', '#1f8a5b', '#fff', 'Most days', 28, 'Uses AI on most working days, every week.'], ['Regular', '#3b7ddd', '#fff', 'Every week', 42, 'Uses AI at least once a week.'], ['Occasional', '#8e6bd8', '#fff', 'Now and then', 57, 'Uses AI now and then, not every week.'], ['Trying', '#f0a63a', '#4a2f06', 'A few times', 72, 'Has tried AI a few times.'], ['Lapsed', '#d4504a', '#fff', 'Stopped', 87, 'Used AI before, then stopped.'], ['Not started', '#64748b', '#fff', 'No use yet', 100, 'Has a seat or a machine but no use yet.']];
+    var PYR = [['Habitual', '#90cfc2', '#0f3d35', 'Most days', 28, 'Uses AI on most working days, every week.'], ['Regular', '#9abbf5', '#0f2c66', 'Every week', 42, 'Uses AI at least once a week.'], ['Occasional', '#b3a6ed', '#1f1563', 'Now and then', 57, 'Uses AI now and then, not every week.'], ['Trying', '#f6c47f', '#5c3403', 'A few times', 72, 'Has tried AI a few times.'], ['Lapsed', '#f4a1a9', '#5f0b12', 'Stopped', 87, 'Used AI before, then stopped.'], ['Not started', '#b0b5c0', '#232833', 'No use yet', 100, 'Has a seat or a machine but no use yet.']];
     var adSort = 'high', dPage = 1, dSize = 10, dPages = 1;
     var scope = '';
     function scStats() {
@@ -2992,26 +3102,47 @@
       function stat(t, list) { var k = list.filter(function (e) { return e.stage === 'Habitual' || e.stage === 'Regular'; }).length; return { t: t, p: list.length ? Math.round(k / list.length * 100) : 0 }; }
       return [stat('', all)].concat(empTeams().map(function (t) { return stat(t, all.filter(function (e) { return e.team === t; })); }));
     }
-    function scArrows() {
-      var box = $('sc-pills'), prev = $('sc-prev'), next = $('sc-next');
-      var over = box.scrollWidth - box.parentNode.clientWidth > 1;
-      prev.hidden = next.hidden = !over;
-      prev.disabled = box.scrollLeft <= 1; next.disabled = box.scrollLeft + box.clientWidth >= box.scrollWidth - 1;
-    }
-    $('sc-prev').addEventListener('click', function () { $('sc-pills').scrollBy({ left: -$('sc-pills').clientWidth * .8 }); });
-    $('sc-next').addEventListener('click', function () { $('sc-pills').scrollBy({ left: $('sc-pills').clientWidth * .8 }); });
-    $('sc-pills').addEventListener('scroll', scArrows);
-    new ResizeObserver(scArrows).observe($('sc-pills').parentNode);
-    function scLabel() {
-      var was = $('sc-pills').scrollLeft;
-      $('sc-pills').innerHTML = scStats().map(function (d) { return '<button type="button" class="sc-pill" data-t="' + esc(d.t) + '" aria-pressed="' + (d.t === scope) + '"><span>' + esc(d.t || 'Whole organisation') + '</span></button>'; }).join('');
-      $('sc-pills').scrollLeft = was; scArrows();
-    }
-    $('sc-pills').addEventListener('click', function (ev) {
-      var o = ev.target.closest('.sc-pill'); if (!o) return;
-      scope = o.getAttribute('data-t'); renderAdoption(); scLabel(); document.dispatchEvent(new CustomEvent('scope', { detail: scope }));
+    /* Scope tabs: as many fixed-size tabs as fit, the rest go into a "More" menu. The selected department is always shown as a tab. */
+    var SC_W = 166, scSlots = 0, scHidden = [];
+    function scFit() { var w = $('sc-pills').parentNode.parentNode.clientWidth; return Math.max(3, Math.floor((w + 2) / SC_W)); }
+    function scSet(t) {
+      scope = t; renderAdoption(); scLabel(); document.dispatchEvent(new CustomEvent('scope', { detail: scope }));
       var on = $('sc-pills').querySelector('[aria-pressed="true"]'); if (on) on.focus({ preventScroll: true });
+    }
+    function scLabel() {
+      var all = scStats(), n = scFit(); scSlots = n;
+      var shown = all, more = [];
+      if (all.length > n) {
+        shown = all.slice(0, n - 1); more = all.slice(n - 1);
+        var cur = more.filter(function (d) { return d.t === scope; })[0];
+        if (cur) { more.splice(more.indexOf(cur), 1); more.unshift(shown.pop()); shown.push(cur); }
+      }
+      scHidden = more;
+      var h = shown.map(function (d) { return '<button type="button" class="sc-pill" data-t="' + esc(d.t) + '" aria-pressed="' + (d.t === scope) + '"><span>' + esc(d.t || 'Whole organisation') + '</span></button>'; }).join('');
+      if (more.length) h += '<button type="button" class="sc-pill sc-more" id="sc-more" aria-haspopup="listbox" aria-expanded="false"><span>More (' + more.length + ')</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>';
+      $('sc-pills').innerHTML = h;
+    }
+    var scPop = document.createElement('div'); scPop.className = 'sc-pop'; scPop.hidden = true; document.body.appendChild(scPop);
+    function scPopClose() { scPop.hidden = true; var b = $('sc-more'); if (b) b.setAttribute('aria-expanded', 'false'); }
+    function scPopList(q) {
+      var l = scHidden.filter(function (d) { return d.t.toLowerCase().indexOf(q) > -1; });
+      scPop.querySelector('.sc-pop__l').innerHTML = l.length ? l.map(function (d) { return '<button type="button" class="sc-pop__i" role="option" data-t="' + esc(d.t) + '"><span>' + esc(d.t) + '</span></button>'; }).join('') : '<p class="sc-pop__e">No department matches.</p>';
+    }
+    function scPopOpen(btn) {
+      scPop.innerHTML = (scHidden.length > 8 ? '<input type="search" class="sc-pop__q" placeholder="Search departments" aria-label="Search departments">' : '') + '<div class="sc-pop__l" role="listbox"></div>';
+      scPopList(''); scPop.hidden = false; btn.setAttribute('aria-expanded', 'true');
+      var r = btn.getBoundingClientRect(); var vw = document.documentElement.clientWidth, pw = scPop.offsetWidth, lx = r.left; if (lx + pw > vw - 12) lx = r.right - pw; scPop.style.top = (r.bottom + 4) + 'px'; scPop.style.left = Math.max(12, Math.min(lx, vw - pw - 12)) + 'px';
+      var q = scPop.querySelector('.sc-pop__q'); if (q) { q.addEventListener('input', function () { scPopList(q.value.toLowerCase()); }); q.focus(); }
+    }
+    scPop.addEventListener('click', function (e) { var o = e.target.closest('.sc-pop__i'); if (!o) return; var t = o.getAttribute('data-t'); scPopClose(); scSet(t); });
+    document.addEventListener('click', function (e) { if (!scPop.hidden && !e.target.closest('.sc-pop') && !e.target.closest('#sc-more')) scPopClose(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !scPop.hidden) { scPopClose(); var b = $('sc-more'); if (b) b.focus(); } });
+    window.addEventListener('scroll', function (e) { if (!scPop.hidden && !e.target.closest) scPopClose(); }, true);
+    $('sc-pills').addEventListener('click', function (ev) {
+      var m = ev.target.closest('.sc-more'); if (m) { if (scPop.hidden) scPopOpen(m); else scPopClose(); return; }
+      var o = ev.target.closest('.sc-pill'); if (!o) return; scSet(o.getAttribute('data-t'));
     });
+    new ResizeObserver(function () { if (scFit() !== scSlots && $('sc-pills').children.length) { scPopClose(); scLabel(); } }).observe($('sc-pills').parentNode.parentNode);
     /* Sample last-month figures, organisation-wide, from the last-month example page. */
     var LAST_SAMPLE = { Habitual: 0, Regular: 48, Occasional: 52, Trying: 33, Lapsed: 3, 'Not started': 34 };
     /* Team comparison inside the chart card: null = all teams, otherwise the ticked ones. */
@@ -3067,26 +3198,35 @@
       $('cmp-pop').querySelectorAll('.cmp-list .cmp-o').forEach(function (l) { l.hidden = l.textContent.toLowerCase().indexOf(q) < 0; });
     });
     $('e-adoption').addEventListener('change', function (ev) {
-      if (ev.target.id === 'cmp-mode') { cmpMode = ev.target.value; cmpClose(); $('cmp-body').innerHTML = cmpView().html; return; }
+      if (ev.target.id === 'cmp-last') { showLast = ev.target.checked; $('cmp-body').innerHTML = cmpView().html; var cb = $('cmp-last'); if (cb) cb.focus(); return; }
+      if (ev.target.id === 'cmp-mode') { cmpMode = ev.target.value; cmpSwSync(); cmpClose(); $('cmp-body').innerHTML = cmpView().html; return; }
       if (!ev.target.closest('#cmp-pop') || ev.target.type !== 'checkbox') return;
       var boxes = Array.prototype.slice.call($('cmp-pop').querySelectorAll('.cmp-list input'));
       if (ev.target.id === 'cmp-all') boxes.forEach(function (b) { b.checked = ev.target.checked; });
       var on = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
       cmp = on.length === boxes.length ? null : on;
       $('cmp-all').checked = !cmp; $('cmp-all').indeterminate = !!cmp && on.length > 0;
-      var v = cmpView(); $('cmp-val').textContent = cmpLabel(); document.querySelector('.cmp-view').hidden = !cmp; $('cmp-sub').innerHTML = v.sub; $('cmp-body').innerHTML = v.html;
+      var v = cmpView(); $('cmp-val').textContent = cmpLabel(); document.querySelector('.cmp-view').hidden = !cmp; cmpSwSync(); $('cmp-sub').innerHTML = v.sub; $('cmp-body').innerHTML = v.html;
     });
     document.addEventListener('click', function (ev) { if (!ev.target.closest('.cmp')) cmpClose(); });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') cmpClose(); });
+    var showLast = false;
+    function cmpSwInner(hasCv) {
+      if (!hasCv) return '<span class="sbc__sw is-off">No last-month data for this department yet</span>';
+      if (cmp && cmpMode === 'team') return '';
+      return '<label class="sbc__sw"><input type="checkbox" id="cmp-last"' + (showLast ? ' checked' : '') + '><b aria-hidden="true"></b>Compare with last month</label>';
+    }
+    function cmpSwSync() { var w = $('cmp-sw'); if (w) w.innerHTML = cmpSwInner(true); }
     function stageCurve(c, n, last) {
+      var on = showLast && !!last;
       var max = Math.max.apply(null, PYR.map(function (p) { return Math.max(c[p[0]] || 0, last ? last[p[0]] : 0); })) || 1;
       function bar(v, cls, col) { return '<i class="' + cls + '" style="width:' + (v / max * 100) + '%' + (col ? ';background:' + col : '') + '"></i>'; }
-      var lg = '<p class="ad-sub ad-pn sbc__lg"><span><i></i>This month</span>' + (last ? '<span><i class="is-last"></i>Last month (sample figures)</span>' : '<span>Last month: no data for one department yet</span>') + '</p>';
+      var lg = '<p class="ad-sub ad-pn sbc__lg"><span><i></i>This month</span>' + (on ? '<span><i class="is-last"></i>Last month (sample figures)</span>' : '') + '</p>';
       var o = '';
-      o += '<div class="sbc"><div class="sbc__r sbc__hd"><span>Stage</span><span></span><span>This month</span><span>Last month</span></div>';
+      o += '<div class="sbc' + (on ? '' : ' sbc--solo') + '"><div class="sbc__r sbc__hd"><span>Stage</span><span></span><span>This month</span>' + (on ? '<span>Last month</span>' : '') + '</div>';
       PYR.forEach(function (p) {
-        var k = c[p[0]] || 0, l = last ? last[p[0]] : null;
-        o += '<div class="sbc__r pyr__r" tabindex="0" data-tip="' + esc(p[0] + ': ' + k + ' this month' + (l === null ? '' : ', ' + l + ' last month (sample)') + '. ' + p[5]) + '"><span class="sbc__s">' + p[0] + '</span><span class="sbc__b">' + bar(k, 'now', p[1]) + (l === null ? '' : bar(l, 'last')) + '</span><b>' + k + '</b><span class="sbc__l">' + (l === null ? '–' : l) + '</span></div>';
+        var k = c[p[0]] || 0, l = on ? last[p[0]] : null;
+        o += '<div class="sbc__r pyr__r" tabindex="0" data-tip="' + esc(p[0] + ': ' + k + ' this month' + (l === null ? '' : ', ' + l + ' last month (sample)') + '. ' + p[5]) + '"><span class="sbc__s">' + p[0] + '</span><span class="sbc__b">' + bar(k, 'now', p[1]) + (l === null ? '' : bar(l, 'last')) + '</span><b>' + k + '</b>' + (on ? '<span class="sbc__l">' + l + '</span>' : '') + '</div>';
       });
       return o + '</div>' + lg;
     }
@@ -3099,29 +3239,32 @@
         var k = everyone.filter(function (e) { return e.stage === 'Habitual' || e.stage === 'Regular'; }).length;
         var hab = everyone.filter(function (e) { return e.stage === 'Habitual'; }).length, ns = everyone.filter(function (e) { return e.stage === 'Not started'; }).length;
         var t = hab >= m / 2 ? 'AI is a daily habit' : k >= m / 2 ? 'AI is part of the week for most' : 'AI is not yet a habit';
-        if (teams.length > 1) { var hi = teams[0], lo = teams[teams.length - 1]; t += ': <span class="hl-g">' + esc(hi.t) + ' leads at ' + hi.p + '%</span>, <span class="hl-r">' + esc(lo.t) + ' trails at ' + lo.p + '%</span>'; }
-        t += ', ' + (ns ? ns + (ns === 1 ? ' hasn’t' : ' haven’t') + ' started' : 'everyone has started');
-        $('ad-head').innerHTML = t + '.';
+        var pts = [];
+        if (teams.length > 1) { var hi = teams[0], lo = teams[teams.length - 1]; pts.push('<li class="hl-g"><span>' + esc(hi.t) + ' leads at ' + hi.p + '%</span></li>', '<li class="hl-r"><span>' + esc(lo.t) + ' trails at ' + lo.p + '%</span></li>'); }
+        pts.push('<li><span>' + (ns ? ns + (ns === 1 ? ' hasn’t' : ' haven’t') + ' started' : 'Everyone has started') + '</span></li>');
+        $('ad-head').innerHTML = t;
+        $('ad-pts').innerHTML = pts.join('');
       })();
       ppl.forEach(function (e) { c[e.stage] = (c[e.stage] || 0) + 1; });
       var reg = (c.Habitual || 0) + (c.Regular || 0), notReg = n - reg, C = 301.6, arc = (reg / n * C).toFixed(1);
-      var h = '<div class="ad-2"><div class="ad-card"><h3 class="ad-ct">The rate and what it is counted against</h3><div class="ad-top"><svg viewBox="0 0 120 120" role="img" aria-label="' + notReg + ' of ' + n + ' people are not using AI regularly, ' + reg + ' use it regularly"><circle cx="60" cy="60" r="48" fill="none" stroke="#dfe3ea" stroke-width="16"/><circle cx="60" cy="60" r="48" fill="none" stroke="#3f8f8b" stroke-width="16" stroke-dasharray="' + arc + ' ' + C + '" transform="rotate(-90 60 60)"/><text x="60" y="64" text-anchor="middle" class="hdn__n">' + reg + '</text><text x="60" y="82" text-anchor="middle" class="hdn__s">of ' + n + '</text></svg><div><ul class="ad-lg"><li><i style="background:#3f8f8b"></i><span>Use it regularly</span><b>' + reg + '</b></li><li><i style="background:#dfe3ea"></i><span>Not using AI regularly</span><b>' + notReg + '</b></li></ul></div></div><p class="ad-cn">Counted against ' + n + ' seat holders and people on your uploaded roster.</p></div>';
+      var h = '<div class="ad-2"><div class="ad-card"><h3 class="ad-ct">The rate and what it is counted against</h3><div class="ad-top"><svg viewBox="0 0 120 120" role="img" aria-label="' + notReg + ' of ' + n + ' people are not using AI regularly, ' + reg + ' use it regularly"><circle cx="60" cy="60" r="48" fill="none" stroke="#e0f4e7" stroke-width="16"/><circle cx="60" cy="60" r="48" fill="none" stroke="#7bcd9d" stroke-width="16" stroke-dasharray="' + arc + ' ' + C + '" transform="rotate(-90 60 60)"/><text x="60" y="64" text-anchor="middle" class="hdn__n">' + reg + '</text><text x="60" y="82" text-anchor="middle" class="hdn__s">of ' + n + '</text></svg><div><ul class="ad-lg"><li><i style="background:#7bcd9d"></i><span>Use it regularly</span><b>' + reg + '</b></li><li><i style="background:#e0f4e7"></i><span>Not using AI regularly</span><b>' + notReg + '</b></li></ul></div></div><p class="ad-cn">Counted against ' + n + ' seat holders and people on your uploaded roster.</p></div>';
       var cv = scope ? null : cmpView();
-      h += '<div class="ad-rh"><div class="ad-rhl"><h2>Where people are with AI</h2><p class="ad-sub" id="cmp-sub">' + (cv ? cv.sub : 'Share of the ' + n + ' people in ' + esc(scope) + ' with a stage.') + '</p></div>' + (cv ? cmpPicker() : '') + '</div><div class="ad-card">' + (cv ? '<div id="cmp-body">' + cv.html + '</div>' : stageCurve(c, n, null)) + '</div></div>';
+      h += '<div class="ad-rh"><div class="ad-rhl"><h2>Where people are with AI</h2><p class="ad-sub" id="cmp-sub">' + (cv ? cv.sub : 'Share of the ' + n + ' people in ' + esc(scope) + ' with a stage.') + '</p></div>' + '<div class="ad-rhr"><span id="cmp-sw">' + cmpSwInner(!!cv) + '</span>' + (cv ? cmpPicker() : '') + '</div></div><div class="ad-card">' + (cv ? '<div id="cmp-body">' + cv.html + '</div>' : stageCurve(c, n, null)) + '</div></div>';
       var dep = empTeams().map(function (t) { var pp = everyone.filter(function (e) { return e.team === t; }), k = pp.filter(function (e) { return e.stage === 'Habitual' || e.stage === 'Regular'; }).length; return { t: t, k: k, n: pp.length, p: pp.length ? Math.round(k / pp.length * 100) : 0 }; }).filter(function (d) { return d.n; });
       dep.sort(function (a, b) { return adSort === 'name' ? a.t.localeCompare(b.t) : adSort === 'low' ? a.p - b.p : b.p - a.p; });
       var SL = { high: 'Highest adoption', low: 'Lowest adoption', name: 'Department name' };
       dPages = Math.max(1, Math.ceil(dep.length / dSize)); dPage = Math.min(dPage, dPages);
       var dAll = dep.length, dFrom = (dPage - 1) * dSize; dep = dep.slice(dFrom, dFrom + dSize);
-      h += '<div class="ad-dp"><h2>Depth of use</h2><p class="ad-sub">How widely people use AI.</p><div class="ad-kp"><div><b>142 people</b><span class="l">Surfaces per person</span><span class="s">1 surface \u00b7 2, 3 and 4 surfaces: 0 people each</span><span class="s">3 with working days only on surfaces taken as given, not seen.</span></div><div><b>9 people</b><span class="l">Kinds of work per person</span><span class="s">7 kinds of work</span></div><div><b>18%</b><span class="l">Concentration</span><span class="s">of all working days come from the 10% of people with a working day who have the most of them (14 of 145).</span></div></div></div>';
-      h += '<div class="ad-dh ad-h"><h2>By department</h2><div class="fd-dd"><button type="button" class="fd-rng" id="ad-sort-btn" aria-haspopup="listbox" aria-expanded="false"><span class="ad-sl">Sort by</span><span class="ad-sv">' + SL[adSort] + '</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fd-rngmenu" id="ad-sort-menu" role="listbox" hidden>' + ['high', 'low', 'name'].map(function (k) { return '<button type="button" class="fd-opt" role="option" data-s="' + k + '" aria-selected="' + (k === adSort) + '"><i></i><span>' + SL[k] + '</span></button>'; }).join('') + '</div></div></div><div class="ad-card ad-card--rows"><table class="ad-dep"><thead><tr><th>Department</th><th>Total</th><th>Regular use</th><th>Adoption</th><th>Result</th><th>What moved</th><th>AI&rsquo;s part</th><th class="ad-go"></th></tr></thead><tbody>' +
-        dep.map(function (d) { return '<tr class="ad-row" tabindex="0" data-dept="' + esc(d.t) + '" title="Open team detail for ' + esc(d.t) + '"><td class="nm">' + esc(d.t) + '</td><td>' + d.n + '</td><td>' + d.k + '</td><td><b class="ad-pct">' + d.p + '%</b></td><td><span class="ad-nr">Not read yet</span></td><td class="ad-mu">not read yet</td><td class="ad-mu">not read yet</td><td class="ad-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></td></tr>'; }).join('') + '</tbody></table></div>' +
+      h += '<div class="ad-dp"><h2>Depth of use</h2><p class="ad-sub">How widely people use AI.</p><div class="ad-kp"><div><b>142 people</b><span class="l">use AI on one&nbsp;surface&nbsp;only&#8288;<button type="button" class="ad-i"  data-tip="A surface is a way of using AI, such as chat or the API." aria-label="What is a surface?">i</button></span><ul class="ad-bu"><li>No one uses two, three or four surfaces.</li></ul></div><div><b>9 people</b><span class="l">have their kind of work&nbsp;recorded&#8288;<button type="button" class="ad-i" data-tip="Kinds of work are the types of task people use AI for." aria-label="What is a kind of work?">i</button></span><ul class="ad-bu"><li>Those 9 people cover 7 different kinds.</li></ul></div><div><b>18%</b><span class="l">of working days come from the top&nbsp;10%&#8288;<button type="button" class="ad-i" data-tip="The top 10% is the group of people with the most working days." aria-label="What is the top 10%?">i</button></span><ul class="ad-bu"><li>That is 14 of the 145 people with a working day.</li></ul></div></div></div></div>';
+      h += '<div class="ad-dh ad-h"><div class="ad-dt"><h2>Adoption by department</h2><p class="ad-dsub">Share of each department&rsquo;s people who use AI regularly.</p></div><div class="fd-dd"><button type="button" class="fd-rng" id="ad-sort-btn" aria-haspopup="listbox" aria-expanded="false"><span class="ad-sl">Sort by</span><span class="ad-sv">' + SL[adSort] + '</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fd-rngmenu" id="ad-sort-menu" role="listbox" hidden>' + ['high', 'low', 'name'].map(function (k) { return '<button type="button" class="fd-opt" role="option" data-s="' + k + '" aria-selected="' + (k === adSort) + '"><i></i><span>' + SL[k] + '</span></button>'; }).join('') + '</div></div></div><div class="ad-card ad-card--rows"><table class="ad-dep"><thead><tr><th>Department</th><th>Adoption</th><th>Regular use</th><th>Total</th><th>What moved</th><th>AI&rsquo;s part</th><th>Result</th><th class="ad-go"></th></tr></thead><tbody>' +
+        dep.map(function (d) { return '<tr class="ad-row" tabindex="0" data-dept="' + esc(d.t) + '" title="Open team detail for ' + esc(d.t) + '"><td class="nm">' + esc(d.t) + '</td><td><b class="ad-pct">' + d.p + '%</b></td><td>' + d.k + '</td><td>' + d.n + '</td><td class="ad-mu">not read yet</td><td class="ad-mu">not read yet</td><td><span class="ad-nr">Not read yet</span></td><td class="ad-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></td></tr>'; }).join('') + '</tbody></table></div>' +
         '<div class="pager ad-pager"><div class="pager__l"><span>Rows per page</span><div class="fd-dd"><button type="button" class="fd-rng" id="ad-pg-btn" aria-haspopup="listbox" aria-expanded="false"><span>' + dSize + '</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fd-rngmenu" id="ad-pg-menu" role="listbox" hidden>' + [5, 10, 25, 50].map(function (n) { return '<button type="button" class="fd-opt" role="option" data-n="' + n + '" aria-selected="' + (n === dSize) + '"><i></i><span>' + n + '</span></button>'; }).join('') + '</div></div></div>' +
         '<div class="pager__r"><span class="pager__range">' + (dFrom + 1) + '–' + (dFrom + dep.length) + ' of ' + dAll + '</span><button type="button" class="pg-btn" id="ad-pg-prev" aria-label="Previous page"' + (dPage <= 1 ? ' disabled' : '') + '><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="pg-btn" id="ad-pg-next" aria-label="Next page"' + (dPage >= dPages ? ' disabled' : '') + '><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>';
       var wd = ppl.map(function (e) { return e.days || 0; }), tot = wd.reduce(function (a, b) { return a + b; }, 0), act = wd.filter(function (x) { return x > 0; }).length, srt = wd.slice().sort(function (a, b) { return b - a; }), top = Math.max(1, Math.round(act * .1)), topS = srt.slice(0, top).reduce(function (a, b) { return a + b; }, 0);
       var sc = [0, 0, 0, 0]; ppl.forEach(function (e) { var k = e.surf ? e.surf.split(', ').length : 0; sc[k]++; });
       h += '<div class="ad-card ad-card--bare ad-wk"><h3>Working days in the last week</h3><p class="ad-sub">5 of the last 7 days had adoption data.</p><div class="ad-3"><div><span>All</span><b>0</b></div><div><span>By people</span><b>0</b></div><div><span>Not attributed to a person</span><b>0</b></div></div></div>' +
         '<ul class="ad-bl"><li>Stages for 111 people come from your usage report for <span class="ad-dtag">1 Nov \u2013 30 Nov</span>; 59 come from daily data.</li><li>Records from this machine claim to be someone else.</li></ul>';
+      h = '<p class="sc-sub">' + (scope ? 'Everything in this section is for the ' + n + (n === 1 ? ' person' : ' people') + ' in ' + esc(scope) + '.' : 'Everything in this section is for all ' + n + ' people on your list.') + '</p>' + h;
       $('e-adoption').innerHTML = h;
     }
     $('e-adoption').addEventListener('keydown', function (ev) { var tr = ev.target.closest('tr.ad-row'); if (tr && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); tr.click(); } });
@@ -3147,9 +3290,10 @@
         tip.style.top = top + 'px'; tip.style.left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8) + 'px';
       }
       function hide() { tip.classList.remove('is-on'); }
-      document.addEventListener('mouseover', function (e) { var r = e.target.closest && e.target.closest('.pyr__r[data-tip], .stg[data-tip], .sbt-tip[data-tip]'); if (r) show(r); });
-      document.addEventListener('mouseout', function (e) { var r = e.target.closest && e.target.closest('.pyr__r[data-tip], .stg[data-tip], .sbt-tip[data-tip]'); if (r) hide(); });
-      document.addEventListener('focusin', function (e) { var r = e.target.closest && e.target.closest('.pyr__r[data-tip], .stg[data-tip], .sbt-tip[data-tip]'); if (r) show(r); });
+      document.addEventListener('mouseover', function (e) { var r = e.target.closest && e.target.closest('.pyr__r[data-tip], .stg[data-tip], .sbt-tip[data-tip], .ad-i[data-tip]'); if (r) show(r); });
+      document.addEventListener('mouseout', function (e) { var r = e.target.closest && e.target.closest('.pyr__r[data-tip], .stg[data-tip], .sbt-tip[data-tip], .ad-i[data-tip]'); if (r) hide(); });
+      document.addEventListener('focusin', function (e) { var r = e.target.closest && e.target.closest('.pyr__r[data-tip], .stg[data-tip], .sbt-tip[data-tip], .ad-i[data-tip]'); if (r) show(r); });
+      document.addEventListener('click', function (e) { var r = e.target.closest && e.target.closest('.ad-i[data-tip]'); if (r) show(r); });
       document.addEventListener('focusout', hide);
       window.addEventListener('scroll', hide, true);
     })();
@@ -3160,7 +3304,7 @@
     function tmTally(people, key) { var c = {}; people.forEach(function (e) { String(e[key] || '').split(', ').forEach(function (v) { if (v && v !== 'None') c[v] = (c[v] || 0) + 1; }); }); return Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }).map(function (v) { return esc(v) + ' (' + c[v] + ')'; }).join(', ') || 'None recorded'; }
     /* two cards: where the team is, and what they use; every bar filters the People table */
     /* What they use: the same card as "Where people are with AI": pick a view and the items, fixed height, list scrolls */
-    var tmU = { team: null, k: 'tool', sel: null };
+    var tmU = { team: null, k: 'tool', sel: null, top: true };
     var TM_U = { tool: ['tool', 'tools'], surf: ['surface', 'surfaces'] };
     /* SAMPLE usage: no feed here says how often each item is used, so each person's working days are split over their items by made-up weights */
     var TM_W = { 'Claude Code': 4, Cursor: 3, Copilot: 2, ChatGPT: 1.2, Claude: 1, 'Claude Cowork': .8, Terminal: 3, IDE: 2, Browser: .8 };
@@ -3179,21 +3323,35 @@
       return { c: c, pc: pc, keys: keys };
     }
     var TM_UC = ['#4aa8c7'];
+    function tmUseOn(d) {
+      if (tmU.sel) return d.keys.filter(function (v) { return tmU.sel.indexOf(v) > -1; });
+      if (!tmU.top || d.keys.length <= 4) return d.keys;
+      return d.keys.filter(function (v) { return d.c[v] >= d.c[d.keys[3]]; }).slice(0, 5);
+    }
     function tmUseDraw() {
-      var d = tmUseKeys(), w = TM_U[tmU.k], on = tmU.sel ? d.keys.filter(function (v) { return tmU.sel.indexOf(v) > -1; }) : d.keys, max = Math.max.apply(null, d.keys.map(function (k) { return d.c[k]; }).concat(1));
+      var d = tmUseKeys(), w = TM_U[tmU.k], on = tmUseOn(d), max = Math.max.apply(null, d.keys.map(function (k) { return d.c[k]; }).concat(1));
       var uniq = teamPeople(teamShown).filter(function (e) { return tmVals(tmU.k, e).some(function (x) { return on.indexOf(x) > -1; }); }).length;
       $('tm-usum').innerHTML = !on.length ? 'No ' + w[1] + ' selected.' : (tmU.sel ? (on.length === 1 ? esc(on[0]) : 'These ' + on.length + ' ' + w[1]) + ': ' + uniq + (uniq === 1 ? ' person' : ' people') + ' (each counted once)' : '');
-      $('tm-uval').textContent = !tmU.sel ? 'All ' + w[1] : on.length === 1 ? on[0] : on.length + ' ' + w[1];
-      $('tm-ubody').innerHTML = on.length ? on.map(function (v) { var n = d.c[v]; return '<button type="button" class="tm-urow sbt-tip" data-tip="' + n + (n === 1 ? ' person uses it' : ' people use it') + '" data-pick="' + tmU.k + '" data-v="' + esc(v) + '" aria-pressed="false"><span class="tm-un">' + (d.keys.indexOf(v) + 1) + '. ' + esc(v) + '</span><span class="tm-ub"><i style="width:calc((100% - 84px) * ' + (d.c[v] / max) + ');background:' + TM_UC[Math.max(0, d.keys.indexOf(v)) % TM_UC.length] + '"></i><b>' + n + (n === 1 ? ' person' : ' people') + '</b></span></button>'; }).join('') : '<p class="tm-mu">Select at least one to see it here.</p>';
+      /* the chart holds five columns at most: say how many more are level with the last one shown */
+      var more = !tmU.sel && tmU.top && d.keys.length > 4 ? d.keys.filter(function (v) { return d.c[v] >= d.c[d.keys[3]]; }).length - on.length : 0;
+      if (more) $('tm-usum').textContent = 'And ' + more + ' more with the same number.';
+      $('tm-usum').hidden = !$('tm-usum').innerHTML;
+      $('tm-usub').textContent = !tmU.sel && on.length < d.keys.length ? 'The ' + on.length + ' ' + w[1] + ' used by the most people on this team.' : 'How many people on this team use each ' + w[0] + '.';
+      $('tm-uval').textContent = !tmU.sel ? (tmU.top ? 'Most used' : 'All ' + w[1]) : on.length === 1 ? on[0] : on.length + ' ' + w[1];
+      /* Most used is a column chart: y axis in people from 0 in whole steps, items on the x axis */
+      var v_ = !tmU.sel && tmU.top, step = [1, 2, 5, 10, 20, 25, 50, 100, 250, 500].filter(function (x) { return max / x <= 4; })[0] || 1000, hi = Math.ceil(max / step) * step, size = teamPeople(teamShown).length, axis = '';
+      if (v_) { for (var t = 0; t <= hi; t += step) axis += '<span style="bottom:' + (t / hi * 100) + '%"><em>' + t + '</em></span>'; axis = '<div class="tm-ax" aria-hidden="true"><small>People</small>' + axis + '</div>'; }
+      $('tm-ubody').classList.toggle('is-v', v_);
+      $('tm-ubody').innerHTML = on.length ? axis + on.map(function (v) { var n = d.c[v]; return '<button type="button" class="tm-urow sbt-tip" data-tip="' + (v_ ? v + ': ' + n + ' of ' + size + ' people' : n + (n === 1 ? ' person uses it' : ' people use it')) + '" data-pick="' + tmU.k + '" data-v="' + esc(v) + '" aria-pressed="false"><span class="tm-un">' + (v_ ? '' : (d.keys.filter(function (k) { return d.c[k] > d.c[v]; }).length + 1) + '. ') + esc(v) + '</span><span class="tm-ub"><i style="--f:' + (d.c[v] / (v_ ? hi : max)) + ';background:' + TM_UC[Math.max(0, d.keys.indexOf(v)) % TM_UC.length] + '"></i><b>' + (v_ ? n : n + (n === 1 ? ' person' : ' people')) + '</b></span></button>'; }).join('') : '<p class="tm-mu">Select at least one to see it here.</p>';
       if (tmF && tmF.team === teamShown) tmSync();
     }
     function tmUseList() {
-      var d = tmUseKeys();
+      var d = tmUseKeys(), on = tmUseOn(d);
       $('tm-uq').value = ''; $('tm-uq').placeholder = 'Search ' + TM_U[tmU.k][1];
-      $('tm-ulist').innerHTML = d.keys.map(function (v) { return '<label class="tm-uo"><input type="checkbox" value="' + esc(v) + '"' + (!tmU.sel || tmU.sel.indexOf(v) > -1 ? ' checked' : '') + '><span>' + esc(v) + '</span></label>'; }).join('');
-      $('tm-uall').checked = !tmU.sel; $('tm-uall').indeterminate = !!tmU.sel && tmU.sel.length > 0; $('tm-ualll').textContent = 'All ' + TM_U[tmU.k][1];
+      $('tm-ulist').innerHTML = d.keys.map(function (v) { return '<label class="tm-uo"><input type="checkbox" value="' + esc(v) + '"' + (on.indexOf(v) > -1 ? ' checked' : '') + '><span>' + esc(v) + '</span></label>'; }).join('');
+      $('tm-utop').checked = !tmU.sel && tmU.top; $('tm-uall').checked = !tmU.sel && !tmU.top; $('tm-uall').indeterminate = !!tmU.sel && tmU.sel.length > 0; $('tm-ualll').textContent = 'All ' + TM_U[tmU.k][1];
     }
-    function tmUseStart() { if (tmU.team !== teamShown) tmU = { team: teamShown, k: 'tool', sel: null }; $('tm-uk').value = tmU.k; tmUseList(); tmUseDraw(); }
+    function tmUseStart() { if (tmU.team !== teamShown) tmU = { team: teamShown, k: 'tool', sel: null, top: true }; $('tm-uk').value = tmU.k; tmUseList(); tmUseDraw(); }
     function tmUseClose() { var p = $('tm-upop'); if (p) { p.hidden = true; $('tm-ubtn').setAttribute('aria-expanded', 'false'); } }
     document.addEventListener('click', function (ev) { if (!ev.target.closest('.tm-uctl')) tmUseClose(); });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') tmUseClose(); });
@@ -3208,7 +3366,7 @@
         rows += '<button type="button" class="tm-lr sbt-tip" data-pick="stage" data-v="' + p[0] + '" data-tip="' + tip + '" aria-pressed="false"' + dis + '><i style="background:' + p[1] + '"></i><span>' + p[0] + '</span><b>' + n[i] + '</b><em>' + pc(n[i]) + '%</em></button>';
       });
       return '<section class="tm-sec tm-cards"><div class="tm-col"><div class="tm-card"><div class="tm-chd"><h2>Where the team is</h2><p class="tm-mu">' + (total - idle) + ' of ' + total + ' use AI, ' + (n[0] + n[1]) + ' use it regularly.</p></div><div class="tm-pie"><svg class="tm-donut" viewBox="0 0 120 120" role="group" aria-label="People by stage"><circle cx="60" cy="60" r="48" fill="none" stroke="#edf0f4" stroke-width="18"/>' + arcs + '<text x="60" y="60" text-anchor="middle" class="tm-dn">' + total + '</text><text x="60" y="74" text-anchor="middle" class="tm-ds">' + (total === 1 ? 'person' : 'people') + '</text></svg><div class="tm-legend">' + rows + '</div></div></div></div>' +
-        '<div class="tm-col"><div class="tm-ch"><div><h2>What they use</h2><p class="tm-mu">People using each. One person can be in several rows.</p></div><div class="tm-uctl"><span class="tm-usel"><select id="tm-uk" aria-label="Show"><option value="tool">Tools</option><option value="surf">Surfaces</option></select><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><button type="button" class="tm-ubtn" id="tm-ubtn" aria-haspopup="dialog" aria-expanded="false"><span id="tm-uval"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tm-upop" id="tm-upop" role="dialog" aria-label="Choose what to show" hidden><input type="search" id="tm-uq" aria-label="Search"><label class="tm-uo tm-uall"><input type="checkbox" id="tm-uall"><span id="tm-ualll"></span></label><div id="tm-ulist"></div></div></div></div><div class="tm-card"><p id="tm-usum" class="tm-us"></p><div id="tm-ubody"></div></div></div></section>';
+        '<div class="tm-col"><div class="tm-ch"><div><h2>What they use</h2><p class="tm-mu"><span id="tm-usub"></span></p></div><div class="tm-uctl"><span class="tm-usel"><select id="tm-uk" aria-label="Show"><option value="tool">Tools</option><option value="surf">Surfaces</option></select><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><button type="button" class="tm-ubtn" id="tm-ubtn" aria-haspopup="dialog" aria-expanded="false"><span id="tm-uval"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tm-upop" id="tm-upop" role="dialog" aria-label="Choose what to show" hidden><input type="search" id="tm-uq" aria-label="Search"><label class="tm-uo"><input type="checkbox" id="tm-utop"><span>Most used (top 4)</span></label><label class="tm-uo tm-uall"><input type="checkbox" id="tm-uall"><span id="tm-ualll"></span></label><div id="tm-ulist"></div></div></div></div><div class="tm-card"><p id="tm-usum" class="tm-us"></p><div id="tm-ubody"></div></div></div></section>';
     }
     function renderTeam() {
       var t = teamShown, people = teamPeople(t), head = headOf(t), g = tgoals[t];
@@ -3256,7 +3414,7 @@
     document.addEventListener('click', tmClosePops);
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') tmClosePops(); });
     $('view-team').addEventListener('input', function (ev) { if (ev.target.id === 'tm-uq') { var tq = ev.target.value.trim().toLowerCase(); Array.prototype.forEach.call($('tm-ulist').children, function (l) { l.hidden = l.textContent.toLowerCase().indexOf(tq) < 0; }); return; } if (ev.target.id === 'tm-q') { tmF.q = ev.target.value.trim().toLowerCase(); tmF.page = 1; tmRows(); } });
-    $('view-team').addEventListener('change', function (ev) { if (ev.target.id === 'tm-uk') { tmU.k = ev.target.value; tmU.sel = null; tmUseClose(); tmUseList(); tmUseDraw(); return; } if (ev.target.closest('#tm-upop') && ev.target.type === 'checkbox') { var bx = Array.prototype.slice.call($('tm-ulist').querySelectorAll('input')); if (ev.target.id === 'tm-uall') bx.forEach(function (b) { b.checked = ev.target.checked; }); var on = bx.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }); tmU.sel = on.length === bx.length ? null : on; $('tm-uall').checked = !tmU.sel; $('tm-uall').indeterminate = !!tmU.sel && on.length > 0; tmUseDraw(); return; } if (ev.target.id === 'tm-size') { tmF.size = +ev.target.value; tmF.page = 1; tmRows(); } });
+    $('view-team').addEventListener('change', function (ev) { if (ev.target.id === 'tm-uk') { tmU.k = ev.target.value; tmU.sel = null; tmU.top = true; tmUseClose(); tmUseList(); tmUseDraw(); return; } if (ev.target.id === 'tm-utop') { tmU.sel = null; tmU.top = ev.target.checked; tmUseList(); tmUseDraw(); return; } if (ev.target.closest('#tm-upop') && ev.target.type === 'checkbox') { tmU.top = false; var bx = Array.prototype.slice.call($('tm-ulist').querySelectorAll('input')); if (ev.target.id === 'tm-uall') bx.forEach(function (b) { b.checked = ev.target.checked; }); var on = bx.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }); tmU.sel = on.length === bx.length ? null : on; $('tm-utop').checked = false; $('tm-uall').checked = !tmU.sel; $('tm-uall').indeterminate = !!tmU.sel && on.length > 0; tmUseDraw(); return; } if (ev.target.id === 'tm-size') { tmF.size = +ev.target.value; tmF.page = 1; tmRows(); } });
     $('view-team').addEventListener('click', function (ev) {
       var bar = ev.target.closest('[data-pick]');
       if (ev.target.closest('#tm-ubtn')) { var up = $('tm-upop'); up.hidden = !up.hidden; $('tm-ubtn').setAttribute('aria-expanded', String(!up.hidden)); if (!up.hidden) $('tm-uq').focus(); return; }
@@ -3378,6 +3536,14 @@
       function split(s) { return s.replace(/…$/, '').split(', '); }
       var FULL = { 'Claude Cod': 'Claude Code', 'Clau': 'Claude' };
       function vals(k, r) { return k === 'stage' ? [r[1]] : k === 'dept' ? [r[7]] : split(k === 'surf' ? r[5] : r[6]).map(function (v) { return FULL[v] || v; }); }
+      (function () {
+        var ul = document.getElementById('pf-pts'); if (!ul) return;
+        var oc = rows().filter(function (x) { return x.r[1] === 'Occasional'; });
+        var one = oc.filter(function (x) { return vals('tool', x.r).filter(function (v) { return v && v !== 'None'; }).length === 1; }).length;
+        ul.innerHTML = '<li><span>12 people moved up a stage this month.</span></li>'
+          + '<li><span>9 people haven\u2019t used AI in the last 30 days.</span></li>'
+          + '<li><span>' + (one * 2 > oc.length ? 'Most' : 'Some') + ' people at Occasional (' + one + ' of ' + oc.length + ') use only one tool.</span></li>';
+      })();
       function options(k) {
         var o = []; rows().forEach(function (x) { vals(k, x.r).forEach(function (v) { if (o.indexOf(v) < 0) o.push(v); }); });
         return o.sort(function (a, b) { return k === 'stage' ? ORDER.indexOf(a) - ORDER.indexOf(b) : a.localeCompare(b); });
@@ -3682,7 +3848,7 @@
 </script>
 <script>
 (function () {
-  var MAP = [['By department', '.ad-pager .pager__range'], ['People and their AI use', '#pf-range'], ["Activity we can't attribute to a person", '#uf-range'], ['Employee list', '#e-pg-range'], ['Teams', null]];
+  var MAP = [['Adoption by department', '.ad-pager .pager__range'], ['People and their AI use', '#pf-range'], ["Activity we can't attribute to a person", '#uf-range'], ['Employee list', '#e-pg-range'], ['Teams', null]];
   var found = null;
   function update() {
     var hs = document.querySelectorAll('#view-employees h2, #view-employees h3');
@@ -3783,6 +3949,172 @@
   new MutationObserver(soon).observe(document.body, { childList: true, subtree: true });
   window.addEventListener('resize', soon);
   soon();
+})();
+</script>
+<script>
+/* Notifications panel and account menu for pages other than Overview (newv1.html has its own). */
+(function () {
+  if (window.parent !== window && /[?&]frame\b/.test(location.search)) return; /* inside the app frame, the app's own menus are used */
+  var bell = document.querySelector('.top__right .bell, .hbar__bell');
+  var av = document.querySelector('.top__right .avatar');
+  function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
+  var BELL = svg('<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/>');
+  var style = document.createElement('style');
+  style.textContent =
+    '.tb-ico svg, .tb-panel svg, .tb-menu svg, .tb-prof svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }' +
+    '.tb-ico { cursor: pointer; border-radius: 50%; }' +
+    '.tb-prof { position: relative; display: inline-block; }' +
+    '.tb-prof button.tb-av { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid #e3e8ee; border-radius: 50%; background: #fff; color: #4f566b; cursor: pointer; }' +
+    '.tb-prof button.tb-av svg { width: 16px; height: 16px; }' +
+    '.tb-menu { position: absolute; z-index: 200; top: calc(100% + 6px); right: 0; width: 210px; padding: 4px; border: 1px solid #e3e8ee; border-radius: 10px; background: #fff; box-shadow: 0 6px 20px rgba(26,31,54,.12); text-align: left; }' +
+    '.tb-menu[hidden] { display: none; }' +
+    '.tb-who { padding: 7px 10px 9px; margin-bottom: 4px; border-bottom: 1px solid #edf0f4; line-height: 1.35; }' +
+    '.tb-who b { display: block; font-size: 13px; font-weight: 600; } .tb-who span { display: block; font-size: 12px; color: #6b7385; }' +
+    '.tb-out { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 10px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 13px; font-weight: 500; text-align: left; cursor: pointer; }' +
+    '.tb-out:hover { background: #f5f6f8; } .tb-out svg { width: 15px; height: 15px; color: #6b7385; }' +
+    '.tb-scrim { position: fixed; inset: 0; z-index: 210; background: rgba(26,31,54,.32); }' +
+    '.tb-panel { position: fixed; z-index: 211; top: 0; right: 0; bottom: 0; width: min(440px, 100%); display: flex; flex-direction: column; background: #fff; color: #1a1f36; text-align: left; }' +
+    '.tb-scrim[hidden], .tb-panel[hidden] { display: none; }' +
+    '.tb-scroll { flex: 1; overflow-y: auto; padding: 0 24px 36px; } .tb-none { margin: 18px 0 0; font-size: 14px; color: #6b7385; } .tb-foot { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 24px; border-top: 1px solid #edf0f4; background: #fff; } .tb-btn { display: inline-flex; align-items: center; border: 1px solid #d5dbe4; border-radius: 6px; height: 32px; padding: 0 12px; background: #fff; color: #1a1f36; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; } .tb-btn:disabled { opacity: .4; cursor: default; } .tb-btn--dark { border-color: #262626; background: #262626; color: #fff; }' +
+    '.tb-bar { display: flex; justify-content: flex-end; align-items: center; height: 52px; margin-right: -8px; }' +
+    '.tb-x { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 6px; background: none; cursor: pointer; } .tb-x svg { width: 18px; height: 18px; }' +
+    '.tb-panel h2 { margin: 0; font-size: 17px; font-weight: 700; }' +
+    '.tb-list { margin: 18px 0 0; padding: 0; list-style: none; } .tb-list li + li { border-top: 1px solid #edf0f4; }' +
+    '.tb-msg { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 12px; padding: 14px 8px; margin: 0 -8px; border-radius: 10px; color: inherit; text-decoration: none; }' +
+    'a.tb-msg:hover { background: #fafbfc; }' +
+    '.tb-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #f5f6f8; color: #4f566b; } .tb-ic svg { width: 17px; height: 17px; }' +
+    '.tb-ic--crit { background: #fdecea; color: #d3262b; } .tb-ic--late { background: #fbe3c4; color: #9a5a12; }' +
+    '.tb-h { display: block; font-size: 14px; font-weight: 600; } .tb-t { display: block; margin-top: 2px; font-size: 14px; line-height: 1.5; color: #3b4252; }' +
+    '.tb-d { display: block; margin-top: 4px; font-size: 12.5px; color: #6b7385; } .tb-d.is-late { color: #b5651d; }';
+  document.head.appendChild(style);
+
+  if (bell) {
+    /* the same two items the Overview panel shows */
+    var item = function (cls, icon, head, text, due, late) {
+      return '<li><a class="tb-msg" href="newv1.html?go=1"><span class="tb-ic ' + cls + '">' + svg(icon) + '</span><span><span class="tb-h">' + head + '</span><span class="tb-t">' + text + '</span><span class="tb-d' + (late ? ' is-late' : '') + '">' + due + '</span></span></a></li>';
+    };
+    var scrim = document.createElement('div'); scrim.className = 'tb-scrim'; scrim.hidden = true;
+    var panel = document.createElement('aside'); panel.className = 'tb-panel'; panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Notifications');
+    panel.innerHTML = '<div class="tb-scroll"><div class="tb-bar"><button type="button" class="tb-x" aria-label="Close">' + svg('<path d="M6 6l12 12M18 6 6 18"/>') + '</button></div><h2>Notifications</h2><ul class="tb-list">' +
+      '<li><div class="tb-msg"><span class="tb-ic">' + BELL + '</span><span><span class="tb-h">Welcome back, Mark</span><span class="tb-t">Here is what needs you now.</span></span></div></li>' +
+      item('tb-ic--crit', '<path d="M5 21V4M5 4.5h12l-3 4 3 4H5"/>', 'Critical finding', '14 AI seats are still active for people who have left; 3 were used in September.', 'Due 16/10/26') +
+      item('tb-ic--late', '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/>', 'Overdue finding', 'The client-intake agent has had no named owner since 14 September.', 'Due 21/09/26', true) + '</ul></div><div class="tb-foot"><button type="button" class="tb-btn tb-read">Read all</button><a class="tb-btn tb-btn--dark" href="configurations.html#notifications" target="_top">Manage notifications</a></div>';
+    var readAll = panel.querySelector('.tb-read');
+    var markRead = function () {
+      var l = panel.querySelector('.tb-list'); if (l) l.outerHTML = '<p class="tb-none">No new notifications.</p>';
+      readAll.disabled = true; var dot = document.createElement('style'); dot.textContent = '.bell::after, .hbar__bell::after, .hbar__bell > i, .hbar__bell > b { display: none !important; }'; document.head.appendChild(dot);
+    };
+    readAll.addEventListener('click', function () { markRead(); try { sessionStorage.setItem('cygRead', '1'); } catch (x) {} });
+    try { if (sessionStorage.getItem('cygRead')) setTimeout(markRead, 0); } catch (x) {}
+    document.body.appendChild(scrim); document.body.appendChild(panel);
+    var shut = function () { panel.hidden = scrim.hidden = true; };
+    var open = function (e) { e.preventDefault(); e.stopPropagation(); panel.hidden = scrim.hidden = false; panel.querySelector('.tb-x').focus(); };
+    bell.classList.add('tb-ico'); bell.setAttribute('role', 'button'); bell.setAttribute('tabindex', '0'); bell.setAttribute('aria-label', 'Notifications');
+    bell.addEventListener('click', open);
+    bell.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') open(e); });
+    scrim.addEventListener('click', shut); panel.querySelector('.tb-x').addEventListener('click', shut);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+  }
+
+  if (av) {
+    var wrap = document.createElement('div'); wrap.className = 'tb-prof';
+    wrap.innerHTML = '<button type="button" class="tb-av" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu">' + svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>') + '</button><div class="tb-menu" role="menu" hidden><div class="tb-who"><b>Mark</b><span>Kestrel Vane Consulting</span></div><button type="button" class="tb-out" role="menuitem">' + svg('<path d="M9 4.5H6.5A1.5 1.5 0 0 0 5 6v12a1.5 1.5 0 0 0 1.5 1.5H9M15 8l4 4-4 4M19 12H9"/>') + 'Log out</button></div>';
+    av.parentNode.replaceChild(wrap, av);
+    var btn = wrap.querySelector('.tb-av'), menu = wrap.querySelector('.tb-menu');
+    var set = function (on) { menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(menu.hidden); });
+    menu.addEventListener('click', function (e) { e.stopPropagation(); });
+    wrap.querySelector('.tb-out').addEventListener('click', function () { location.href = 'login.html'; });
+    document.addEventListener('click', function () { set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  }
+})();
+</script>
+<script>
+/* Account pop-up: opens from the name at the top of the account menu. Sample data only. */
+(function () {
+  var whos = document.querySelectorAll('.prof__who, .tb-who'); if (!whos.length) return;
+  function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
+  var USER = svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>'), SHIELD = svg('<path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6c3 0 5.5-1 8-3 2.5 2 5 3 8 3z"/><path d="m9 12 2 2 4-4"/>'), PLUS = svg('<path d="M12 5v14M5 12h14"/>');
+  var style = document.createElement('style');
+  style.textContent = [
+    '.ac-open { cursor: pointer; border-radius: 6px; } .ac-open:hover, .ac-open:focus-visible { background: #f5f6f8; outline: none; }',
+    '.ac-scrim { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 16px; background: rgba(26,31,54,.4); }',
+    '.ac-scrim[hidden], .ac [hidden] { display: none !important; }',
+    '.ac { position: relative; display: grid; grid-template-columns: 220px minmax(0,1fr); width: min(860px, 100%); height: min(600px, 100%); overflow: hidden; border-radius: 12px; background: #fff; color: #1a1f36; box-shadow: 0 20px 50px rgba(26,31,54,.24); text-align: left; }',
+    '.ac svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }',
+    '.ac button { font: inherit; color: inherit; cursor: pointer; }',
+    '.ac-side { padding: 28px 14px; background: #fafbfc; border-right: 1px solid #edf0f4; }',
+    '.ac-side h2 { margin: 0; padding: 0 10px; font-size: 22px; font-weight: 700; } .ac-side p { margin: 4px 0 20px; padding: 0 10px; font-size: 13px; color: #6b7385; }',
+    '.ac-tab { display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; margin-bottom: 2px; padding: 0 10px; border: 0; border-radius: 8px; background: none; font-size: 14px; text-align: left; }',
+    '.ac-tab[aria-selected="true"] { background: #ececec; font-weight: 600; }',
+    '.ac-body { overflow-y: auto; padding: 24px 28px; } .ac-body h3 { margin: 0 0 16px; font-size: 17px; font-weight: 700; }',
+    '.ac-row { display: grid; grid-template-columns: 150px minmax(0,1fr) auto; gap: 12px; align-items: start; padding: 20px 0; border-top: 1px solid #edf0f4; font-size: 14px; }',
+    '.ac-row > b { font-weight: 500; line-height: 30px; } .ac-row > .ac-btn { justify-self: end; } .ac-val { min-height: 30px; line-height: 30px; overflow-wrap: anywhere; }',
+    '.ac-pic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #ececec; color: #4f566b; } .ac-pic svg { width: 26px; height: 26px; }',
+    '.ac-btn { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px; border: 1px solid #d5dbe4; border-radius: 6px; background: #fff; font-size: 13px !important; font-weight: 500; white-space: nowrap; }',
+    '.ac-btn--dark { border-color: #262626; background: #262626; color: #fff !important; } .ac-btn--bad { color: #d3262b !important; }',
+    '.ac-tag { margin-left: 8px; padding: 2px 7px; border-radius: 4px; background: #f0f1f4; font-size: 12px; color: #4f566b; }',
+    '.ac-x { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: none; }',
+    '.ac-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .ac-form input { flex: 1; min-width: 160px; height: 30px; padding: 0 10px; border: 1px solid #d5dbe4; border-radius: 6px; font: inherit; font-size: 13.5px; }',
+    '.ac-note { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: #6b7385; }',
+    '@media (max-width: 640px) { .ac { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .ac-side { padding: 16px 14px; border-right: 0; border-bottom: 1px solid #edf0f4; } .ac-side p { margin-bottom: 8px; } .ac-row { grid-template-columns: 1fr; gap: 6px; } .ac-row > :last-child { justify-self: start; } }'
+  ].join('');
+  document.head.appendChild(style);
+  var scrim = document.createElement('div'); scrim.className = 'ac-scrim'; scrim.hidden = true;
+  scrim.innerHTML = '<div class="ac" role="dialog" aria-modal="true" aria-label="Account">' +
+    '<div class="ac-side"><h2>Account</h2><p>Manage your account info.</p><div role="tablist">' +
+      '<button type="button" class="ac-tab" role="tab" data-tab="profile">' + USER + 'Profile</button><button type="button" class="ac-tab" role="tab" data-tab="security">' + SHIELD + 'Security</button></div></div>' +
+    '<div class="ac-body">' +
+      '<section data-pane="profile"><h3>Profile details</h3>' +
+        '<div class="ac-row"><b>Profile</b><div><div style="display:flex;align-items:center;gap:12px"><span class="ac-pic">' + USER + '</span><span id="ac-name">Mark</span></div><div class="ac-form" id="ac-nameform" hidden><input id="ac-namein" aria-label="Your name"><button type="button" class="ac-btn ac-btn--dark" data-act="savename">Save</button></div></div><button type="button" class="ac-btn" data-act="editname">Update profile</button></div>' +
+        '<div class="ac-row"><b>Email addresses</b><div><div id="ac-mails"><div class="ac-val">mark@kestrelvane.com<span class="ac-tag">Primary</span></div></div><div class="ac-form" id="ac-mailform" hidden><input id="ac-mailin" type="email" placeholder="name@company.com" aria-label="New email address"><button type="button" class="ac-btn ac-btn--dark" data-act="savemail">Add</button></div></div><button type="button" class="ac-btn" data-act="addmail">' + PLUS + 'Add email address</button></div>' +
+        '<div class="ac-row"><b>Connected accounts</b><div><span class="ac-note" hidden style="line-height:30px;margin:0">Connecting accounts is not set up in this prototype.</span></div><button type="button" class="ac-btn" data-act="connect">' + PLUS + 'Connect account</button></div>' +
+      '</section>' +
+      '<section data-pane="security"><h3>Security</h3>' +
+        '<div class="ac-row"><b>Password</b><div><div class="ac-val">\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022</div><span class="ac-note" hidden>Changing the password is not set up in this prototype.</span></div><button type="button" class="ac-btn" data-act="password">Update password</button></div>' +
+        '<div class="ac-row"><b>Active devices</b><div><div class="ac-val">Windows<span class="ac-tag">This device</span></div><span class="ac-note">Chrome<br>Bengaluru, India<br>Active now</span></div><span></span></div>' +
+        '<div class="ac-row"><b>Delete account</b><div><span class="ac-note" hidden style="line-height:30px;margin:0">Deleting an account is not set up in this prototype.</span></div><button type="button" class="ac-btn ac-btn--bad" data-act="delete">Delete account</button></div>' +
+      '</section>' +
+    '</div><button type="button" class="ac-x" aria-label="Close">' + svg('<path d="M6 6l12 12M18 6 6 18"/>') + '</button></div>';
+  document.body.appendChild(scrim);
+  function $(id) { return document.getElementById(id); }
+  function tab(k) {
+    scrim.querySelectorAll('.ac-tab').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === k)); });
+    scrim.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== k; });
+  }
+  function shut() { scrim.hidden = true; }
+  function open(e) {
+    e.stopPropagation();
+    document.querySelectorAll('.prof__menu, .tb-menu').forEach(function (m) { m.hidden = true; });
+    document.querySelectorAll('#prof-btn, .tb-av').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+    scrim.querySelectorAll('.ac-form, .ac-note[hidden]').forEach(function (n) { if (n.classList.contains('ac-form')) n.hidden = true; });
+    tab('profile'); scrim.hidden = false; scrim.querySelector('.ac-x').focus();
+  }
+  whos.forEach(function (w) {
+    w.classList.add('ac-open'); w.setAttribute('role', 'menuitem'); w.setAttribute('tabindex', '0'); w.setAttribute('aria-haspopup', 'dialog');
+    w.addEventListener('click', open);
+    w.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(e); } });
+  });
+  scrim.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (e.target === scrim || e.target.closest('.ac-x')) return shut();
+    var t = e.target.closest('.ac-tab'); if (t) return tab(t.getAttribute('data-tab'));
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var a = b.getAttribute('data-act');
+    if (a === 'editname') { $('ac-nameform').hidden = false; $('ac-namein').value = $('ac-name').textContent; $('ac-namein').focus(); }
+    else if (a === 'savename') {
+      var n = $('ac-namein').value.trim(); if (!n) return; $('ac-name').textContent = n; $('ac-nameform').hidden = true;
+      document.querySelectorAll('.prof__who b, .tb-who b').forEach(function (x) { x.textContent = n; });
+    }
+    else if (a === 'addmail') { $('ac-mailform').hidden = false; $('ac-mailin').focus(); }
+    else if (a === 'savemail') {
+      var i = $('ac-mailin'); if (!i.value.trim() || !i.checkValidity()) { i.reportValidity(); return; }
+      var d = document.createElement('div'); d.className = 'ac-val'; d.textContent = i.value.trim(); $('ac-mails').appendChild(d); i.value = ''; $('ac-mailform').hidden = true;
+    }
+    else { b.closest('.ac-row').querySelector('.ac-note').hidden = false; }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
 })();
 </script>
 </body>
