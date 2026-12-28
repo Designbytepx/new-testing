@@ -1658,6 +1658,18 @@
 .pg-track .is-done b, .pg-track .is-on b{ color: var(--ink); }
 .pg-track span{ display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
 .pg-track.is-lapsed .is-on i{ border-color: #c98a2b; background: #c98a2b; box-shadow: 0 0 0 4px rgba(201,138,43,.18); }
+/* outlined panel: the selected tab opens straight into one white box that holds everything it changes */
+#view-employees #aa-top .sc-pill[aria-pressed="true"]{ background: #fff; border-color: var(--line); border-bottom-color: #fff; }
+#view-employees #e-adoption{ margin: 0; padding: 20px 24px 0; background: #fff; border: solid var(--line); border-width: 0 1px; }
+#view-employees #e-adoption + #aa{ margin: 0; padding: 1px 24px 28px; background: #fff; border: solid var(--line); border-width: 0 1px 1px; border-radius: 0 0 12px 12px; }
+#view-employees #aa-top .ad__view::after{ left: 0; right: 0; background: var(--line); }
+/* stronger folder: darker outline, unselected tabs in light grey */
+#view-employees #e-adoption, #view-employees #e-adoption + #aa{ border-color: #c3cad5; }
+#view-employees #aa-top .ad__view::after{ background: #c3cad5; }
+#view-employees #aa-top .ad__view{ background: linear-gradient(#c3cad5, #c3cad5) bottom / 100% 1px no-repeat; }
+#view-employees #aa-top .sc-pill[aria-pressed="true"]{ border-color: #c3cad5; border-bottom-color: #fff; }
+#view-employees #aa-top .sc-pill:not([aria-pressed="true"]){ background: #f1f3f6; border-bottom-color: #c3cad5; }
+#view-employees #aa-top .sc-pill:not([aria-pressed="true"]):hover{ background: #e8ebf0; }
 </style>
 </head>
 <body>
