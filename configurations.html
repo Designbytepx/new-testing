@@ -777,6 +777,7 @@
     #sp-fields textarea { display: block; width: 100%; margin: 0 0 10px; padding: 10px 12px; border: 1px solid #d5dbe4; border-radius: 6px; font: inherit; font-size: 13.5px; line-height: 1.6; color: var(--ink); resize: vertical; }
     #sp-fields .st-hint { margin: 0 0 22px !important; }
     #sp-fields [hidden] { display: none; }
+    #cfg-notifications #nt-groups .nt-fix { border-color: transparent; background: none; }
 </style>
 </head>
 <body>
@@ -1658,7 +1659,7 @@ document.getElementById('cfg-value').addEventListener('click', function (e) {
   function row(n) {
     var i = all.indexOf(n);
     var freq = n.opts.length > 1 ? '<select class="nt-sel" data-freq="' + i + '" aria-label="Frequency: ' + n.name + '">' + options(n.opts, n.freq) + '</select>' : '<span class="nt-fix">' + n.freq + '</span>';
-    var time = '<span class="nt-fix">' + (n.freq === 'Monthly' ? 'When ready' : n.freq === H ? 'Every hour' : 'As it happens') + '</span>';
+    var time = '<span class="nt-fix">' + (n.freq === 'Monthly' ? 'When ready' : '\u2014') + '</span>';
     if (n.freq === D || n.freq === W) {
       time = (n.freq === W ? '<select class="nt-sel nt-day" data-day="' + i + '" aria-label="Day: ' + n.name + '">' + options(DAYS, n.day) + '</select>' : '') + '<button type="button" class="nt-tbtn" data-time="' + i + '" aria-expanded="false" aria-label="Time: ' + n.name + ', ' + n.time + '">' + n.time + CLOCK + '</button>';
     }

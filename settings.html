@@ -434,7 +434,7 @@
         </a>
         <a class="nav__item is-section" href="settings.html" aria-current="page" aria-expanded="true">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Settings<svg class="ico nav__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></a>
-        <div class="nav__sub" role="group" aria-label="Settings"><button type="button" class="nav__subitem" data-view="organisation">Organisation</button><button type="button" class="nav__subitem is-active" data-view="users">Users</button><button type="button" class="nav__subitem" data-view="permissions">Permissions</button></div>
+        <div class="nav__sub" role="group" aria-label="Settings"><button type="button" class="nav__subitem is-active" data-view="organisation">Organisation</button><button type="button" class="nav__subitem" data-view="users">Users</button><button type="button" class="nav__subitem" data-view="permissions">Permissions</button></div>
         <a class="nav__item" href="configurations.html" target="_top">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Configurations<svg class="ico nav__chev" viewBox="0 0 24 24" aria-hidden="true" style="margin-left:auto;width:16px;height:16px;color:#6b7385"><path d="m6 9 6 6 6-6"/></svg>
         </a>
@@ -1224,7 +1224,7 @@
       });
       root.querySelectorAll('[data-og-soon]').forEach(function (b) { b.addEventListener('click', function () { toast('Not set up in this prototype'); }); });
     })();
-    renderUsers(); renderRoles(); show({ '#organisation': 'organisation', '#permissions': 'permissions' }[location.hash] || 'users');
+    renderUsers(); renderRoles(); show({ '#users': 'users', '#permissions': 'permissions' }[location.hash] || 'organisation');
   </script>
 <script>
 /* Notifications panel and account menu for pages other than Overview (newv1.html has its own). */
