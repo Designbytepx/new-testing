@@ -77,6 +77,48 @@
     .hero h1 { font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
     .hero p { margin-top: 8px; max-width: 760px; font-size: 16px; line-height: 1.5; color: var(--muted); }
     .view[hidden] { display: none; }
+    .og { display: grid; gap: 16px; margin-top: 24px; }
+    .og-card { padding: 20px; border: 1px solid #e3e8ee; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(60, 66, 87, .05); }
+    .og-card h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .og-card h3 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+    .og-sub { margin: 6px 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+    .og-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .og-strip { display: flex; align-items: center; gap: 14px; padding-block: 16px; }
+    .og-strip .og-logo { flex: none; margin: 0; }
+    .og-id { flex: 1; min-width: 0; }
+    .og-id p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .og-reset[hidden], #og-finish[hidden] { display: none; }
+    .og-plbl { display: block; }
+    .og-people { margin-top: 0; min-width: 0; }
+    .pcards.og-tabs { margin-top: 8px; }
+    button.pcard { text-align: left; font: inherit; cursor: pointer; }
+    .og-tabsub { display: flex; align-items: center; gap: 6px; margin: 14px 0; font-size: 13.5px; color: var(--muted); }
+    .og-people .og-i [role="tooltip"] { white-space: pre-line; width: 320px; left: 0; transform: none; bottom: auto; top: calc(100% + 8px); }
+    .og-people .tbtn[hidden] { display: none; }
+    .og-table { width: 100%; min-width: 0 !important; table-layout: fixed; }
+    .og-table .og-act { width: 130px; text-align: right; }
+    .og-table td.og-act { overflow: visible; }
+    .og-table td.og-act .dbtn { margin-left: auto; border: 0; background: none; cursor: pointer; }
+    .og-table td.og-none { color: var(--muted); }
+    .og-table td.og-empty { padding: 32px 12px; text-align: center; color: var(--muted); }
+    .og-empty b { display: block; margin-bottom: 4px; color: var(--ink); }
+    .og-id .og-tzline { display: flex; align-items: center; gap: 6px; }
+    .og-tzline > .ico, .og-i .ico { width: 14px; height: 14px; }
+    .og-i { position: relative; display: inline-grid; cursor: help; }
+    .og-i [role="tooltip"] { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 20; width: 220px; transform: translateX(-50%); padding: 8px 10px; border-radius: 6px; background: #262626; color: #fff; font-size: 12px; line-height: 1.4; visibility: hidden; }
+    .og-i:hover [role="tooltip"], .og-i:focus [role="tooltip"] { visibility: visible; }
+    .og-hint { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+    .og-pfoot { justify-content: space-between; }
+    .og-logo { display: grid; place-items: center; width: 40px; height: 40px; margin-right: 4px; border-radius: 8px; background: #f1f3f6; font-size: 17px; font-weight: 600; color: var(--ink); overflow: hidden; }
+    .og-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .og-remove { padding: 0 6px; height: 30px; border: 0; background: none; font: inherit; font-size: 13.5px; color: var(--red); cursor: pointer; }
+    .og-remove:hover { text-decoration: underline; } .og-remove[hidden] { display: none; }
+    .og-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: var(--ink); }
+    .og-field { width: 320px; max-width: 100%; height: 34px; padding: 0 10px; border: 1px solid #d5dbe4; border-radius: 6px; background: #fff; font: inherit; font-size: 13.5px; color: var(--ink); }
+    select.og-field { -webkit-appearance: none; appearance: none; padding-right: 30px; cursor: pointer; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7385' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center; }
+    .og-name { width: 320px; }
+    .og-who { margin: 6px 0 8px; font-size: 13.5px; color: var(--muted); }
+    .og-team + .og-team { margin-top: 18px; padding-top: 16px; border-top: 1px solid #edf0f4; }
 
     /* ---------- Buttons, search, filters ---------- */
     .tbtn { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding-inline: 11px; border: 1px solid #d5dbe4; border-radius: 6px; background: #fff; font-size: 13.5px; font-weight: 500; color: var(--ink); white-space: nowrap; box-shadow: 0 1px 1px rgba(60, 66, 87, .06); }
@@ -392,7 +434,7 @@
         </a>
         <a class="nav__item is-section" href="settings.html" aria-current="page" aria-expanded="true">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Settings<svg class="ico nav__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></a>
-        <div class="nav__sub" role="group" aria-label="Settings"><button type="button" class="nav__subitem is-active" data-view="users">Users</button><button type="button" class="nav__subitem" data-view="permissions">Permissions</button></div>
+        <div class="nav__sub" role="group" aria-label="Settings"><button type="button" class="nav__subitem" data-view="organisation">Organisation</button><button type="button" class="nav__subitem is-active" data-view="users">Users</button><button type="button" class="nav__subitem" data-view="permissions">Permissions</button></div>
         <a class="nav__item" href="configurations.html" target="_top">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Configurations<svg class="ico nav__chev" viewBox="0 0 24 24" aria-hidden="true" style="margin-left:auto;width:16px;height:16px;color:#6b7385"><path d="m6 9 6 6 6-6"/></svg>
         </a>
@@ -425,6 +467,24 @@
         <div class="top__right">
           <span class="bell" aria-label="Notifications"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg></span>
           <span class="avatar" aria-label="Account"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span>
+        </div>
+      </div>
+
+      <!-- ===== Organisation ===== -->
+      <div class="view" id="view-organisation" hidden>
+        <section class="hero">
+          <h1>Organisation</h1>
+          <p>Your organisation's name and logo, its time zone, and who is accountable for its AI.</p>
+        </section>
+        <div class="og">
+          <section class="og-card og-strip"><span class="og-logo" id="og-logo">C</span><div class="og-id"><h2 id="og-title">Cygnos Demo Co.</h2><p class="og-tzline"><span id="og-tztext">Calcutta, Asia (India Standard Time)</span><span class="og-i" tabindex="0" aria-label="Used only when a machine doesn&#39;t report its own time zone."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span role="tooltip">Used only when a machine doesn&#39;t report its own time zone.</span></span></p></div><button type="button" class="tbtn" id="og-edit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4"/></svg>Edit</button></section>
+          <div class="og-people">
+            <div class="pcards pcards--6 og-tabs" role="tablist" aria-label="Accountability"><button type="button" role="tab" class="pcard is-on" data-ogtab="owners" aria-selected="true"><span>AI owners</span><b id="og-n-owners"></b></button><button type="button" role="tab" class="pcard" data-ogtab="heads" aria-selected="false"><span>Team heads</span><b id="og-n-heads"></b></button></div>
+            <p class="og-tabsub"><span id="og-tabtext" data-owners="The people accountable for how your organisation uses AI." data-heads="A team head sees their own team first and can act on its findings.">The people accountable for how your organisation uses AI.</span></p>
+            <div class="ftools"><div class="ftools__l"><label class="fsearch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="og-q" type="search" placeholder="Search by name or email" aria-label="Search"></label></div><div class="ftools__r"><button type="button" class="tbtn tbtn--primary" id="og-add"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add AI owner</button></div></div>
+            <div class="tablewrap"><table class="ftable og-table"><thead id="og-head"></thead><tbody id="og-body"></tbody></table></div>
+            <div class="pager"><div class="pager__l"><span>Rows per page</span><div class="fd-dd"><button type="button" class="fd-rng" id="og-pg-btn" aria-haspopup="listbox" aria-expanded="false"><span id="og-pg-size"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fd-rngmenu" id="og-pg-menu" role="listbox" hidden></div></div></div><div class="pager__r"><span class="pager__range" id="og-pg-range"></span><button type="button" class="pg-btn" id="og-prev" aria-label="Previous page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="pg-btn" id="og-next" aria-label="Next page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+          </div>
         </div>
       </div>
 
@@ -515,6 +575,28 @@
       <p class="bd-err" id="ur-err" hidden></p>
       <label class="bd-lbl" for="ur-desc">What is it for?</label><textarea class="bd-in" id="ur-desc" placeholder="For example: Reviews findings but cannot change them"></textarea>
       <div class="cm__foot"><button type="button" class="tbtn" id="ur-cancel">Cancel</button><button type="button" class="tbtn tbtn--primary" id="ur-save">Add role</button></div>
+    </div>
+  </div>
+  <!-- Edit organisation profile -->
+  <aside class="dp" id="og-panel" role="dialog" aria-labelledby="og-ptitle" aria-hidden="true">
+    <div class="dp__bar"><button type="button" class="dbtn" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="dp__scroll">
+      <h2 class="dp__title" id="og-ptitle">Edit profile</h2>
+      <span class="bd-lbl og-plbl">Logo</span>
+      <div class="og-row"><span class="og-logo" id="og-preview">C</span><button type="button" class="tbtn" id="og-change"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M5 13v6.5h14V13"/></svg>Change logo</button><button type="button" class="og-remove" id="og-remove" hidden>Remove logo</button><input type="file" id="og-file" accept="image/*" hidden></div>
+      <label class="bd-lbl" for="og-name">Organisation name</label><input class="bd-in" id="og-name" type="text" autocomplete="off">
+      <p class="bd-err" id="og-err" hidden></p>
+      <label class="bd-lbl" for="og-tz">Company time zone</label><select class="bd-in" id="og-tz"><option>Calcutta, Asia (India Standard Time)</option><option>London, Europe (Greenwich Mean Time)</option><option>New York, America (Eastern Standard Time)</option></select>
+      <p class="og-hint">Each machine's activity is counted in its own time zone. Activity from a machine that hasn't reported one is counted in this time zone.</p>
+    </div>
+    <div class="dp__foot og-pfoot"><button type="button" class="tbtn" data-close>Cancel</button><button type="button" class="tbtn tbtn--primary" id="og-save">Save</button></div>
+  </aside>
+  <div class="cm-scrim" id="ogm-scrim" hidden></div>
+  <div class="cm" id="ogm" role="dialog" aria-modal="true" aria-labelledby="ogm-title" hidden>
+    <div class="cm__box cm__box--form" tabindex="-1">
+      <h2 id="ogm-title"></h2>
+      <label class="bd-lbl" for="ogm-who">Member</label><select class="bd-in" id="ogm-who"></select>
+      <div class="cm__foot"><button type="button" class="tbtn" id="ogm-cancel">Cancel</button><button type="button" class="tbtn tbtn--primary" id="ogm-ok"></button></div>
     </div>
   </div>
   <div class="dp-scrim" id="scrim" aria-hidden="true"></div>
@@ -1007,9 +1089,9 @@
 
     /* ---------- Settings side menu ---------- */
     function show(v) {
-      closeMenu(); $('view-users').hidden = v !== 'users'; $('view-permissions').hidden = v !== 'permissions';
+      closeMenu(); $('view-organisation').hidden = v !== 'organisation'; $('view-users').hidden = v !== 'users'; $('view-permissions').hidden = v !== 'permissions';
       document.querySelectorAll('.nav__subitem').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-view') === v); });
-      document.title = 'Settings · ' + ({ users: 'Users', permissions: 'Permissions' })[v];
+      document.title = 'Settings · ' + ({ organisation: 'Organisation', users: 'Users', permissions: 'Permissions' })[v];
       try { history.replaceState(null, '', '#' + v); } catch (x) {}
     }
     /* Unsaved permission changes: asking before leaving the page, whether through the sub menu, the sidebar or closing the tab */
@@ -1043,7 +1125,106 @@
       var head = document.querySelector('.nav__item.is-section'), sub = document.querySelector('.nav__sub'); if (!head || !sub) return;
       head.addEventListener('click', function (e) { e.preventDefault(); var open = sub.hidden; sub.hidden = !open; head.setAttribute('aria-expanded', String(open)); });
     })();
-    renderUsers(); renderRoles(); show({ '#permissions': 'permissions' }[location.hash] || 'users');
+    /* ---------- Organisation ---------- */
+    (function () {
+      var root = $('view-organisation'), file = $('og-file'), name = 'Cygnos Demo Co.', tz = $('og-tz').value, src = '', draft = '';
+      var owners = [], heads = ['Data Science', 'Engineering', 'Finance', 'Marketing', 'Operations', 'Product', 'Sales'].map(function (t) { return { team: t, head: null }; });
+      var tab = 'owners', size = 10, page = 1, pickDone = null;
+      var members = users.filter(function (u) { return u.lastVisit; });
+      var DOTS = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" style="stroke-width:3;stroke-linecap:round"/></svg>';
+      function shutPick() { $('ogm').hidden = true; $('ogm-scrim').hidden = true; pickDone = null; }
+      function pickMember(title, ok, list, done) {
+        closeMenu(); $('ogm-title').textContent = title; $('ogm-ok').textContent = ok; pickDone = done;
+        var sel = $('ogm-who'); sel.textContent = ''; sel.add(new Option('Choose a member', ''));
+        list.forEach(function (u) { sel.add(new Option(u.name, u.email)); });
+        $('ogm-ok').disabled = true; $('ogm').hidden = false; $('ogm-scrim').hidden = false; sel.focus();
+      }
+      $('ogm-who').addEventListener('change', function () { $('ogm-ok').disabled = !this.value; });
+      $('ogm-cancel').addEventListener('click', shutPick); $('ogm-scrim').addEventListener('click', shutPick);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('ogm').hidden) shutPick(); });
+      $('ogm-ok').addEventListener('click', function () { var mail = $('ogm-who').value, f = pickDone, u = members.filter(function (m) { return m.email === mail; })[0]; shutPick(); if (u && f) f(u); });
+      function cell(tr, text, cls) { var td = document.createElement('td'); td.textContent = text; if (cls) td.className = cls; tr.appendChild(td); return td; }
+      function dots(tr, label, items) {
+        var td = cell(tr, '', 'og-act'), b = document.createElement('button'); b.type = 'button'; b.className = 'dbtn u-more'; b.setAttribute('aria-label', 'Actions for ' + label); b.innerHTML = DOTS; td.appendChild(b);
+        b.addEventListener('click', function (e) { e.stopPropagation(); openMenu(b, items); });
+      }
+      function nameHead(h) { pickMember('Name the ' + h.team + ' team head', 'Name as head', members, function (u) { h.head = u; renderOg(); toast(u.name + ' named as team head'); }); }
+      function renderOg() {
+        var own = tab === 'owners', q = $('og-q').value.trim().toLowerCase();
+        var all = (own ? owners : heads).filter(function (r) {
+          var u = own ? r.user : r.head, text = (own ? '' : r.team + ' ') + (u ? u.name + ' ' + u.email : '');
+          return (!q || text.toLowerCase().indexOf(q) > -1);
+        });
+        var pages = Math.max(1, Math.ceil(all.length / size)); page = Math.min(Math.max(page, 1), pages);
+        var from = (page - 1) * size, rows = all.slice(from, from + size), body = $('og-body');
+        $('og-head').innerHTML = '<tr>' + (own ? '<th>Name</th><th>Email</th><th>Named on</th>' : '<th>Team</th><th>Head</th><th>Email</th>') + '<th class="og-act"></th></tr>';
+        body.textContent = '';
+        rows.forEach(function (r) {
+          var tr = document.createElement('tr');
+          if (own) {
+            cell(tr, r.user.name); cell(tr, r.user.email); cell(tr, r.on);
+            dots(tr, r.user.name, [{ label: 'Remove', bad: true, run: function () { ask({ title: 'Remove AI owner?', msg: r.user.name + ' will no longer be an AI owner.', ok: 'Remove', danger: true }, function () { owners.splice(owners.indexOf(r), 1); renderOg(); toast('AI owner removed'); }); } }]);
+          } else {
+            cell(tr, r.team);
+            if (r.head) {
+              cell(tr, r.head.name); cell(tr, r.head.email);
+              dots(tr, r.team, [{ label: 'Change head', run: function () { nameHead(r); } }, { label: 'Remove head', bad: true, run: function () { ask({ title: 'Remove team head?', msg: r.head.name + ' will no longer head the ' + r.team + ' team.', ok: 'Remove', danger: true }, function () { r.head = null; renderOg(); toast('Team head removed'); }); } }]);
+            } else {
+              cell(tr, 'No head named', 'og-none'); cell(tr, '\u2014', 'og-none');
+              var td = cell(tr, '', 'og-act'), b = document.createElement('button'); b.type = 'button'; b.className = 'tbtn'; b.textContent = 'Name head'; td.appendChild(b); b.addEventListener('click', function () { nameHead(r); });
+            }
+          }
+          body.appendChild(tr);
+        });
+        if (!rows.length) body.innerHTML = '<tr><td colspan="4" class="og-empty">' + (own && !owners.length ? '<b>No AI owner named yet.</b>Add one to make someone accountable for AI.' : 'Nothing matches your search.') + '</td></tr>';
+        $('og-n-owners').textContent = owners.length;
+        $('og-n-heads').textContent = heads.filter(function (h) { return h.head; }).length + ' of ' + heads.length;
+        $('og-add').hidden = !own;
+        $('og-q').placeholder = own ? 'Search by name or email' : 'Search by team or name';
+        $('og-pg-range').textContent = all.length ? (from + 1) + '\u2013' + (from + rows.length) + ' of ' + all.length : '0 of 0';
+        $('og-pg-size').textContent = size; $('og-prev').disabled = page <= 1; $('og-next').disabled = page >= pages;
+        $('og-pg-menu').innerHTML = [10, 25, 50].map(function (n) { return '<button type="button" class="fd-opt" role="option" data-n="' + n + '" aria-selected="' + (n === size) + '"><i></i><span>' + n + ' rows</span></button>'; }).join('');
+      }
+      root.querySelectorAll('[data-ogtab]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          tab = b.getAttribute('data-ogtab'); page = 1; $('og-q').value = '';
+          root.querySelectorAll('[data-ogtab]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); x.classList.toggle('is-on', x === b); });
+          $('og-tabtext').textContent = $('og-tabtext').getAttribute('data-' + tab); renderOg();
+        });
+      });
+      $('og-add').addEventListener('click', function () {
+        var free = members.filter(function (u) { return !owners.some(function (o) { return o.user === u; }); });
+        pickMember('Add an AI owner', 'Name as AI owner', free, function (u) { owners.push({ user: u, on: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) }); renderOg(); toast(u.name + ' named as AI owner'); });
+      });
+      $('og-q').addEventListener('input', function () { page = 1; renderOg(); });
+      function ogPg(open) { $('og-pg-menu').hidden = !open; $('og-pg-btn').setAttribute('aria-expanded', String(open)); }
+      $('og-pg-btn').addEventListener('click', function (e) { e.stopPropagation(); ogPg($('og-pg-menu').hidden); });
+      document.addEventListener('click', function () { ogPg(false); });
+      $('og-pg-menu').addEventListener('click', function (e) { var o = e.target.closest('[data-n]'); if (!o) return; size = +o.getAttribute('data-n'); page = 1; ogPg(false); renderOg(); });
+      $('og-prev').addEventListener('click', function () { page--; renderOg(); });
+      $('og-next').addEventListener('click', function () { page++; renderOg(); });
+      renderOg();
+      function paint(el, url, n) { el.textContent = ''; if (!url) { el.textContent = (n.trim()[0] || 'C').toUpperCase(); return; } var img = new Image(); img.alt = 'Organisation logo'; img.src = url; el.appendChild(img); }
+      function preview() { paint($('og-preview'), draft, $('og-name').value); $('og-remove').hidden = !draft; }
+      $('og-edit').addEventListener('click', function () { draft = src; file.value = ''; $('og-name').value = name; $('og-tz').value = tz; $('og-err').hidden = true; preview(); showPanel('og-panel', 'og-name'); });
+      $('og-change').addEventListener('click', function () { file.click(); });
+      file.addEventListener('change', function () { if (!file.files[0]) return; draft = URL.createObjectURL(file.files[0]); preview(); });
+      $('og-remove').addEventListener('click', function () { draft = ''; file.value = ''; preview(); });
+      $('og-name').addEventListener('input', function () { $('og-err').hidden = true; preview(); });
+      function apply(n) { name = n; src = draft; tz = $('og-tz').value; $('og-tztext').textContent = tz; $('og-title').textContent = n; paint($('og-logo'), src, n); hidePanel(); toast('Profile saved'); }
+      $('og-save').addEventListener('click', function () {
+        var v = $('og-name').value.trim();
+        if (!v) { $('og-err').textContent = 'Enter a name.'; $('og-err').hidden = false; $('og-name').focus(); return; }
+        var named = v !== name, zoned = $('og-tz').value !== tz;
+        if (!named && !zoned) { apply(v); return; }
+        var msg = [];
+        if (named) msg.push('Everyone in your organisation will see the new name, \u201C' + v + '\u201D.');
+        if (zoned) msg.push('Activity from machines without their own time zone will be counted in ' + $('og-tz').value + '.');
+        ask({ title: named && zoned ? 'Save these changes?' : named ? 'Change organisation name?' : 'Change time zone?', msg: msg.join(' '), ok: named && zoned ? 'Save changes' : named ? 'Change name' : 'Change time zone', danger: false }, function () { apply(v); });
+      });
+      root.querySelectorAll('[data-og-soon]').forEach(function (b) { b.addEventListener('click', function () { toast('Not set up in this prototype'); }); });
+    })();
+    renderUsers(); renderRoles(); show({ '#organisation': 'organisation', '#permissions': 'permissions' }[location.hash] || 'users');
   </script>
 <script>
 /* Notifications panel and account menu for pages other than Overview (newv1.html has its own). */
@@ -1168,7 +1349,7 @@
       '<section data-pane="security"><h3>Security</h3>' +
         '<div class="ac-row"><b>Password</b><div><div class="ac-val">\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022</div><span class="ac-note" hidden>Changing the password is not set up in this prototype.</span></div><button type="button" class="ac-btn" data-act="password">Update password</button></div>' +
         '<div class="ac-row"><b>Active devices</b><div><div class="ac-val">Windows<span class="ac-tag">This device</span></div><span class="ac-note">Chrome<br>Bengaluru, India<br>Active now</span></div><span></span></div>' +
-        '<div class="ac-row"><b>Delete account</b><div><span class="ac-note" hidden style="line-height:30px;margin:0">Deleting an account is not set up in this prototype.</span></div><button type="button" class="ac-btn ac-btn--bad" data-act="delete">Delete account</button></div>' +
+        '<div class="ac-row"><b>Delete account</b><div><div class="ac-val" style="line-height:1.5;padding-top:5px">Only your super admin can remove your account.</div><span class="ac-note" hidden >Sending a request is not set up in this prototype.</span></div><button type="button" class="ac-btn" data-act="delete">Request removal</button></div>' +
       '</section>' +
     '</div><button type="button" class="ac-x" aria-label="Close">' + svg('<path d="M6 6l12 12M18 6 6 18"/>') + '</button></div>';
   document.body.appendChild(scrim);

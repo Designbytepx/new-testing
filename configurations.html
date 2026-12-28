@@ -390,26 +390,394 @@
   </style>
 <style>.nav__item[aria-expanded="false"] .nav__chev { transform: none; } .nav__sub[hidden] { display: none; }</style>
 <style>
+    #cfg-keys { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    #cfg-keys[hidden] { display: none; }
+    .ck-card { padding: 20px; border: 1px solid #e3e8ee; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(60, 66, 87, .05); }
+    .ck-card h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .ck-card h3 { margin: 18px 0 8px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+    .ck-sub, .ck-note { margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+    .ck-note { margin-top: 12px; } .ck-note[hidden] { display: none; }
+    .ck-note code { padding: 2px 5px; border-radius: 4px; background: #f7f8fa; font-size: 12px; overflow-wrap: anywhere; }
+    .ck-new { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 14px; }
+    .ck-new label, .ck-dd > span { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: var(--ink); }
+    .ck-new input, .ck-sel { height: 34px; border: 1px solid #d5dbe4; border-radius: 6px; background: #fff; font: inherit; font-size: 13.5px; color: var(--ink); }
+    .ck-new input { width: 240px; max-width: 100%; padding: 0 10px; }
+    .ck-new .tbtn { height: 34px; }
+    .ck-dd { position: relative; }
+    .ck-sel { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 140px; padding: 0 10px; cursor: pointer; }
+    .ck-sel .ico { width: 14px; height: 14px; color: #6b7385; }
+    .ck-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; min-width: 100%; padding: 6px; border: 1px solid #e3e8ee; border-radius: 10px; background: #fff; box-shadow: 0 8px 24px rgba(26, 32, 53, .12); }
+    .ck-menu[hidden] { display: none; }
+    .ck-menu button { display: flex; justify-content: space-between; gap: 16px; width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 13.5px; white-space: nowrap; text-align: left; color: var(--ink); cursor: pointer; }
+    .ck-menu button:hover, .ck-menu button[aria-selected="true"] { background: #f1f3f6; }
+    .ck-menu button[aria-selected="true"]::after { content: "\2713"; }
+    .ck-code { display: flex; align-items: flex-start; gap: 12px; }
+    .ck-code pre { flex: 1; min-width: 0; margin: 0; padding: 14px 16px; border: 1px solid #e3e8ee; border-radius: 8px; background: #f7f8fa; font-family: Consolas, ui-monospace, monospace; font-size: 12.5px; line-height: 1.7; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ck-code .tbtn { flex: none; }
+    .ck-wrap { margin-top: 12px; overflow-x: auto; }
+    .ck-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .ck-table th { padding: 8px 12px; border-bottom: 1px solid #edf0f4; font-size: 13px; font-weight: 600; text-align: left; white-space: nowrap; color: var(--muted); }
+    .ck-table td { padding: 32px 12px; border-bottom: 1px solid #edf0f4; text-align: center; color: var(--muted); }
+    .ck-table td b { display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    .ck-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ck-head .tbtn[hidden] { display: none; }
+    .ck-scrim { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(26, 32, 53, .35); }
+    .ck-scrim[hidden] { display: none; }
+    .ck-box { width: 100%; max-width: 420px; padding: 20px; border-radius: 12px; background: #fff; box-shadow: 0 16px 48px rgba(26, 32, 53, .2); }
+    .ck-box h2 { margin: 0 0 14px; font-size: 16px; font-weight: 600; color: var(--ink); }
+    .ck-box label, .ck-box .ck-dd > span { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: var(--ink); }
+    .ck-box input { display: block; width: 100%; height: 34px; margin-bottom: 14px; padding: 0 10px; border: 1px solid #d5dbe4; border-radius: 6px; font: inherit; font-size: 13.5px; color: var(--ink); }
+    .ck-box .ck-sel { width: 100%; }
+    .ck-box .ck-code { margin-top: 12px; }
+    .ck-scrim--side { place-items: stretch end; padding: 0; }
+    .ck-scrim--side .ck-box { display: flex; flex-direction: column; width: 400px; max-width: 100vw; height: 100%; padding: 0; border-radius: 0; box-shadow: -8px 0 32px rgba(26, 32, 53, .18); }
+    .ck-scrim--side header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 20px; border-bottom: 1px solid #edf0f4; }
+    .ck-scrim--side header h2 { margin: 0; }
+    .ck-x { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; }
+    .ck-x:hover { background: #eef0f4; color: var(--ink); }
+    #ck-form, #ck-done { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 18px 20px 0; }
+    #ck-form[hidden], #ck-done[hidden] { display: none; }
+    .ck-scrim--side .ck-foot { margin: auto -20px 0; padding: 16px 20px; border-top: 1px solid #edf0f4; }
+    #pv-cancel { margin-right: auto; }
+    .pv-body { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow-y: auto; padding: 18px 20px 0; }
+    .ck-two { margin-top: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; align-items: start; min-width: 0; }
+    .ck-two > section { min-width: 0; }
+    .ck-col h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .ck-col h3 { margin: 18px 0 8px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+    .ck-code { position: relative; }
+    .ck-code pre { padding-right: 48px !important; }
+    .ck-copy { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 1px solid #d5dbe4; border-radius: 6px; background: #fff; color: #4f566b; cursor: pointer; }
+    .ck-copy:hover { background: #f7f8fa; color: var(--ink); }
+    .ck-copy .ico { width: 15px; height: 15px; }
+    .ck-copy .ck-i-ok, .ck-copy.is-ok .ck-i-copy { display: none; }
+    .ck-copy.is-ok .ck-i-ok { display: block; color: #1f7a3d; }
+    .ck-copy:hover::after, .ck-copy:focus-visible::after, .ck-copy.is-ok::after, .ck-copy.is-show::after { content: attr(data-tip); position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); padding: 4px 8px; border-radius: 6px; background: #262626; color: #fff; font-size: 12px; white-space: nowrap; }
+    .ck-two { align-items: stretch !important; }
+    .ck-col { display: flex; flex-direction: column; }
+    .ck-panel { flex: 1; margin-top: 12px; padding: 0 16px 16px; border: 1px solid #e3e8ee; border-radius: 12px; }
+    .ck-panel > :first-child { margin-top: 16px; }
+    .ck-pts { padding-left: 18px; list-style: disc; }
+    .ck-pts li + li { margin-top: 4px; }
+    .ck-warn { display: flex; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #fdf4d7; color: #5c4310; }
+    .ck-warn .ico { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+    .ck-warn b { font-weight: 600; }
+    .ck-titlerow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ck-demo { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
+    .ck-act { width: 44px; text-align: right; }
+    td.ck-act { padding-top: 0 !important; padding-bottom: 0 !important; }
+    .ck-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ck-dots { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; vertical-align: middle; }
+    .ck-dots:hover { background: #eef0f4; color: var(--ink); }
+    .ck-dots .ico { width: 16px; height: 16px; stroke-width: 3; stroke-linecap: round; }
+    .ck-rowmenu { position: fixed; z-index: 40; min-width: 176px; padding: 6px; border: 1px solid #e3e8ee; border-radius: 10px; background: #fff; box-shadow: 0 8px 24px rgba(26, 32, 53, .14); }
+    .ck-rowmenu[hidden], .ck-toast[hidden] { display: none; }
+    .ck-rowmenu button { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 13.5px; text-align: left; color: var(--ink); cursor: pointer; }
+    .ck-rowmenu button:hover { background: #f1f3f6; }
+    .ck-rowmenu button.is-danger { color: var(--red); }
+    .ck-toast { position: fixed; left: 50%; bottom: 24px; z-index: 70; transform: translateX(-50%); margin: 0; padding: 8px 14px; border-radius: 8px; background: #262626; color: #fff; font-size: 13px; }
+    .ck-kind { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted); }
+    .ck-kcopy { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-left: 6px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; vertical-align: middle; }
+    .ck-kcopy:hover { background: #eef0f4; color: var(--ink); }
+    .ck-kcopy .ico { width: 14px; height: 14px; }
+    .ck-kcopy .ck-i-ok, .ck-kcopy.is-ok .ck-i-copy { display: none; }
+    .ck-kcopy.is-ok .ck-i-ok { display: block; color: #1f7a3d; }
+    #ck-form .ck-foot { justify-content: space-between; }
+    .ck-ebody input { margin-bottom: 0; }
+    .ck-setup { margin-top: 40px; }
+    .ck-setup h2 { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+    .ck-setup p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+    .ck-two .ck-col > h2 { font-size: 14px; }
+    .ck-two .ck-col > h2 .pv-i { vertical-align: middle; font-weight: 400; }
+    .ck-setup { margin-bottom: 8px; }
+    .ck-two .ck-panel { margin-top: 0; }
+    .ck-panel > h2:first-child { margin: 0 -16px; padding: 16px; border-bottom: 1px solid #e3e8ee; font-size: 14px; font-weight: 600; color: var(--ink); }
+    .ck-two { padding-top: 0; }
+    .ck-panel > h2 + * { margin-top: 16px; }
+    .ck-two code { overflow-wrap: anywhere; }
+    .ck-err { margin: 8px 0 0; font-size: 13px; color: var(--red); } .ck-err[hidden] { display: none; }
+    .ck-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ftools{ display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid #edf0f4; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ftools__l{ display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-width: 0; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fsearch{ display: flex; align-items: center; gap: 8px; flex: 0 0 240px; min-width: 0; height: 30px; padding-inline: 10px; border: 1px solid #e3e8ee; border-radius: 6px; background: #fff; color: #6b7385; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fsearch .ico{ width: 15px; height: 15px; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fsearch input{ flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 13px; color: var(--ink); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fsearch input::placeholder{ color: #8792a2; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fsearch:focus-within{ border-color: var(--accent-btn); box-shadow: 0 0 0 3px rgba(38, 38, 38, .15); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fchk{ display: flex; align-items: flex-start; gap: 9px; padding: 6px 0; font-size: 13.5px; line-height: 1.3; color: var(--ink); cursor: pointer; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fchk input{ appearance: none; -webkit-appearance: none; flex: none; width: 16px; height: 16px; margin: 1px 0 0; border: 1.5px solid #cfd4dc; border-radius: 4px; background: #fff; cursor: pointer; transition: background-color .12s ease, border-color .12s ease; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fchk input:checked{ border-color: var(--accent-btn); background: var(--accent-btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 10.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / 11px no-repeat; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fchk input:indeterminate{ border-color: var(--accent-btn); background: var(--accent-btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M5 10h10'/%3E%3C/svg%3E") center / 11px no-repeat; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fchk input:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fchk input:disabled{ opacity: .4; cursor: not-allowed; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fchk input:disabled + span{ color: var(--muted); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fchk small{ display: block; margin-top: 1px; font-size: 12.5px; color: var(--muted); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .tablewrap{ overflow-x: auto; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ftable{ width: 100%; min-width: 940px; table-layout: fixed; border-collapse: collapse; font-size: 14px; color: var(--ink); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ftable th{ padding: 12px 12px 8px; font-size: 12.5px; font-weight: 600; text-align: left; color: var(--muted); white-space: nowrap; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ftable td{ padding: 11px 12px; border-bottom: 1px solid #edf0f4; vertical-align: middle; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ftable tbody tr:not(.empty){ cursor: pointer; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ftable tbody tr:hover{ background: #fafbfc; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ftable tbody tr.is-selected{ background: #f3f3f3; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ftable .empty td{ padding: 28px 12px; text-align: center; color: var(--muted); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ftable tbody tr.is-checked{ background: #f6f6f6; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .pillbtn{ display: inline-flex; align-items: center; gap: 6px; height: 28px; padding-inline: 10px 12px; border: 1px solid #d5dbe4; border-radius: 999px; background: #fff; font-size: 13px; color: var(--ink); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .pillbtn .ico{ width: 15px; height: 15px; color: #6b7385; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .pillbtn:hover{ background: #f7f8fa; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .pillbtn.is-active{ border-color: var(--accent-btn); background: #f3f3f3; color: #262626; font-weight: 500; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .pillclear{ height: 28px; padding-inline: 10px; border-radius: 999px; font-size: 13px; color: var(--muted); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .pillclear:hover{ background: #f1f3f7; color: var(--ink); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ovpw{ position: relative; display: inline-flex; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fpop{ position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; width: 224px; padding: 12px; border: 1px solid #e3e8ee; border-radius: 10px; background: #fff; box-shadow: 0 6px 20px rgba(26, 31, 54, .12); font-size: 13px; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fpop h3{ margin: 0 0 8px; font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fpop__list{ display: grid; gap: 0; margin-bottom: 10px; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fpop__apply{ width: 100%; height: 32px; border-radius: 6px; background: var(--accent-btn); color: #fff; font-size: 13px; font-weight: 500; text-align: center; transition: background-color .15s ease; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fpop__apply:hover{ background: #404040; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .pager{ display: flex; align-items: center; justify-content: flex-end; gap: 24px; flex-wrap: wrap; padding: 12px 4px 0; font-size: 13px; color: var(--muted); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .pager__l, :is(#cfg-keys, #cfg-value, #cfg-notifications) .pager__r{ display: flex; align-items: center; gap: 10px; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .pager__range{ font-variant-numeric: tabular-nums; color: var(--text); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fd-dd{ position: relative; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fd-rng{ display: inline-flex; align-items: center; gap: 7px; height: 28px; padding-inline: 11px 8px; border: 1px solid #d5dbe4; border-radius: 6px; background: #fff; font-size: 13px; font-weight: 500; white-space: nowrap; color: var(--ink); box-shadow: 0 1px 1px rgba(60, 66, 87, .06); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fd-rng:hover{ background: #f7f8fa; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fd-rng[aria-expanded="true"]{ border-color: var(--accent-btn); box-shadow: 0 0 0 3px rgba(38, 38, 38, .15); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fd-rng .ico{ width: 14px; height: 14px; margin: 0; color: #4f566b; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fd-rngmenu{ position: absolute; z-index: 5; bottom: 34px; left: 0; width: 128px; padding: 8px 12px; border: 1px solid #e3e8ee; border-radius: 10px; background: #fff; box-shadow: 0 6px 20px rgba(26, 31, 54, .12); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fd-opt{ display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 0; font-size: 13.5px; line-height: 1.3; color: var(--ink); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fd-opt i{ flex: none; width: 16px; height: 16px; border: 1.5px solid #cfd4dc; border-radius: 50%; background: #fff; transition: background-color .12s ease, border-color .12s ease; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fd-opt[aria-selected="true"] i{ border-color: var(--accent-btn); background: var(--accent-btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 10.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / 11px no-repeat; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .pg-btn{ display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #d5dbe4; border-radius: 6px; background: #fff; color: var(--ink); box-shadow: 0 1px 1px rgba(60, 66, 87, .06); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .pg-btn:hover:not(:disabled){ background: #f7f8fa; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .pg-btn:disabled{ opacity: .4; cursor: default; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .pg-btn .ico{ width: 15px; height: 15px; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fc__b .fchk{ padding: 8px 0; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .fc__b .fchk b{ font-weight: 500; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) [hidden] { display: none !important; }
+    .ck-head h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ftools { margin-top: 0; }
+    .ck-title { margin: 8px 0 12px; padding: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .ck-title span { font-weight: 400; color: var(--muted); }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ftable { min-width: 760px; table-layout: auto; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ftable tbody tr { cursor: default; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .ftable .empty td { padding: 32px 12px; }
+    :is(#cfg-keys, #cfg-value, #cfg-notifications) .empty b { display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    #cfg-safe { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    #cfg-safe[hidden], #cfg-safe [hidden] { display: none !important; }
+    #cfg-safe h3 { margin: 22px 0 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+    .su-text { margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink); }
+    .su-ul { margin: 12px 0 0; padding-left: 20px; list-style: disc; font-size: 13.5px; line-height: 1.9; color: var(--muted); }
+    .su-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .su-gap { margin-top: 14px; }
+    .su-q { margin: 20px 0 0; padding: 0; border: 0; }
+    .su-q legend, .su-f label { display: block; margin-bottom: 6px; padding: 0; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+    .su-opt { display: flex; align-items: flex-start; gap: 9px; padding: 5px 0; font-size: 13.5px; line-height: 1.35; color: var(--ink); cursor: pointer; }
+    .su-opt input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--accent-btn); }
+    .su-opt small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); }
+    .su-f { margin-top: 18px; }
+    .su-f .ck-sub { margin-top: 5px; }
+    .su-in { width: 100%; height: 34px; padding: 0 10px; border: 1px solid #d5dbe4; border-radius: 6px; background: #fff; font: inherit; font-size: 13.5px; color: var(--ink); }
+    textarea.su-in { height: auto; padding: 8px 10px; line-height: 1.6; resize: vertical; }
+    .su-in:disabled { background: #f7f8fa; color: var(--muted); }
+    .su-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 12px; max-width: 720px; }
+    .su-save { height: 34px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--accent-btn); color: #fff; font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; }
+    .su-save:hover { background: #404040; }
+    .su-words { margin: 8px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+    .su-item { margin-top: 18px; }
+    .su-item + .su-item { padding-top: 18px; border-top: 1px solid #edf0f4; }
+    #cfg-safe .su-item h3 { margin: 0; }
+    .su-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .su-lead { margin: 6px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+    .su-pill { flex: none; padding: 3px 8px; border-radius: 4px; background: #dcf0e0; color: #1f7a3d; font-size: 12px; font-weight: 500; }
+    .su-pill--wait { background: #fbefc4; color: #7a5b00; }
+    .su-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; margin-top: 12px; padding: 26px 16px; border: 1px dashed #d5dbe4; border-radius: 10px; background: #fafbfc; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; }
+    .su-drop .ico { width: 24px; height: 24px; }
+    .su-drop b { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .su-a { color: #1d4f9c; text-decoration: none; }
+    .su-a:hover { text-decoration: underline; }
+    .su-toast { position: fixed; z-index: 400; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 10px 16px; border-radius: 8px; background: #262626; color: #fff; font-size: 13.5px; }
+    .nt-hero #cfg-p, .nt-hero .nt-sub { display: inline; margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
+    .nt-hero #cfg-h { margin-bottom: 8px; }
+    .nt-hero .nt-sub[hidden] { display: none; }
+    .nt-sub b { font-weight: 600; color: var(--ink); }
+    .nt-link { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-left: 4px; padding: 0; vertical-align: middle; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; }
+    .nt-link:hover { background: #eef0f4; color: var(--ink); }
+    .nt-link .ico { width: 15px; height: 15px; }
+    .nt-pend { margin-left: 8px; padding: 3px 8px; border-radius: 4px; background: #fbefc4; color: #7a5b00; font-size: 12px; }
+    .nt-pend[hidden] { display: none; }
+    .nt-g { display: grid; grid-template-columns: minmax(106px, 1fr) minmax(650px, 3fr); gap: 8px 12px; padding: 16px 20px; border: 1px solid #e3e8ee; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(60, 66, 87, .05); }
+    #nt-tools { border-bottom: 0; padding-bottom: 0; margin-top: 4px; }
+    .nt-all { margin-top: 20px; }
+    .nt-master { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 500; color: var(--ink); cursor: pointer; }
+    #cfg-notifications #nt-groups .nt-ck { justify-content: flex-start; align-self: stretch; align-items: center; padding: 0; }
+    .nt-ckh { white-space: nowrap; }
+    #nt-groups .nt-item { border-radius: 6px; }
+    #nt-groups:not(.is-off) .nt-item:hover { background: #f7f8fa; box-shadow: 0 0 0 6px #f7f8fa; }
+    #nt-groups .nt-item.is-unticked > .nt-sel, #nt-groups .nt-item.is-unticked > .nt-fix, #nt-groups .nt-item.is-unticked .nt-when { opacity: .75; }
+    #cfg-notifications #nt-groups .nt-ck input { width: 18px; height: 18px; }
+    #cfg-notifications #nt-groups .nt-ck input:not(:checked) { border-color: #8a93a3; }
+    #cfg-notifications .nt-ck input { margin: 0; }
+    #nt-groups.is-off .nt-item { opacity: .5; }
+    .nt-none { margin: 0; padding: 32px 0; text-align: center; font-size: 13.5px; color: var(--muted); border-bottom: 1px solid #edf0f4; }
+    .nt-all .nt-g { padding-left: 0; padding-right: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+    .nt-all #nt-groups .nt-g + .nt-g { border-top: 1px solid #edf0f4; }
+    #nt-groups .nt-g:last-child { border-bottom: 1px solid #edf0f4; }
+    .nt-g h2 { margin: 0; padding-top: 13px; line-height: 18px; font-size: 14px; font-weight: 600; color: var(--ink); }
+    .nt-g > div > p { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    .nt-item { display: grid; grid-template-columns: minmax(238px, 300px) 150px 150px 64px; justify-content: space-between; column-gap: 16px !important; align-items: center; gap: 12px; min-height: 44px; font-size: 13.5px; color: var(--ink); }
+    .nt-head { padding: 0 0 12px; border-bottom: 1px solid #edf0f4 !important; }
+    .nt-head > span { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .nt-head .nt-item { min-height: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .nt-head .nt-item span:nth-child(2), .nt-head .nt-item span:nth-child(3) { padding-left: 11px; }
+    .nt-sel, .nt-tbtn, .nt-fix { height: 32px; border: 1px solid #d5dbe4; border-radius: 6px; background-color: #fff; font: inherit; font-size: 13.5px; color: var(--ink); }
+    .nt-sel { width: 100%; min-width: 0; padding: 0 6px; cursor: pointer; }
+    .nt-tbtn { display: inline-flex; flex: 1; align-items: center; justify-content: space-between; gap: 6px; padding: 0 10px; cursor: pointer; }
+    .nt-tbtn .ico { width: 14px; height: 14px; color: var(--muted); }
+    .nt-sel:hover, .nt-tbtn:hover { background-color: #f7f8fa; }
+    .nt-fix { display: flex; flex: 1; align-items: center; padding: 0 11px; border-color: #e8ebf0; background-color: #f7f8fa; color: var(--muted); }
+    .nt-when { display: flex; gap: 8px; min-width: 0; }
+    .nt-item .nt-sel, .nt-item > .nt-fix, .nt-when { width: 150px; }
+    .nt-item .nt-sel { appearance: none; -webkit-appearance: none; padding: 0 30px 0 11px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7385' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center / 14px; }
+    .nt-item .nt-tbtn { padding: 0 10px 0 11px; }
+    .nt-when > .nt-tbtn, .nt-when > .nt-fix { flex: 1; min-width: 0; }
+    .nt-item .nt-when .nt-day { width: 68px; flex: none; padding: 0 24px 0 9px; background-position: right 7px center; }
+    .nt-item .nt-when .nt-day + .nt-tbtn { padding: 0 8px; }
+    @media (max-width: 1060px) { .nt-g { grid-template-columns: 1fr; } .nt-head > span { display: none; } }
+    .tp__pop.nt-tp { position: fixed; z-index: 70; }
+    #cfg-value { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    #cfg-value[hidden] { display: none; }
+    .vs-item { margin-top: 18px; }
+    .st-head { margin-bottom: 12px; }
+    .st-head h2 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .st-head .ck-sub { margin: 0; }
+    #st .ftable td.st-mut, #st .ftable td.st-val.is-miss { color: var(--muted); }
+    #st .ftable th.st-act, #st .ftable td.st-act { width: 100px; text-align: right; }
+    #st-fields fieldset { margin: 0; padding: 0; border: 0; }
+    #st-fields legend, #st-fields .st-lab { display: block; margin: 0 0 6px; padding: 0; font-size: 13px; font-weight: 500; color: var(--ink); }
+    .st-hint { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    /* one field style for every sidebar */
+    .ck-scrim--side .ck-box input:not([type="radio"]), .ck-scrim--side .ck-box select { display: block; width: 100%; height: 34px; margin: 0 0 14px; padding: 0 10px; border: 1px solid #d5dbe4; border-radius: 6px; background-color: #fff; font: inherit; font-size: 13.5px; color: var(--ink); }
+    .ck-scrim--side .ck-box select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7385' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center / 14px; cursor: pointer; }
+    .st-hint { margin-top: -6px !important; }
+    .st-cancel { margin-right: auto; }
+    .vs-item h3 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+    .vs-item .ck-sub { margin-top: 4px; }
+    .vs-val { margin: 8px 0 0; font-size: 14px; color: var(--ink); }
+    .vs-miss { margin: 8px 0; font-size: 13.5px; color: #9a5b00; }
+    .vs-item > .tbtn { margin-top: 0; } .vs-item > .ck-sub + .tbtn { margin-top: 8px; }
+    .vs-label { display: block; margin: 14px 0 6px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+    .vs-how { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 0 0 0 12px; border: 0; background: none; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; }
+    .vs-how .ico { width: 14px; height: 14px; }
+    .vs-sel { width: 100%; height: 34px; padding: 0 10px; border: 1px solid #d5dbe4; border-radius: 6px; background: #fff; font: inherit; font-size: 13.5px; color: var(--ink); }
+    .vs-gap { margin-top: 14px; }
+    .vs-warn { display: flex; gap: 12px; margin-top: 14px; padding: 14px 16px; border: 1px solid #f3dfbd; border-radius: 8px; background: #fdf3e6; font-size: 13.5px; line-height: 1.5; color: #9a5b00; }
+    .vs-warn .ico { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+    .vs-warn p { margin: 6px 0 0; }
+    .vs-toast { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+    #cfg-value .ftable th.dg-ck, #cfg-value .ftable td.dg-ck { width: 44px; }
+    #cfg-value .dg-ck .fchk { padding: 0; }
+    #cfg-value .ftable tbody tr { cursor: default; }
+    .ck-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #cfg-value .ftable th.dg-dl, #cfg-value .ftable td.dg-dl { width: 60px; text-align: right; overflow: visible; }
+    .dg-btn { position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid #e3e8ee; border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+    .dg-btn:hover { background: #f7f8fa; }
+    .dg-btn .ico { width: 15px; height: 15px; }
+    .dg-btn[data-tip]::after { content: attr(data-tip); position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); padding: 5px 9px; border-radius: 6px; background: #262626; color: #fff; font-size: 12px; white-space: nowrap; }
+    .dg-new { margin-left: 10px; padding: 3px 8px; border-radius: 4px; background: #dcf0e0; color: #1f7a3d; font-size: 12px; font-weight: 500; }
+    .pv-i { position: relative; display: inline-flex; vertical-align: -2px; cursor: help; }
+    .pv-i .ico { width: 14px; height: 14px; }
+    .pv-i [role=tooltip] { display: none; position: absolute; z-index: 40; left: -10px; top: calc(100% + 6px); width: 320px; padding: 10px 12px; border-radius: 8px; background: #262626; color: #fff; font-size: 12.5px; line-height: 1.5; }
+    .pv-i:hover [role=tooltip], .pv-i:focus [role=tooltip] { display: block; }
+    #cfg-value .ftable th.pv-act, #cfg-value .ftable td.pv-act { width: 100px; text-align: right; }
+    .pv-act .dg-btn + .dg-btn { margin-left: 6px; }
+    .dg-sub { margin: -8px 0 16px; padding: 0; }
+    .dg-dates { display: grid; gap: 8px; margin-bottom: 10px; font-size: 12.5px; color: var(--muted); }
+    .dg-dates input { display: block; width: 100%; height: 32px; margin-top: 4px; padding: 0 8px; border: 1px solid #d5dbe4; border-radius: 6px; font: inherit; color: var(--ink); }
     #cfg-notifications { margin-top: 24px; display: grid; gap: 16px; }
     #cfg-notifications[hidden] { display: none; }
-    .nf-card { padding: 20px; border: 1px solid #e3e8ee; border-radius: 10px; background: #fff; }
-    .nf-card h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+    #cfg-notifications .fchk { display: flex; align-items: flex-start; gap: 9px; padding: 6px 0; font-size: 13.5px; line-height: 1.3; color: var(--ink); cursor: pointer; }
+    #cfg-notifications .fchk input { appearance: none; -webkit-appearance: none; flex: none; width: 16px; height: 16px; margin: 1px 0 0; border: 1.5px solid #cfd4dc; border-radius: 4px; background: #fff; cursor: pointer; transition: background-color .12s ease, border-color .12s ease; }
+    #cfg-notifications .fchk input:checked { border-color: var(--accent-btn); background: var(--accent-btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 10.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / 11px no-repeat; }
+    #cfg-notifications .fchk input:indeterminate { border-color: var(--accent-btn); background: var(--accent-btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M5 10h10'/%3E%3C/svg%3E") center / 11px no-repeat; }
+    #cfg-notifications .fchk input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    #cfg-notifications .fchk input:disabled { opacity: .4; cursor: not-allowed; }
+    #cfg-notifications .fchk input:disabled + span { color: var(--muted); }
+    #cfg-notifications .fc { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(60, 66, 87, .05); }
+    #cfg-notifications .fc__h { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #fafbfc; }
+    #cfg-notifications .fc__chev { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 6px; color: #6b7385; }
+    #cfg-notifications .fc__chev:hover { background: #eef1f5; color: var(--ink); }
+    #cfg-notifications .fc__chev .ico { width: 16px; height: 16px; transition: transform .15s ease; }
+    #cfg-notifications .fc__chev[aria-expanded="false"] .ico { transform: rotate(-90deg); }
+    #cfg-notifications .fc__t { flex: 1; min-width: 0; }
+    #cfg-notifications .fc__t b { display: block; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    #cfg-notifications .fc__t small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); }
+    #cfg-notifications .fc__n { flex: none; font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--muted); }
+    #cfg-notifications .fc__b { padding: 8px 18px 10px 52px; border-top: 1px solid var(--line); }
+    #cfg-notifications .fc__b[hidden] { display: none; }
+    #cfg-notifications .fc__b .fchk { padding: 8px 0; }
+    #cfg-notifications .fc__b .fchk b { font-weight: 500; }
+    #cfg-notifications .tg { position: relative; display: block; flex: none; width: 44px; height: 26px; border: 1px solid #d5dae1; border-radius: 13px; background: #eceae6; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+    #cfg-notifications .tg::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(26, 31, 54, .25); transition: transform .15s ease; }
+    #cfg-notifications .tg[aria-checked="true"] { border-color: var(--accent-btn); background: var(--accent-btn); }
+    #cfg-notifications .tg[aria-checked="true"]::after { transform: translateX(18px); }
+    #cfg-notifications .tg:disabled { opacity: .55; cursor: default; }
     .nf-sub { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
-    .nf-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 20px; }
-    .nf-row b { font-size: 14px; font-weight: 500; color: var(--ink); }
-    .nf-sw { position: relative; flex: none; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 999px; background: #cfd4dc; cursor: pointer; }
-    .nf-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s ease; }
-    .nf-sw[aria-checked="true"] { background: var(--accent-btn); } .nf-sw[aria-checked="true"]::after { transform: translateX(16px); }
-    .nf-rule { margin-top: 20px; padding-top: 16px; border-top: 1px solid #edf0f4; }
+    #cfg-notifications .fc__b .nf-fields { margin: 8px 0 10px; }
+    #cfg-notifications .fc[data-g="rules"] { overflow: visible; }
+    #cfg-notifications [data-g="rules"] .fc__h { border-radius: 11px 11px 0 0; }
+    .tp { position: relative; }
+    .nf-fields .tp input { padding-right: 36px; }
+    .tp__btn { position: absolute; right: 4px; bottom: 3px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: #6b7385; cursor: pointer; }
+    .tp__btn:hover { background: #eef1f5; color: var(--ink); }
+    .tp__btn .ico { width: 16px; height: 16px; }
+    .tp__pop { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; display: flex; gap: 6px; padding: 8px; border: 1px solid #e3e8ee; border-radius: 10px; background: #fff; box-shadow: 0 8px 24px rgba(26, 32, 53, .12); }
+    .tp__pop[hidden] { display: none; }
+    .tp__pop span { display: block; padding: 2px 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; }
+    .tp__col { position: relative; width: 64px; height: 192px; overflow-y: auto; scrollbar-width: thin; }
+    .tp__col button { display: block; width: 100%; height: 32px; padding: 0; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 13.5px; text-align: center; color: var(--ink); cursor: pointer; }
+    .tp__col button:hover { background: #f1f3f6; }
+    .tp__col button[aria-selected="true"] { background: var(--accent-btn); color: #fff; }
+    .nf-lbl { display: flex; align-items: center; gap: 6px; }
+    .nf-i { position: relative; flex: none; display: grid; place-items: center; width: 15px; height: 15px; padding: 0; border: 1px solid #98a1b2; border-radius: 50%; background: none; font: italic 600 10px/1 Georgia, serif; color: #6b7385; cursor: help; }
+    .nf-i:hover::after, .nf-i:focus-visible::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: 220px; padding: 8px 10px; border-radius: 6px; background: #262626; color: #fff; font: 400 12.5px/1.4 system-ui, sans-serif; text-align: left; z-index: 20; }
+    #cfg-notifications .fc__b .nf-done { margin: 8px 0 4px; }
+    #cfg-notifications .fc__b .nf-done[hidden] { display: none; }
+    .nf-undo { padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: underline; cursor: pointer; }
+    .nf-undo[hidden] { display: none; }
     .nf-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 240px)); gap: 16px; align-items: start; margin-top: 16px; }
     .nf-fields label { display: block; font-size: 13px; font-weight: 500; color: var(--ink); }
     .nf-fields input, .nf-fields select { display: block; width: 100%; height: 34px; margin-top: 6px; padding: 0 10px; border: 1px solid #d5dbe4; border-radius: 6px; background: #fff; font: inherit; font-size: 13.5px; font-weight: 400; color: var(--ink); }
-    .nf-state { margin: 12px 0 0; font-size: 14px; color: var(--ink); }
     .nf-acts { display: flex; align-items: center; gap: 8px; margin-top: 16px; } .nf-acts .nf-sub { margin: 0; }
-    .nf-acts .tbtn[aria-pressed="true"] { border-color: var(--accent-btn); background: #f3f3f3; }
-    .nf-sw:focus-visible, .nf-fields input:focus-visible, .nf-fields select:focus-visible { outline: 2px solid #262626; outline-offset: 2px; }
+    #cfg-notifications .tg:focus-visible, .nf-fields input:focus-visible, .nf-fields select:focus-visible { outline: 2px solid #262626; outline-offset: 2px; }
     @media (max-width: 760px) { .nf-fields { grid-template-columns: 1fr; } }
-  </style>
+      /* one spacing rhythm for every sidebar: 24 around, 10 label to field, 22 between fields */
+    .ck-scrim--side .pv-body, .ck-scrim--side #ck-form, .ck-scrim--side #ck-done { padding: 24px 24px 0; }
+    .ck-scrim--side header { padding: 18px 24px; }
+    .ck-scrim--side .ck-foot { margin: auto -24px 0; padding: 16px 24px; }
+    .ck-scrim--side .ck-box label, .ck-scrim--side .ck-box .ck-dd > span, #st-fields legend, #st-fields .st-lab { margin-bottom: 10px; line-height: 1.4; }
+    .ck-scrim--side .ck-box input:not([type="radio"]), .ck-scrim--side .ck-box select, .ck-scrim--side .ck-box .ck-sel { height: 40px; margin-bottom: 22px; padding-left: 12px; }
+    .ck-scrim--side .ck-box .ck-dd .ck-sel { margin-bottom: 0; }
+    .ck-scrim--side .ck-box .ck-dd { margin-bottom: 22px; }
+    .ck-scrim--side .st-hint { margin-top: -10px !important; line-height: 1.6; }
+    #st-fields #st-effect { margin-top: -4px; font-size: 13px; color: var(--ink); }
+    #st-effect b { font-weight: 500; }
+    #st-effect ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.8; color: var(--muted); }
+    #st-fields .st-hint:empty { display: none; }
+    /* Safe Use: AI policy table and its sidebar */
+    #sp .st-head .su-text { margin: 8px 0 0; }
+    #cfg-safe, #sp { min-width: 0; }
+    #sp .ftable { width: 100%; min-width: 0 !important; }
+    #sp .ftable td { white-space: normal; overflow-wrap: anywhere; }
+    #sp .ftable td.sp-by { color: var(--muted); white-space: nowrap; }
+    #sp .ftable th.st-act, #sp .ftable td.st-act { width: 100px; text-align: right; }
+    .sp-sheet { margin: 12px 0 0; }
+    .sp-link { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: underline; cursor: pointer; }
+    #sp-fields fieldset { margin: 0 0 22px; padding: 0; border: 0; }
+    #sp-fields legend { padding: 0; }
+    #sp-fields legend, #sp-fields .st-lab { display: block; margin: 0 0 10px; font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--ink); }
+    #sp-modal #sp-fields label.sp-check { display: flex; flex-direction: row; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 13.5px; font-weight: 500; cursor: pointer; }
+    #sp-modal #sp-fields .sp-check input { width: 16px; height: 16px; margin: 0; padding: 0; accent-color: #262626; }
+    #sp-fields textarea { display: block; width: 100%; margin: 0 0 10px; padding: 10px 12px; border: 1px solid #d5dbe4; border-radius: 6px; font: inherit; font-size: 13.5px; line-height: 1.6; color: var(--ink); resize: vertical; }
+    #sp-fields .st-hint { margin: 0 0 22px !important; }
+    #sp-fields [hidden] { display: none; }
+</style>
 </head>
 <body>
   <div class="shell">
@@ -449,7 +817,7 @@
         </a>
         <a class="nav__item is-section" href="configurations.html" aria-current="page" aria-expanded="true">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Configurations<svg class="ico nav__chev" viewBox="0 0 24 24" aria-hidden="true" style="margin-left:auto;width:16px;height:16px;color:#6b7385"><path d="m6 15 6-6 6 6"/></svg></a>
-        <div class="nav__sub" role="group" aria-label="Configurations"><button type="button" class="nav__subitem is-active" data-view="notifications">Notifications</button><button type="button" class="nav__subitem" data-view="capture">Capture &amp; API keys</button><button type="button" class="nav__subitem" data-view="value">Value setup</button><button type="button" class="nav__subitem" data-view="safe-use">Safe Use</button></div>
+        <div class="nav__sub" role="group" aria-label="Configurations"><button type="button" class="nav__subitem is-active" data-view="notifications">Notification settings</button><button type="button" class="nav__subitem" data-view="capture">Capture &amp; API keys</button><button type="button" class="nav__subitem" data-view="value">Value setup</button><button type="button" class="nav__subitem" data-view="safe-use">Safe Use</button></div>
         <a class="nav__item" href="audit-log.html" target="_top">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3.5 2"/></svg>Audit log
         </a>
@@ -483,31 +851,335 @@
       </div>
 
       <section class="hero">
-        <h1 id="cfg-h">Notifications</h1>
+        <h1 id="cfg-h">Notification settings</h1>
         <p id="cfg-p">Nothing to set up here yet.</p>
+        <p class="nt-sub" id="nt-sub" hidden>They go to <b id="nt-mail">mark@kestrelvane.com</b><button type="button" class="nt-link" id="nt-change" title="Edit email address" aria-label="Edit email address"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button><span class="nt-pend" id="nt-pend" hidden></span></p>
       </section>
+      <div id="cfg-safe" hidden>
+        <section id="sp">
+          <div class="st-head"><h2>Your AI policy</h2><p class="ck-sub">Your company’s own statement of its AI policy. Cygnos checks your AI use against it: that the policy covers everyone with an AI seat, that contractors work apart from employees, that only listed connectors are turned on, and that leavers lose their AI access in time.</p><p class="su-text">Declared on 6 Oct 2026 by user_demo_demo-actor-000 (no longer a member of your organisation). This is your company’s own statement: Cygnos does not read the policy document.</p></div>
+          <div class="tablewrap"><table class="ftable"><thead><tr><th>Question</th><th>Answer</th><th>Confirm by</th><th class="st-act"><span class="ck-sr">Actions</span></th></tr></thead><tbody>
+              <tr data-k="pol"><td>Written AI acceptable-use policy</td><td class="sp-val">Yes</td><td class="sp-by">6 Oct 2027</td><td class="st-act"><button type="button" class="tbtn sp-open" aria-label="Edit: Written AI acceptable-use policy">Edit</button></td></tr>
+              <tr data-k="cover"><td>Who it covers</td><td class="sp-val">Employees, Contractors</td><td class="sp-by">6 Oct 2027</td><td class="st-act"><button type="button" class="tbtn sp-open" aria-label="Edit: Who it covers">Edit</button></td></tr>
+              <tr data-k="sep"><td>Contractors in separate AI workspaces</td><td class="sp-val">Yes</td><td class="sp-by">4 Apr 2027</td><td class="st-act"><button type="button" class="tbtn sp-open" aria-label="Edit: Contractors in separate AI workspaces">Edit</button></td></tr>
+              <tr data-k="conn"><td>AI connectors people may turn on</td><td class="sp-val">google_drive, github, slack, jira</td><td class="sp-by">4 Jan 2027</td><td class="st-act"><button type="button" class="tbtn sp-open" aria-label="Edit: AI connectors people may turn on">Edit</button></td></tr>
+              <tr data-k="days"><td>Days to remove a leaver’s AI access</td><td class="sp-val">7</td><td class="sp-by">6 Oct 2027</td><td class="st-act"><button type="button" class="tbtn sp-open" aria-label="Edit: Days to remove a leaver’s AI access">Edit</button></td></tr>
+          </tbody></table></div>
+          <p class="ck-sub sp-sheet">Prefer a spreadsheet? <button type="button" class="sp-link" data-na><span>Download template</span></button> · <button type="button" class="sp-link" data-na><span>Upload answers</span></button> <span class="pv-i" tabindex="0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span role="tooltip">Write your answers in the row under the header. Use yes or no in yes-or-no columns. Separate connectors with commas, semicolons or new lines, and leave it empty if none are allowed. For days, write 0 to 365, or none.</span></span></p>
+          <p class="ck-sub su-gap">Which AI tools and models are approved isn’t asked here: the checks read it from <a class="su-a" href="#">AI landscape › Approved AI tools</a>.</p>
+          <div class="ck-scrim ck-scrim--side" id="sp-modal" hidden>
+            <form class="ck-box" role="dialog" aria-modal="true" aria-labelledby="sp-mh" novalidate>
+              <header><h2 id="sp-mh"></h2><button type="button" class="ck-x" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+              <div class="pv-body">
+                <div id="sp-fields"></div>
+                <p class="ck-err" id="sp-err" role="alert" hidden></p>
+                <div class="ck-foot"><button type="button" class="tbtn st-cancel" data-close>Cancel</button><button type="submit" class="tbtn tbtn--primary">Save</button></div>
+              </div>
+            </form>
+          </div>
+        </section>
+        <section class="ck-card">
+          <h2>Who has acknowledged the policy</h2>
+          <p class="ck-sub">Whether the people with an AI seat have acknowledged the policy. Cygnos checks that enough of them have, from what your company records here.</p>
+          <p class="su-text">151 people are recorded as having acknowledged the policy, the latest on 5 Oct 2026.</p>
+          <fieldset class="su-q"><legend>Does your company record who has acknowledged the policy?</legend><label class="su-opt"><input type="radio" name="su-ack" checked><span>Keep the 151 people recorded now<small>The people already recorded stay as they are.</small></span></label><label class="su-opt"><input type="radio" name="su-ack"><span>Don’t say yet<small>The check reads “can’t be checked yet” until your company says who has acknowledged the policy.</small></span></label><label class="su-opt"><input type="radio" name="su-ack"><span>We don’t track this<small>The check fails, as your company’s own statement.</small></span></label><label class="su-opt"><input type="radio" name="su-ack"><span>We track it: upload who has acknowledged it<small>A sheet of each person’s work email and the day they acknowledged the policy. Cygnos matches the emails to the people it knows and keeps only who matched, never the emails.</small></span></label></fieldset>
+        </section>
+        <div><button type="button" class="su-save" data-na><span>Save the policy</span></button><p class="ck-sub">Saves both sections as one declaration, as of today. Each save is a new declaration, and the latest is in force. Saving with nothing changed confirms your answers as of today.</p></div>
+        <section class="ck-card">
+          <h2>Sensitive files</h2>
+          <p class="ck-sub">Safe Use finds sensitive files in two places: files in Google Drive that AI tools can reach and that are shared widely, such as with anyone who has the link, and files in Claude projects that your whole company can open. It knows a file is sensitive by the words in its name or, in Google Drive, by the folder it is in: it reads file names only, never what is inside a file. Add your company's own words and folders, as the starter words below cannot know what your company calls things.</p>
+          <p class="ck-sub">Your words are used on Google Drive once Cygnos reads it, and on Claude projects once you upload a Projects export on this page. Your folders are used on Google Drive only. Cygnos isn't reading your Google Drive yet: <a class="su-a" href="#">connect it on Sources</a>.</p>
+          <h3>Your kinds of sensitive file</h3>
+          <p class="ck-sub">A file is a kind when its name has one of the kind's words, as a whole word in any case: “contract” doesn't match “contractor”. Your kinds are tried in this order, before the starter words. Up to 50 kinds, each with up to 100 words.</p>
+          <p class="su-text">None yet: only the starter words below are used.</p>
+          <button type="button" class="tbtn" data-na><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add a kind</span></button>
+          <h3>Folders you mark sensitive</h3>
+          <p class="ck-sub">Every file directly in one of these Drive folders is sensitive, whatever its name. A folder inside one is not covered: mark it too. Up to 500 folders.</p>
+          <p class="su-text">None marked.</p>
+          <button type="button" class="tbtn" data-na><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add a folder</span></button>
+          <div class="su-gap"><button type="button" class="su-save" data-na><span>Save sensitive files</span></button></div>
+          <h3>Starter words</h3>
+          <p class="ck-sub">Cygnos's own words, tried after yours. They always apply.</p>
+          <p class="su-words"><b>Commercial legal</b>: sow, msa, nda, contract, term sheet, statement of work, settlement, acquisition, diligence, due diligence</p><p class="su-words"><b>Customer data</b>: customer list, client list, customer data, account list</p><p class="su-words"><b>People compensation</b>: compensation, salary, payroll, headcount, offer letter, performance review, severance, termination</p><p class="su-words"><b>Finance</b>: budget, forecast, invoice, p&amp;l, revenue, revenue plan</p><p class="su-words"><b>Security reports</b>: pentest, penetration test, vulnerability, security review</p><p class="su-words"><b>Board material</b>: board, board deck, board meeting, investor update, cap table</p>
+        </section>
+        <section class="ck-card">
+          <h2>Uploads</h2>
+          <p class="ck-sub">Files Safe Use reads that no connection gives yet. Cygnos counts each one’s age from the day you upload it, so upload an export taken that day.</p>
+          <div class="su-item"><div class="su-top"><h3>Workspace settings sheet</h3><span class="su-pill">Set up</span></div>
+            <p class="su-lead">Whether contractors work in workspaces of their own, apart from employees, and whether the connectors turned on are ones you allow.</p><p class="ck-sub">Uploaded on 15 Dec 2026. It counts until 15 Mar 2027.</p><p class="ck-sub">Counts for 90 days from the day it is uploaded.</p><p class="ck-sub">Fill in the template: one row for each workspace member, and one for each connector.</p>
+            <div class="su-btns"><button type="button" class="tbtn" data-na><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Download the sheet’s template</span></button></div>
+            <button type="button" class="su-drop" data-na><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg><b>Choose the workspace settings sheet, or drop it here</b><span>A CSV file, up to 5 MB</span></button>
+          </div>
+          <div class="su-item"><div class="su-top"><h3>Audit log export</h3><span class="su-pill">Set up</span></div>
+            <p class="su-lead">Leavers who still have access, one account signed in from two places, and projects shared with everyone in the company.</p><p class="ck-sub">Uploaded on 24 Dec 2026. It counts until 7 Jan 2027.</p><p class="ck-sub">Counts for 14 days from the day it is uploaded.</p><p class="ck-sub">Your Claude Enterprise activity feed, from its Compliance API: the events saved as JSON, or one event per line. Only each event’s id, type, time, who acted, the address they signed in from and the project it touched leave your browser.</p>
+            <button type="button" class="su-drop" data-na><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg><b>Choose the audit log export, or drop it here</b><span>A JSON file, or one JSON event per line, up to 25 MB</span></button>
+          </div>
+          <div class="su-item"><div class="su-top"><h3>Projects export</h3><span class="su-pill">Set up</span></div>
+            <p class="su-lead">Which files sit in projects, and whether everyone in the company can reach them.</p><p class="ck-sub">Uploaded on 22 Dec 2026. It counts until 21 Jan 2027.</p><p class="ck-sub">Counts for 30 days from the day it is uploaded.</p><p class="ck-sub">Claude gives no single download in this form. Build it from its Compliance API as JSON: one entry for each project, with uuid, display_name, is_private (true or false), creator_email and attachments, each with external_ref, display_name and attached_by_email. Only these leave your browser; a file’s contents never do.</p>
+            <button type="button" class="su-drop" data-na><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg><b>Choose the projects export, or drop it here</b><span>A JSON file, or one JSON project per line, up to 25 MB</span></button>
+          </div>
+        </section>
+        <section class="ck-card">
+          <h2>Set up on other pages</h2>
+          <p class="ck-sub">Safe Use reads these too. Each is set up on its own page.</p>
+          <div class="su-item"><div class="su-top"><h3>People list</h3><span class="su-pill">Set up</span></div>
+            <p class="su-lead">Who is an employee, a contractor or an agent, and who has left.</p>
+            <p class="ck-sub">Set up on <a class="su-a" href="employee.html">Settings › Employees</a>.</p>
+          </div>
+          <div class="su-item"><div class="su-top"><h3>Google directory</h3><span class="su-pill su-pill--wait">Can’t be checked yet</span></div>
+            <p class="su-lead">Your people, and who joined or left, kept current each day.</p><p class="ck-sub">Nothing has been given yet, so Cygnos can’t check this.</p>
+            <p class="ck-sub">Set up on <a class="su-a" href="#">Sources</a>.</p>
+          </div>
+          <div class="su-item"><div class="su-top"><h3>Google Drive</h3><span class="su-pill su-pill--wait">Can’t be checked yet</span></div>
+            <p class="su-lead">Which sensitive files are shared where AI tools can reach them.</p><p class="ck-sub">Nothing has been given yet, so Cygnos can’t check this.</p>
+            <p class="ck-sub">Set up on <a class="su-a" href="#">Sources</a>.</p>
+          </div>
+          <div class="su-item"><div class="su-top"><h3>Capture</h3><span class="su-pill">Set up</span></div>
+            <p class="su-lead">Which AI tools and models people use, and on which machines.</p>
+            <p class="ck-sub">Set up on <a class="su-a" href="#capture" data-go="capture">Settings › Capture &amp; API keys</a>.</p>
+          </div>
+          <div class="su-item"><div class="su-top"><h3>Approved AI tools</h3></div>
+            <p class="su-lead">Tools and models in use that nobody approved.</p><p class="ck-sub">Where it stands is shown on its own page.</p>
+            <p class="ck-sub">Set up on <a class="su-a" href="#">AI landscape › Approved AI tools</a>.</p>
+          </div>
+          <div class="su-item"><div class="su-top"><h3>Agents and their owners</h3></div>
+            <p class="su-lead">Agents with no named owner.</p><p class="ck-sub">Where it stands is shown on its own page.</p>
+            <p class="ck-sub">Set up on <a class="su-a" href="#">Score › Safe Use</a>.</p>
+          </div>
+        </section>
+        <section class="ck-card">
+          <h2>A seat used suddenly after no activity</h2>
+          <p class="ck-sub">Safe Use raises a finding when a seat with no activity for a while suddenly has a day of heavy use. These values decide when.</p>
+          <p class="su-text">Values in force: no activity for 30 days · then at least 3× this seat's own usual day · and at least 5 sessions that day. These are the defaults.</p>
+          <div class="su-three"><div class="su-f"><label for="su-idle">Days with no activity</label><input class="su-in" id="su-idle" type="number" placeholder="default 30"><p class="ck-sub">a whole number from 7 to 365</p></div><div class="su-f"><label for="su-times">Times this seat's own usual day</label><input class="su-in" id="su-times" type="number" placeholder="default 3"><p class="ck-sub">from 1.5 to 100</p></div><div class="su-f"><label for="su-min">Fewest sessions that day</label><input class="su-in" id="su-min" type="number" placeholder="default 5"><p class="ck-sub">a whole number from 1 to 1,000</p></div></div>
+          <p class="ck-sub su-gap">Leave a box empty to use its default.</p>
+          <div class="su-btns"><button type="button" class="su-save" data-na><span>Save</span></button></div>
+          <h3>Changes to these values</h3>
+          <p class="ck-sub">None yet. These values have never been changed.</p>
+        </section>
+        <section class="ck-card">
+          <h2>Pass marks</h2>
+          <p class="ck-sub">Two Safe Use checks pass only when a share reaches the mark your company sets. These marks decide where.</p>
+          <h3>People who have acknowledged the policy</h3>
+          <p class="ck-sub">The share of AI seats in use whose person is recorded as having acknowledged the policy, counted for employees and for contractors apart.</p>
+          <p class="su-text">Pass mark in force: 90%, the default.</p>
+          <div class="su-f"><label for="su-pm1">Pass mark (%)</label><input class="su-in" id="su-pm1" type="number" placeholder="default 90"><p class="ck-sub">A whole number from 1 to 100. Leave it empty to use the default.</p></div>
+          <p class="ck-sub su-gap">A change counts from the next time the Safe Use checks run.</p>
+          <div class="su-btns"><button type="button" class="su-save" data-na><span>Save the acknowledgment pass mark</span></button></div>
+          <p class="su-text">Changes to this pass mark</p>
+          <p class="ck-sub">None yet. This pass mark has never been changed.</p>
+          <h3>Audit-trail completeness</h3>
+          <p class="ck-sub">The share of the Safe Use checks that the sources Cygnos reads can answer.</p>
+          <p class="su-text">Pass mark in force: 80%, the default.</p>
+          <div class="su-f"><label for="su-pm2">Pass mark (%)</label><input class="su-in" id="su-pm2" type="number" placeholder="default 80"><p class="ck-sub">A whole number from 1 to 100. Leave it empty to use the default.</p></div>
+          <p class="ck-sub su-gap">A change counts at once, the next time Score › Safe Use is opened.</p>
+          <div class="su-btns"><button type="button" class="su-save" data-na><span>Save the audit-trail pass mark</span></button></div>
+          <p class="su-text">Changes to this pass mark</p>
+          <p class="ck-sub">None yet. This pass mark has never been changed.</p>
+        </section>
+        <section class="ck-card">
+          <h2>Known risks</h2>
+          <p class="ck-sub">Findings your company has decided to live with. Once an administrator and an AI owner or executive have both signed, the finding stops costing points in Safe Use until its review date.</p>
+          <p class="ck-sub">No risk has been listed yet.</p>
+          <h3>List a finding as a known risk</h3>
+          <div class="su-f"><label for="su-find">The finding</label><select class="su-in" id="su-find"><option>Choose a finding</option></select><p class="ck-sub">A live Safe Use finding: open, acknowledged or accepted.</p></div>
+          <div class="su-f"><label for="su-risk">The risk, in your words</label><textarea class="su-in" id="su-risk" rows="3"></textarea><p class="ck-sub">What your company accepts and why. The second signer, an AI owner or an executive, signs these exact words.</p></div>
+          <div class="su-f"><label for="su-date">Review date</label><select class="su-in" id="su-date" disabled><option>Choose the finding first</option></select><p class="ck-sub">At most 12 months away, or 90 days for a high finding. From that day the finding costs points again until both sides sign it again.</p></div>
+          <p class="ck-sub su-gap">Listing it is your signature, as administrator. One signature changes nothing in Safe Use: the finding stops costing points only once an AI owner or an executive signs too.</p>
+          <div class="su-btns"><button type="button" class="su-save" data-na><span>List and sign</span></button></div>
+        </section>
+      </div>
+      <div id="cfg-keys" hidden>
+        <section>
+          <div class="ck-titlerow"><h2 class="ck-title">Your keys <span id="ck-count"></span></h2><label class="ck-demo">Demo data<button type="button" class="tg" id="ck-demo" role="switch" aria-checked="false" aria-label="Demo data"></button></label></div>
+          <div class="ftools"><div class="ftools__l">
+            <label class="fsearch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="ck-q" placeholder="Search by name" aria-label="Search by name"></label>
+            <span class="ovpw"><button type="button" class="pillbtn" id="ck-type-btn" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="pl">Type</span></button><div class="fpop" id="ck-type-pop" role="dialog" aria-label="Type" hidden><h3>Type</h3><div class="fpop__list"></div><button type="button" class="fpop__apply">Apply</button></div></span>
+            <span class="ovpw"><button type="button" class="pillbtn" id="ck-state-btn" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="pl">State</span></button><div class="fpop" id="ck-state-pop" role="dialog" aria-label="State" hidden><h3>State</h3><div class="fpop__list"></div><button type="button" class="fpop__apply">Apply</button></div></span>
+            <button type="button" class="pillclear" id="ck-clear" hidden>Clear filters</button>
+          </div><button type="button" class="tbtn tbtn--primary" id="ck-open"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create key</button></div>
+          <div class="tablewrap"><table class="ftable"><thead><tr><th>Name</th><th>Key</th><th>Created</th><th>Last used</th><th>State</th><th class="ck-act"><span class="ck-sr">Actions</span></th></tr></thead><tbody id="ck-rows"></tbody></table></div>
+          <div class="pager">
+            <div class="pager__l"><span>Rows per page</span><div class="fd-dd"><button type="button" class="fd-rng" id="ck-pg-btn" aria-haspopup="listbox" aria-expanded="false"><span id="ck-pg-size"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fd-rngmenu" id="ck-pg-menu" role="listbox" hidden></div></div></div>
+            <div class="pager__r"><span class="pager__range" id="ck-pg-range"></span><button type="button" class="pg-btn" id="ck-prev" aria-label="Previous page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="pg-btn" id="ck-next" aria-label="Next page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+          </div>
+        </section>
+        <div class="ck-setup"><h2>Connect a capture source</h2><p>Choose the option that matches what you want to track.</p></div>
+        <div class="ck-two">
+        <section class="ck-col">
+          <div class="ck-panel">
+            <h2>Set up capture on a machine <span class="pv-i" tabindex="0" aria-label="Setup asks for a capture key from this page, so the key is never in the command."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span role="tooltip">Setup asks for a capture key from this page, so the key is never in the command.</span></span></h2>
+          <h3>Install command</h3>
+          <div class="ck-code"><pre>pipx install --force cygnos-capture-proxy
+cygnos init --ingest-url https://ai-governance-mvp-staging.up.railway.app/events</pre><button type="button" class="ck-copy" data-tip="Copy" aria-label="Copy"><svg class="ico ck-i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="ico ck-i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
+          <h3>On Windows, in PowerShell</h3>
+          <div class="ck-code"><pre>py -m pip install --user --upgrade cygnos-capture-proxy
+py -m cygnos_capture_proxy.cli init --ingest-url https://ai-governance-mvp-staging.up.railway.app/events</pre><button type="button" class="ck-copy" data-tip="Copy" aria-label="Copy"><svg class="ico ck-i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="ico ck-i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
+          <h3>Events address</h3>
+          <div class="ck-code"><pre>https://ai-governance-mvp-staging.up.railway.app/events</pre><button type="button" class="ck-copy" data-tip="Copy" aria-label="Copy"><svg class="ico ck-i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="ico ck-i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
+          <ul class="ck-note ck-pts"><li>This is where your machine sends its usage data.</li><li>Already installed? Running the command again updates it.</li><li>No pipx? Use <code>uv tool install --upgrade cygnos-capture-proxy</code>.</li></ul>
+          </div>
+        </section>
+        <section class="ck-col">
+          <div class="ck-panel">
+            <h2>Send the calls of AI products and agents you built <span class="pv-i" tabindex="0" aria-label="There are two ways. Each sends its calls with a capture key from this page."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span role="tooltip">There are two ways. Each sends its calls with a capture key from this page.</span></span></h2>
+          <h3>Cygnos SDK (Python 3.10 or later)</h3>
+          <div class="ck-code"><pre>pip install cygnos
+export CYGNOS_INGEST_URL='https://ai-governance-mvp-staging.up.railway.app/v1/traces'
+export CYGNOS_API_KEY='&lt;your capture key&gt;'</pre><button type="button" class="ck-copy" data-tip="Copy" aria-label="Copy"><svg class="ico ck-i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="ico ck-i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
+          <h3>Then, where your application starts</h3>
+          <div class="ck-code"><pre>import cygnos
+cygnos.init(service_name="&lt;your AI product&gt;")</pre><button type="button" class="ck-copy" data-tip="Copy" aria-label="Copy"><svg class="ico ck-i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="ico ck-i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
+          <ul class="ck-note ck-pts"><li>Records your app’s calls made with the Anthropic and OpenAI clients.</li><li>Using agents? Name each one with <code>@cygnos.agent(name="&lt;your agent&gt;")</code>.</li></ul>
+          <h3>OpenTelemetry traces address (OTLP over HTTP)</h3>
+          <div class="ck-code"><pre>https://ai-governance-mvp-staging.up.railway.app/v1/traces</pre><button type="button" class="ck-copy" data-tip="Copy" aria-label="Copy"><svg class="ico ck-i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="ico ck-i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
+          <ul class="ck-note ck-pts"><li>Add your key in the header: <code>Authorization: Bearer &lt;your capture key&gt;</code>.</li><li>Set <code>service.name</code> to your product’s name.</li><li>Set <code>gen_ai.agent.name</code> to your agent’s name.</li><li>Without these names, Cygnos can’t tell who made the call.</li></ul>
+          <p class="ck-note ck-warn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 20h19zM12 10v4M12 17h.01"/></svg><span><b>Spend Discipline won’t be scored this way.</b> Use the Cygnos SDK or proxy instead.</span></p>
+          </div>
+        </section>
+        </div>
+        <div class="ck-scrim" id="ck-edit" hidden>
+          <div class="ck-box" role="dialog" aria-modal="true" aria-labelledby="ck-eh">
+            <h2 id="ck-eh">Edit key name</h2>
+            <form class="ck-ebody" id="ck-eform" novalidate>
+              <label for="ck-ename">Key name</label><input type="text" id="ck-ename" autocomplete="off">
+              <p class="ck-err" id="ck-eerr" role="alert" hidden>Give the key a name.</p>
+              <div class="ck-foot"><button type="button" class="tbtn" data-close>Cancel</button><button type="submit" class="tbtn tbtn--primary">Save</button></div>
+            </form>
+          </div>
+        </div>
+        <div class="ck-scrim ck-scrim--side" id="ck-modal" hidden>
+          <div class="ck-box" role="dialog" aria-modal="true" aria-labelledby="ck-mh">
+            <header><h2 id="ck-mh">Create a new key</h2><button type="button" class="ck-x" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+            <div id="ck-form">
+              <label for="ck-name">Key name</label><input type="text" id="ck-name" placeholder="Key name (e.g. Claude Code)" autocomplete="off">
+              <div class="ck-dd"><span id="ck-tl">Key type</span><button type="button" class="ck-sel" id="ck-type" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ck-tl ck-type"><span>Capture key</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ck-menu" role="listbox" aria-labelledby="ck-tl" hidden><button type="button" role="option" aria-selected="true">Capture key</button><button type="button" role="option" aria-selected="false">Sentinel key</button></div></div>
+              <p class="ck-err" id="ck-err" role="alert" hidden>Give the key a name.</p>
+              <div class="ck-foot"><button type="button" class="tbtn" data-close>Cancel</button><button type="button" class="tbtn tbtn--primary" id="ck-create">Create key</button></div>
+            </div>
+            <div id="ck-done" hidden>
+              <p class="ck-sub">Copy it now. You won’t see it again.</p>
+              <div class="ck-code"><pre id="ck-new"></pre><button type="button" class="ck-copy" data-tip="Copy" aria-label="Copy"><svg class="ico ck-i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="ico ck-i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
+              <div class="ck-foot"><button type="button" class="tbtn tbtn--primary" data-close>Done</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="cfg-value" hidden>
+        <section id="st" aria-label="Company declarations">
+          <div class="tablewrap"><table class="ftable"><thead><tr><th>Setting</th><th>What it’s for</th><th>Value</th><th class="st-act"><span class="ck-sr">Actions</span></th></tr></thead><tbody>
+              <tr data-k="fy"><td>Financial year starts in</td><td class="st-mut">Sets the start of your year</td><td class="st-val is-miss">Not declared</td><td class="st-act"><button type="button" class="tbtn st-open" aria-label="Declare: Financial year starts in">Declare</button></td></tr>
+              <tr data-k="firm"><td>Consulting firm</td><td class="st-mut">Turns on fixed-fee work</td><td class="st-val is-miss">Not declared</td><td class="st-act"><button type="button" class="tbtn st-open" aria-label="Declare: Consulting firm">Declare</button></td></tr>
+              <tr data-k="owner"><td>Named owner</td><td class="st-mut">Who the daily digests are for</td><td class="st-val is-miss">Not declared</td><td class="st-act"><button type="button" class="tbtn st-open" aria-label="Declare: Named owner">Declare</button></td></tr>
+              <tr data-k="ven"><td>AI vendors in use</td><td class="st-mut">Names every vendor, connected or not</td><td class="st-val is-miss">Not declared</td><td class="st-act"><button type="button" class="tbtn st-open" aria-label="Declare: AI vendors in use">Declare</button></td></tr>
+          </tbody></table></div>
+          <div class="ck-scrim ck-scrim--side" id="st-modal" hidden>
+            <form class="ck-box" role="dialog" aria-modal="true" aria-labelledby="st-mh" novalidate>
+              <header><h2 id="st-mh"></h2><button type="button" class="ck-x" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+              <div class="pv-body">
+                <div id="st-fields"></div>
+                <p class="ck-err" id="st-err" role="alert" hidden></p>
+                <div class="ck-foot"><button type="button" class="tbtn st-cancel" data-close>Cancel</button><button type="submit" class="tbtn tbtn--primary">Declare</button></div>
+              </div>
+            </form>
+          </div>
+        </section>
+        <section>
+          <h2 class="ck-title">Price per seat <span id="pv-count"></span></h2>
+          <p class="ck-sub dg-sub">What you pay for each seat, for each vendor with no billing feed, in US dollars. <span class="pv-i" tabindex="0" aria-label="What you pay per seat, for each vendor with no billing feed. Cygnos uses it for one figure: a team’s seat spend on the Value Delivered page, marked “fee spread by seat”, for a seat the Seat register holds no price for. It is used in US dollars only: Cygnos converts no currency. The Seat register does not show a declared price, and its recoverable figure does not count it."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span role="tooltip">What you pay per seat, for each vendor with no billing feed. Cygnos uses it for one figure: a team’s seat spend on the Value Delivered page, marked “fee spread by seat”, for a seat the Seat register holds no price for. It is used in US dollars only: Cygnos converts no currency. The Seat register does not show a declared price, and its recoverable figure does not count it.</span></span></p>
+          <div class="ftools"><div class="ftools__l">
+            <label class="fsearch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="pv-q" placeholder="Search by vendor" aria-label="Search by vendor"></label>
+            <span class="ovpw"><button type="button" class="pillbtn" id="pv-per-btn" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="pl">Per</span></button><div class="fpop" id="pv-per-pop" role="dialog" aria-label="Per" hidden><h3>Per</h3><div class="fpop__list"><label class="fchk"><input type="checkbox" value="Month"><span>Month</span></label><label class="fchk"><input type="checkbox" value="Year"><span>Year</span></label></div><button type="button" class="fpop__apply" id="pv-apply">Apply</button></div></span>
+            <button type="button" class="pillclear" id="pv-clear" hidden>Clear filters</button>
+          </div><button type="button" class="tbtn" id="pv-add"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a vendor</button></div>
+          <div class="tablewrap"><table class="ftable"><thead><tr><th>Vendor</th><th>Price (USD)</th><th>Per</th><th class="pv-act"><span class="ck-sr">Actions</span></th></tr></thead><tbody id="pv-rows"></tbody></table></div>
+          <div class="pager">
+            <div class="pager__l"><span>Rows per page</span><div class="fd-dd"><button type="button" class="fd-rng" id="pv-pg-btn" aria-haspopup="listbox" aria-expanded="false"><span id="pv-pg-size"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fd-rngmenu" id="pv-pg-menu" role="listbox" hidden></div></div></div>
+            <div class="pager__r"><span class="pager__range" id="pv-pg-range"></span><button type="button" class="pg-btn" id="pv-prev" aria-label="Previous page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="pg-btn" id="pv-next" aria-label="Next page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+          </div>
+          <div class="ck-scrim ck-scrim--side" id="pv-modal" hidden>
+            <form class="ck-box" role="dialog" aria-modal="true" aria-labelledby="pv-mh" novalidate>
+              <header><h2 id="pv-mh">Add a vendor</h2><button type="button" class="ck-x" id="pv-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+              <div class="pv-body">
+              <label for="pv-name">Vendor</label><input type="text" id="pv-name" list="pv-list" placeholder="Vendor name" autocomplete="off"><datalist id="pv-list"><option value="Anthropic"><option value="OpenAI"><option value="GitHub"></datalist>
+              <label for="pv-price">Price per seat (USD)</label><input type="number" id="pv-price" min="0" step="0.01" placeholder="0.00">
+              <label for="pv-unit">Per</label><select class="su-in" id="pv-unit"><option>Month</option><option>Year</option></select>
+              <p class="ck-err" id="pv-err" role="alert" hidden></p>
+              <div class="ck-foot"><button type="button" class="tbtn" id="pv-cancel">Cancel</button><button type="submit" class="tbtn tbtn--primary" id="pv-save">Add vendor</button></div>
+              </div>
+            </form>
+          </div>
+        </section>
+        <section class="ck-card">
+          <h2>Project system export</h2>
+          <p class="ck-sub">For a consulting firm that bills its clients. Each month, upload one file from your project system, such as Certinia, with your projects, milestones and timecards. Cygnos reads your fixed-fee work from it.</p>
+          <button type="button" class="vs-how" data-note="These instructions are not set up in this prototype.">How to build the file <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          <label class="vs-label" for="vs-sys">Where do you track projects?</label>
+          <select id="vs-sys" class="vs-sel"><option value="" selected disabled>Choose</option><option>Certinia</option><option>Something else</option></select>
+          <p class="ck-sub">Only systems whose export Cygnos reads without help are listed. Not listed? Choose Something else to upload your system's own export, or use the Cygnos template.</p>
+          <p class="ck-sub vs-gap">No export has been uploaded yet.</p>
+        </section>
+        <section class="ck-card">
+          <h2>Team maps</h2>
+          <p class="ck-sub">Cygnos proposes each map from your records; it is in force only once an administrator confirms it. Two rules that disagree are refused, naming both.</p>
+          <div class="vs-warn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-2.4 3.3M6.6 6.6A17 17 0 0 0 2.5 12S6 19 12 19a10 10 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><div><b>No team is set up yet</b><p>Confirm map 3, 4 or 5 to place your work in teams. Maps 1 and 2 place codes, not teams.</p><p>Cygnos reads none of your teams' work until maps 1 and 3 are both confirmed. No figure is shown by project in the meantime.</p></div></div>
+          <div class="vs-item"><h3>Map 1: Which statuses mean done, and which item types are delivery types</h3><p class="ck-sub">No status has been read from your tracker yet, so Cygnos has nothing to propose for this map.</p></div>
+          <div class="vs-item"><h3>Map 2: Which steps are waiting, and which are in progress and in review</h3><p class="ck-sub">No status has been read from your tracker yet, so Cygnos has nothing to propose for this map.</p></div>
+          <div class="vs-item"><h3>Map 3: Which projects, repositories and directory groups are which teams</h3><p class="ck-sub">No version is confirmed yet.</p><p class="vs-label">What Cygnos proposes</p><p class="ck-sub">Cygnos proposes one new team for each project, named as it, with each repository whose merged changes name that project's work items and no other project's. A team needs both: its project, for its work items, and its repositories, to count its people from the changes they merge. From the month your Google directory is first read, a team's people are counted from its directory group instead, so place that in it too. Any other repository, and every directory group, is left for you to place: the records do not say whose it is. Cygnos does not read boards.</p><p class="ck-sub">Nothing to propose yet: Cygnos has not read any of this map's projects, repositories or directory groups.</p></div>
+          <div class="vs-item"><h3>Map 4: Which cost centres are which teams</h3><p class="ck-sub">No version is confirmed yet.</p><p class="vs-label">What Cygnos proposes</p><p class="ck-sub">Cygnos proposes no team for a cost centre: the records do not say whose it is. Place each in a team.</p><p class="ck-sub">Nothing to propose yet: Cygnos has not read any of this map's cost centres. Cygnos reads cost centres from your finance export. If none is uploaded yet: on Sources, open Money and upload your finance export.</p></div>
+          <div class="vs-item"><h3>Map 5: Which GitHub teams are which teams</h3><p class="ck-sub">No version is confirmed yet.</p><p class="vs-label">What Cygnos proposes</p><p class="ck-sub">Cygnos proposes no team for a GitHub team: the records do not say whose it is. Place each in a team.</p><p class="ck-sub">Nothing to propose yet: Cygnos has not read any of this map's GitHub teams. Cygnos reads GitHub teams from Copilot's reports, not when the GitHub App is installed. If Copilot is not being read yet: on Sources, choose Add a source and, under GitHub, Read Copilot through the App.</p></div>
+          <div class="vs-item"><h3>Map 6: Which applications and agents serve which team</h3><p class="ck-sub">Not set up yet: applications and agents can be registered, but nothing in Cygnos reads which team one serves yet.</p></div>
+          <div class="vs-item"><h3>Map 7: Which accounts are AI agents</h3><p class="ck-sub">This map cannot be proposed or confirmed yet: Cygnos does not yet read what it is proposed from.</p></div>
+          <div class="vs-item"><h3>Map 8: The holiday calendar</h3><p class="ck-sub">This map cannot be proposed or confirmed yet: Cygnos does not yet read what it is proposed from.</p></div>
+        </section>
+        <section class="ck-card">
+          <h2>Fixed-fee maps</h2>
+          <p class="ck-sub">Nothing fixed-fee is read until an administrator has confirmed maps 9, 10, 11 and 12, and map 15 once your export has an adjustment category. With none, map 15 has nothing to confirm and nothing waits for it.</p>
+          <div class="vs-item"><h3>Map 9: Which billing types are fixed-fee, and which are time and materials</h3><p class="ck-sub">No billing type has been read from your project system yet, so Cygnos has nothing to offer for this map.</p></div>
+          <div class="vs-item"><h3>Map 10: What your milestone and timecard statuses mean</h3><p class="ck-sub">No milestone status has been read from your project system yet, so Cygnos has nothing to offer for this map.</p></div>
+          <div class="vs-item"><h3>Map 11: Which phase codes are which phases, and which phases each AI route works in</h3><p class="ck-sub">No phase code has been read from your project system yet, so Cygnos has nothing to offer for this map.</p></div>
+          <div class="vs-item"><h3>Map 12: Which projects and practices are which teams, and which directory group each team's consultants belong to</h3><p class="ck-sub">No project or practice has been read from your project system yet, so Cygnos has nothing to offer for this map.</p></div>
+          <div class="vs-item"><h3>Map 15: Which adjustment categories are credits</h3><p class="ck-sub">No adjustment category has been read from your project system yet, so Cygnos has nothing to offer for this map.</p></div>
+        </section>
+        <section>
+          <h2 class="ck-title">Daily digests <span id="dg-count"></span></h2>
+          <p class="ck-sub dg-sub">Each day's records, each with its digest and none of its content, so that a later change to one would show. Cygnos does not email them yet: download each day's file here.</p>
+          <div class="ftools"><div class="ftools__l">
+            <label class="fsearch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="dg-q" placeholder="Search by ID or date" aria-label="Search by ID or date"></label>
+            <span class="ovpw"><button type="button" class="pillbtn" id="dg-date-btn" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="pl">Date</span></button><div class="fpop" id="dg-date-pop" role="dialog" aria-label="Date" hidden><h3>Date</h3><div class="dg-dates"><label>From<input type="date" id="dg-from"></label><label>To<input type="date" id="dg-to"></label></div><button type="button" class="fpop__apply" id="dg-apply">Apply</button></div></span>
+            <button type="button" class="pillclear" id="dg-clear" hidden>Clear filters</button>
+          </div><button type="button" class="tbtn" id="dg-bulk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg><span>Export</span></button></div>
+          <div class="tablewrap"><table class="ftable"><thead><tr><th class="dg-ck"><label class="fchk"><input type="checkbox" id="dg-all" aria-label="Select all on this page"></label></th><th>ID</th><th>Recorded on (Asia/Calcutta)</th><th>Records</th><th class="dg-dl"><span class="ck-sr">Download</span></th></tr></thead><tbody id="dg-rows"></tbody></table></div>
+          <div class="pager">
+            <div class="pager__l"><span>Rows per page</span><div class="fd-dd"><button type="button" class="fd-rng" id="dg-pg-btn" aria-haspopup="listbox" aria-expanded="false"><span id="dg-pg-size"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="fd-rngmenu" id="dg-pg-menu" role="listbox" hidden></div></div></div>
+            <div class="pager__r"><span class="pager__range" id="dg-pg-range"></span><button type="button" class="pg-btn" id="dg-prev" aria-label="Previous page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="pg-btn" id="dg-next" aria-label="Next page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+          </div>
+        </section>
+      </div>
       <div id="cfg-notifications" hidden>
-        <section class="nf-card" aria-labelledby="nf-h1">
-          <h2 id="nf-h1">Email about findings</h2>
-          <p class="nf-sub">Whether Cygnos emails your people about findings that need them, by when a finding is due, and the hour of the daily email.</p>
-          <div class="nf-row">
-            <div><b id="nf-swl">Email about findings</b><p class="nf-sub">Off until an administrator switches it on. Cygnos then emails administrators, AI owners and team heads who have said yes, about findings that need them.</p></div>
-            <button type="button" class="nf-sw" id="nf-sw" role="switch" aria-checked="false" aria-labelledby="nf-swl"></button>
+        <section>
+          <div class="ftools" id="nt-tools"><div class="ftools__l">
+            <label class="fsearch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="nt-q" placeholder="Search notifications" aria-label="Search notifications"></label>
+            <span class="ovpw"><button type="button" class="pillbtn" id="nt-cat-btn" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="pl">Category</span></button><div class="fpop" id="nt-cat-pop" role="dialog" aria-label="Category" hidden><h3>Category</h3><div class="fpop__list"><label class="fchk"><input type="checkbox" value="Findings"><span>Findings</span></label><label class="fchk"><input type="checkbox" value="Reports"><span>Reports</span></label><label class="fchk"><input type="checkbox" value="People and teams"><span>People and teams</span></label><label class="fchk"><input type="checkbox" value="Sources and setup"><span>Sources and setup</span></label></div><button type="button" class="fpop__apply" data-apply="cat">Apply</button></div></span>
+            <span class="ovpw"><button type="button" class="pillbtn" id="nt-st-btn" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="pl">Status</span></button><div class="fpop" id="nt-st-pop" role="dialog" aria-label="Status" hidden><h3>Status</h3><div class="fpop__list"><label class="fchk"><input type="checkbox" value="On"><span>On</span></label><label class="fchk"><input type="checkbox" value="Off"><span>Off</span></label></div><button type="button" class="fpop__apply" data-apply="st">Apply</button></div></span>
+            <button type="button" class="pillclear" id="nt-clear" hidden>Clear filters</button>
+          </div><label class="nt-master">Email notifications<button type="button" class="tg" id="nt-master" role="switch" aria-checked="true" aria-label="Email notifications"></button></label></div>
+          <div class="nt-all">
+          <div class="nt-g nt-head" aria-hidden="true"><span>Category</span><div class="nt-item"><span>Notify me when</span><span>Frequency</span><span>Time</span><span class="nt-ckh">Email me</span></div></div>
+          <div id="nt-groups"></div>
           </div>
-          <p class="nf-sub nf-rule">While email is on, a high or medium finding with no deadline gets one this many days out. When a deadline passes, a medium finding becomes high and a high one critical. A change applies to new deadlines only.</p>
-          <div class="nf-fields">
-            <label>High finding due after (days)<input type="number" min="1" id="nf-high" value="7"></label>
-            <label>Medium finding due after (days)<input type="number" min="1" id="nf-med" value="30"></label>
-            <div><label for="nf-time">Daily email at</label><select id="nf-time" aria-describedby="nf-tz"></select><p class="nf-sub" id="nf-tz">In your organisation's time zone, Asia/Calcutta.</p></div>
-          </div>
-          <div class="nf-acts"><button type="button" class="tbtn tbtn--primary" id="nf-save">Save</button><span class="nf-sub" id="nf-saved" role="status"></span></div>
         </section>
-        <section class="nf-card" aria-labelledby="nf-h2">
-          <h2 id="nf-h2">May Cygnos email you about findings?</h2>
-          <p class="nf-sub">Cygnos emails only administrators, AI owners and team heads, about findings that need them: at most once a day, and at once when a finding becomes critical. Without your yes, it never emails you.</p>
-          <p class="nf-state" id="nf-state" role="status">Not asked yet, so Cygnos does not email you.</p>
-          <div class="nf-acts"><button type="button" class="tbtn" id="nf-yes" aria-pressed="false">Yes, email me</button><button type="button" class="tbtn" id="nf-no" aria-pressed="false">No</button></div>
-        </section>
+        <div class="ck-scrim" id="nt-panel" hidden>
+          <form class="ck-box" role="dialog" aria-modal="true" aria-labelledby="nt-h" novalidate>
+            <h2 id="nt-h">Change email address</h2>
+            <label for="nt-email">Email address</label><input type="email" id="nt-email" autocomplete="off">
+            <p class="ck-sub">Used for all your notifications. A new address must be verified before anything is sent to it.</p>
+            <p class="ck-err" id="nt-err" role="alert" hidden>Enter a valid email address.</p>
+            <div class="ck-foot"><button type="button" class="tbtn" data-close>Cancel</button><button type="submit" class="tbtn tbtn--primary">Save</button></div>
+          </form>
+        </div>
+        <div class="tp__pop nt-tp" id="nt-tp" hidden><div><span>Hour</span><div class="tp__col" role="listbox" aria-label="Hour"></div></div><div><span>Minute</span><div class="tp__col" role="listbox" aria-label="Minute"></div></div></div>
+        <div class="su-toast" id="nt-saved" role="status" hidden>Saved</div>
       </div>
     </main>
   </div>
@@ -520,7 +1192,15 @@
     document.getElementById('cfg-h').textContent = on.textContent;
     var nf = on.getAttribute('data-view') === 'notifications';
     document.getElementById('cfg-notifications').hidden = !nf;
-    document.getElementById('cfg-p').textContent = nf ? 'Email about findings and the monthly Brief: whether your organisation sends it, and whether you get it.' : 'Nothing to set up here yet.';
+    document.getElementById('nt-sub').hidden = !nf;
+    document.querySelector('.hero').classList.toggle('nt-hero', nf);
+    var ck = on.getAttribute('data-view') === sub.querySelectorAll('.nav__subitem')[1].getAttribute('data-view');
+    document.getElementById('cfg-keys').hidden = !ck;
+    var vs = on.getAttribute('data-view') === sub.querySelectorAll('.nav__subitem')[2].getAttribute('data-view');
+    document.getElementById('cfg-value').hidden = !vs;
+    var su = on.getAttribute('data-view') === 'safe-use';
+    document.getElementById('cfg-safe').hidden = !su;
+    document.getElementById('cfg-p').textContent = nf ? 'Choose which emails you get, and when.' : ck ? 'Generate a key to connect a capture source. Keys are scoped to this organisation and only work once the organisation is approved.' : vs ? 'What your organisation declares and confirms for measuring value. Cygnos proposes; nothing here is in force until an administrator declares or confirms it.' : 'What Safe Use needs from your company to run its checks, section by section.';
     document.title = 'Configurations \u00b7 ' + on.textContent;
     try { history.replaceState(null, '', '#' + on.getAttribute('data-view')); } catch (x) {}
   }
@@ -655,7 +1335,7 @@
       '<section data-pane="security"><h3>Security</h3>' +
         '<div class="ac-row"><b>Password</b><div><div class="ac-val">\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022</div><span class="ac-note" hidden>Changing the password is not set up in this prototype.</span></div><button type="button" class="ac-btn" data-act="password">Update password</button></div>' +
         '<div class="ac-row"><b>Active devices</b><div><div class="ac-val">Windows<span class="ac-tag">This device</span></div><span class="ac-note">Chrome<br>Bengaluru, India<br>Active now</span></div><span></span></div>' +
-        '<div class="ac-row"><b>Delete account</b><div><span class="ac-note" hidden style="line-height:30px;margin:0">Deleting an account is not set up in this prototype.</span></div><button type="button" class="ac-btn ac-btn--bad" data-act="delete">Delete account</button></div>' +
+        '<div class="ac-row"><b>Delete account</b><div><div class="ac-val" style="line-height:1.5;padding-top:5px">Only your super admin can remove your account.</div><span class="ac-note" hidden >Sending a request is not set up in this prototype.</span></div><button type="button" class="ac-btn" data-act="delete">Request removal</button></div>' +
       '</section>' +
     '</div><button type="button" class="ac-x" aria-label="Close">' + svg('<path d="M6 6l12 12M18 6 6 18"/>') + '</button></div>';
   document.body.appendChild(scrim);
@@ -700,17 +1380,457 @@
 </script>
 <script>
 (function () {
+  var box = document.getElementById('cfg-keys'), sel = document.getElementById('ck-type'), menu = box.querySelector('.ck-menu');
+  function shut() { menu.hidden = true; sel.setAttribute('aria-expanded', 'false'); }
+  sel.addEventListener('click', function () { menu.hidden = !menu.hidden; sel.setAttribute('aria-expanded', String(!menu.hidden)); });
+  menu.addEventListener('click', function (e) {
+    var o = e.target.closest('button'); if (!o) return;
+    menu.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', String(b === o)); });
+    sel.querySelector('span').textContent = o.textContent; shut();
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.ck-dd')) shut(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+  box.querySelectorAll('.ck-copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var pre = b.previousElementSibling;
+      function tip(t, ok) { b.setAttribute('data-tip', t); b.classList.toggle('is-ok', ok); }
+      function done() { tip('Copied', true); setTimeout(function () { tip('Copy', false); }, 2000); }
+      function select() { var r = document.createRange(); r.selectNodeContents(pre); var g = getSelection(); g.removeAllRanges(); g.addRange(r); tip('Press Ctrl+C', false); b.classList.add('is-show'); }
+      if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, select); else select();
+    });
+  });
   function $(id) { return document.getElementById(id); }
-  for (var h = 0; h < 24; h++) { var t = (h < 10 ? '0' : '') + h + ':00'; $('nf-time').add(new Option(t, t, t === '09:00', t === '09:00')); }
-  $('nf-sw').addEventListener('click', function () { this.setAttribute('aria-checked', String(this.getAttribute('aria-checked') !== 'true')); });
-  $('nf-save').addEventListener('click', function () { $('nf-saved').textContent = 'Saved'; });
-  ['nf-high', 'nf-med', 'nf-time'].forEach(function (id) { $(id).addEventListener('input', function () { $('nf-saved').textContent = ''; }); });
-  function answer(yes) {
-    $('nf-yes').setAttribute('aria-pressed', String(yes)); $('nf-no').setAttribute('aria-pressed', String(!yes));
-    $('nf-state').textContent = yes ? 'You said yes, so Cygnos may email you.' : 'You said no, so Cygnos does not email you.';
+  var modal = $('ck-modal');
+  function close() { modal.hidden = true; shut(); $('ck-new').textContent = ''; $('ck-open').focus(); }
+  $('ck-open').addEventListener('click', function () {
+    modal.hidden = false; $('ck-form').hidden = false; $('ck-done').hidden = true; $('ck-mh').textContent = 'Create a new key';
+    $('ck-name').value = ''; $('ck-err').hidden = true; menu.querySelector('button').click(); $('ck-name').focus();
+  });
+  modal.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+  var keys = [], size = 10, page = 1, picked = { type: [], state: [] }, COL = { type: 2, state: 5 };
+  var OPTS = { type: ['Capture key', 'Sentinel key'], state: ['No data yet'] };
+  function render() {
+    var q = $('ck-q').value.trim().toLowerCase();
+    var all = keys.filter(function (r) { return r[0].toLowerCase().indexOf(q) > -1 && ['type', 'state'].every(function (k) { return !picked[k].length || picked[k].indexOf(r[COL[k]]) > -1; }); });
+    var pages = Math.max(1, Math.ceil(all.length / size)); page = Math.min(Math.max(page, 1), pages);
+    var start = (page - 1) * size, rows = all.slice(start, start + size), body = $('ck-rows');
+    body.textContent = '';
+    rows.forEach(function (r) { var tr = document.createElement('tr'); r.forEach(function (v, n) { if (n === 2) return; var td = document.createElement('td'); td.textContent = v; if (n === 0) { var t = document.createElement('span'); t.className = 'ck-kind'; t.textContent = r[2]; td.appendChild(t); } if (n === 1) td.appendChild(copyBtn(r)); tr.appendChild(td); }); var act = document.createElement('td'); act.className = 'ck-act'; act.innerHTML = '<button type="button" class="ck-dots" aria-haspopup="menu" aria-label="Key actions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>'; act.firstChild.addEventListener('click', function (e) { e.stopPropagation(); openRow(this, r); }); tr.appendChild(act); body.appendChild(tr); });
+    if (!rows.length) body.innerHTML = '<tr class="empty"><td colspan="6">' + (keys.length ? 'No keys match your filters.' : '<b>No keys yet</b>Create one to connect a capture source.') + '</td></tr>';
+    $('ck-pg-range').textContent = all.length ? (start + 1) + '\u2013' + (start + rows.length) + ' of ' + all.length : '0 of 0';
+    $('ck-count').textContent = '(' + keys.length + ')';
+    $('ck-pg-size').textContent = size; $('ck-prev').disabled = page <= 1; $('ck-next').disabled = page >= pages;
+    $('ck-pg-menu').innerHTML = [10, 25, 50].map(function (n) { return '<button type="button" class="fd-opt" role="option" data-n="' + n + '" aria-selected="' + (n === size) + '"><i></i><span>' + n + ' rows</span></button>'; }).join('');
+    ['type', 'state'].forEach(function (k) { $('ck-' + k + '-btn').classList.toggle('is-active', picked[k].length > 0); });
+    $('ck-clear').hidden = !(q || picked.type.length || picked.state.length);
   }
-  $('nf-yes').addEventListener('click', function () { answer(true); });
-  $('nf-no').addEventListener('click', function () { answer(false); });
+  var pops = [['ck-type-btn', 'ck-type-pop'], ['ck-state-btn', 'ck-state-pop'], ['ck-pg-btn', 'ck-pg-menu']];
+  function closeAll(keep) { pops.forEach(function (p) { if (p[1] !== keep) { $(p[1]).hidden = true; $(p[0]).setAttribute('aria-expanded', 'false'); } }); }
+  pops.forEach(function (p) {
+    $(p[0]).addEventListener('click', function (e) {
+      e.stopPropagation(); var open = $(p[1]).hidden, k = p[1].split('-')[1]; closeAll(p[1]); shut();
+      if (open && OPTS[k]) $(p[1]).querySelector('.fpop__list').innerHTML = OPTS[k].map(function (v) { return '<label class="fchk"><input type="checkbox" value="' + v + '"' + (picked[k].indexOf(v) > -1 ? ' checked' : '') + '><span>' + v + '</span></label>'; }).join('');
+      $(p[1]).hidden = !open; $(p[0]).setAttribute('aria-expanded', String(open));
+    });
+    $(p[1]).addEventListener('click', function (e) { e.stopPropagation(); });
+  });
+  ['type', 'state'].forEach(function (k) {
+    $('ck-' + k + '-pop').querySelector('.fpop__apply').addEventListener('click', function () {
+      picked[k] = [].map.call($('ck-' + k + '-pop').querySelectorAll('input:checked'), function (i) { return i.value; }); page = 1; closeAll(); render();
+    });
+  });
+  document.addEventListener('click', function () { closeAll(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+  function clearAll() { $('ck-q').value = ''; picked = { type: [], state: [] }; page = 1; render(); }
+  var DEMO = [['Claude Code - Priya', 'a91f', 0, '2 Dec 2026', '23 Dec 2026'], ['Claude Code - Daniel', '7c2e', 0, '1 Dec 2026', '23 Dec 2026'], ['Support bot', '3bd8', 1, '24 Nov 2026', '22 Dec 2026'], ['Finance laptop', 'e05a', 0, '20 Nov 2026', '21 Dec 2026'], ['Research agent', '5f41', 1, '12 Nov 2026', '19 Dec 2026'], ['Design team Mac', '9b7c', 0, '6 Nov 2026', '18 Dec 2026'], ['CI pipeline', '24e9', 1, '30 Oct 2026', '23 Dec 2026'], ['Sales assistant', 'c8d3', 1, '21 Oct 2026', '15 Dec 2026'], ['Claude Code - Mei', '1a6b', 0, '14 Oct 2026', '22 Dec 2026'], ['Data notebook', 'f372', 0, '2 Oct 2026', 'Never'], ['Onboarding helper', '6d90', 1, '25 Sep 2026', 'Never'], ['Test machine', 'b4c1', 0, '18 Sep 2026', 'Never']]
+    .map(function (d) { var r = [d[0], 'cyg_\u2022\u2022\u2022\u2022' + d[1], d[2] ? 'Sentinel key' : 'Capture key', d[3], d[4], d[4] === 'Never' ? 'No data yet' : 'Active']; r.demo = true; return r; });
+  var ALL = DEMO.slice();
+  $('ck-demo').addEventListener('click', function () {
+    var on = this.getAttribute('aria-checked') !== 'true'; this.setAttribute('aria-checked', String(on));
+    keys = keys.filter(function (r) { return !r.demo; }); if (on) keys = keys.concat(DEMO = ALL.slice());
+    OPTS.state = on ? ['Active', 'No data yet'] : ['No data yet']; picked = { type: [], state: [] }; closeAll(); clearAll();
+  });
+  var rowMenu = document.createElement('div'), note = document.createElement('p'), noteT;
+  rowMenu.className = 'ck-rowmenu'; rowMenu.setAttribute('role', 'menu'); rowMenu.hidden = true; box.appendChild(rowMenu);
+  note.className = 'ck-toast'; note.setAttribute('role', 'status'); note.hidden = true; box.appendChild(note);
+  function say(t) { note.textContent = t; note.hidden = false; clearTimeout(noteT); noteT = setTimeout(function () { note.hidden = true; }, 2500); }
+  function copyBtn(r) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ck-kcopy'; b.title = 'Copy key'; b.setAttribute('aria-label', 'Copy key for ' + r[0]);
+    b.innerHTML = '<svg class="ico ck-i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="ico ck-i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+    b.addEventListener('click', function () {
+      var v = r.full || 'cyg_sample_' + r[1].slice(-4), fail = function () { say('Copying is blocked in this preview'); };
+      if (navigator.clipboard) navigator.clipboard.writeText(v).then(function () { b.classList.add('is-ok'); say('Key copied'); setTimeout(function () { b.classList.remove('is-ok'); }, 2000); }, fail); else fail();
+    });
+    return b;
+  }
+  var edit = $('ck-edit'), editing = null;
+  function shutEdit() { edit.hidden = true; editing = null; }
+  function openEdit(r) { editing = r; $('ck-ename').value = r[0]; $('ck-eerr').hidden = true; edit.hidden = false; $('ck-ename').focus(); $('ck-ename').select(); }
+  edit.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) shutEdit(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !edit.hidden) shutEdit(); });
+  $('ck-eform').addEventListener('submit', function (e) {
+    e.preventDefault(); var v = $('ck-ename').value.trim();
+    if (!v) { $('ck-eerr').hidden = false; $('ck-ename').focus(); return; }
+    editing[0] = v; shutEdit(); render(); say('Name saved');
+  });
+  function shutRow() { rowMenu.hidden = true; }
+  function item(label, cls, fn) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.className = cls; b.textContent = label; b.addEventListener('click', function (e) { e.stopPropagation(); fn(b); }); rowMenu.appendChild(b); }
+  function openRow(btn, r) {
+    closeAll(); rowMenu.textContent = '';
+    item('Edit name', '', function () { shutRow(); openEdit(r); });
+    item('Remove key', 'is-danger', function (b) {
+      if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Click again to remove'; return; }
+      keys.splice(keys.indexOf(r), 1); DEMO = DEMO.filter(function (d) { return d !== r; }); shutRow(); render(); say('Key removed');
+    });
+    rowMenu.hidden = false;
+    var at = btn.getBoundingClientRect(), h = rowMenu.offsetHeight;
+    rowMenu.style.left = (at.right - rowMenu.offsetWidth) + 'px';
+    rowMenu.style.top = (at.bottom + h + 8 > innerHeight ? at.top - h - 4 : at.bottom + 4) + 'px';
+  }
+  document.addEventListener('click', shutRow);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shutRow(); });
+  addEventListener('scroll', shutRow, true);
+  $('ck-clear').addEventListener('click', clearAll);
+  $('ck-q').addEventListener('input', function () { page = 1; render(); });
+  $('ck-pg-menu').addEventListener('click', function (e) { var o = e.target.closest('[data-n]'); if (!o) return; size = +o.getAttribute('data-n'); page = 1; closeAll(); render(); });
+  $('ck-prev').addEventListener('click', function () { page--; render(); });
+  $('ck-next').addEventListener('click', function () { page++; render(); });
+  render();
+  $('ck-create').addEventListener('click', function () {
+    var name = $('ck-name').value.trim();
+    if (!name) { $('ck-err').hidden = false; $('ck-name').focus(); return; }
+    var sample = 'cyg_sample_' + Math.random().toString(36).slice(2, 14);
+    keys.unshift([name, 'cyg_••••' + sample.slice(-4), sel.querySelector('span').textContent, new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), 'Never', 'No data yet']); keys[0].full = sample;
+    clearAll();
+    $('ck-form').hidden = true; $('ck-done').hidden = false; $('ck-mh').textContent = 'Your key'; $('ck-new').textContent = sample;
+  });
+})();
+</script>
+<script>
+/* Value setup: its actions are not built in this prototype, so each says so beside itself. */
+document.getElementById('cfg-value').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-note]'); if (!b) return;
+  var next = b.nextElementSibling; if (next && next.className === 'vs-toast') return;
+  var n = document.createElement('p'); n.className = 'vs-toast'; n.setAttribute('role', 'status'); n.textContent = b.getAttribute('data-note');
+  b.after(n); setTimeout(function () { n.remove(); }, 3000);
+});
+</script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var LOG = ['2026-12-15', '2026-11-27', '2026-11-07', '2026-10-15', '2026-09-15'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var size = 10, page = 1, from = '', to = '', sel = {};
+  function bulk() { var n = Object.keys(sel).length; $('dg-bulk').querySelector('span').textContent = n ? 'Export selected (' + n + ')' : 'Export'; }
+  function day(d) { var p = d.split('-'); return +p[2] + ' ' + MON[p[1] - 1] + ' ' + p[0]; }
+  function render() {
+    var q = $('dg-q').value.trim().toLowerCase();
+    var all = LOG.filter(function (d) { var id = 'dd-' + ('00' + (LOG.length - LOG.indexOf(d))).slice(-3); return (!q || (id + ' ' + day(d).toLowerCase()).indexOf(q) > -1) && (!from || d >= from) && (!to || d <= to); });
+    var pages = Math.max(1, Math.ceil(all.length / size)); page = Math.min(Math.max(page, 1), pages);
+    var start = (page - 1) * size, rows = all.slice(start, start + size);
+    $('dg-rows').innerHTML = rows.length ? rows.map(function (d) { var id = 'DD-' + ('00' + (LOG.length - LOG.indexOf(d))).slice(-3); return '<tr' + (sel[d] ? ' class="is-checked"' : '') + '><td class="dg-ck"><label class="fchk"><input type="checkbox" data-d="' + d + '"' + (sel[d] ? ' checked' : '') + ' aria-label="Select ' + id + '"></label></td><td>' + id + '</td><td>' + day(d) + (d === LOG[0] ? '<span class="dg-new">Latest</span>' : '') + '</td><td>1</td><td class="dg-dl"><button type="button" class="dg-btn" title="Download" aria-label="Download the day\u2019s file for ' + day(d) + '"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button></td></tr>'; }).join('') : '<tr class="empty"><td colspan="5">No digests match your filters.</td></tr>';
+    var on = rows.filter(function (d) { return sel[d]; }).length;
+    $('dg-all').checked = rows.length > 0 && on === rows.length; $('dg-all').indeterminate = on > 0 && on < rows.length;
+    bulk();
+    $('dg-count').textContent = '(' + LOG.length + ')';
+    $('dg-pg-range').textContent = all.length ? (start + 1) + '\u2013' + (start + rows.length) + ' of ' + all.length : '0 of 0';
+    $('dg-pg-size').textContent = size; $('dg-prev').disabled = page <= 1; $('dg-next').disabled = page >= pages;
+    $('dg-pg-menu').innerHTML = [10, 25, 50].map(function (n) { return '<button type="button" class="fd-opt" role="option" data-n="' + n + '" aria-selected="' + (n === size) + '"><i></i><span>' + n + ' rows</span></button>'; }).join('');
+    $('dg-date-btn').classList.toggle('is-active', !!(from || to));
+    $('dg-clear').hidden = !(q || from || to);
+  }
+  var pops = [['dg-date-btn', 'dg-date-pop'], ['dg-pg-btn', 'dg-pg-menu']];
+  function closeAll(keep) { pops.forEach(function (p) { if (p[1] !== keep) { $(p[1]).hidden = true; $(p[0]).setAttribute('aria-expanded', 'false'); } }); }
+  pops.forEach(function (p) {
+    $(p[0]).addEventListener('click', function (e) { e.stopPropagation(); var open = $(p[1]).hidden; closeAll(p[1]); $(p[1]).hidden = !open; $(p[0]).setAttribute('aria-expanded', String(open)); });
+    $(p[1]).addEventListener('click', function (e) { e.stopPropagation(); });
+  });
+  document.addEventListener('click', function () { closeAll(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+  $('dg-apply').addEventListener('click', function () { from = $('dg-from').value; to = $('dg-to').value; page = 1; closeAll(); render(); });
+  $('dg-clear').addEventListener('click', function () { from = to = ''; $('dg-q').value = $('dg-from').value = $('dg-to').value = ''; page = 1; render(); });
+  $('dg-q').addEventListener('input', function () { page = 1; render(); });
+  $('dg-pg-menu').addEventListener('click', function (e) { var o = e.target.closest('[data-n]'); if (!o) return; size = +o.getAttribute('data-n'); page = 1; closeAll(); render(); });
+  $('dg-prev').addEventListener('click', function () { page--; render(); });
+  $('dg-next').addEventListener('click', function () { page++; render(); });
+  function pick(d, on) { if (on) sel[d] = true; else delete sel[d]; }
+  $('dg-rows').addEventListener('change', function (e) { var d = e.target.getAttribute('data-d'); if (d) { pick(d, e.target.checked); render(); } });
+  $('dg-all').addEventListener('change', function () { var on = this.checked; $('dg-rows').querySelectorAll('input[data-d]').forEach(function (i) { pick(i.getAttribute('data-d'), on); }); render(); });
+  $('dg-bulk').addEventListener('click', function () { var t = this.querySelector('span'); t.textContent = 'Not set up yet'; setTimeout(bulk, 2500); });
+  $('dg-rows').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    b.setAttribute('data-tip', 'Not set up yet'); setTimeout(function () { b.removeAttribute('data-tip'); }, 2500);
+  });
+  render();
+})();
+</script>
+<script>
+(function () {
+  var box = document.getElementById('cfg-safe'), t = null, timer;
+  function note(text) { if (!t) { t = document.createElement('div'); t.className = 'su-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = text; t.hidden = false; clearTimeout(timer); timer = setTimeout(function () { t.hidden = true; }, 2500); }
+  box.addEventListener('click', function (e) {
+    var go = e.target.closest('[data-go]');
+    if (go) { e.preventDefault(); document.querySelector('.nav__subitem[data-view="' + go.getAttribute('data-go') + '"]').click(); scrollTo(0, 0); return; }
+    if (e.target.closest('[data-na], a[href="#"]')) { e.preventDefault(); note('Not set up in this prototype'); }
+  });
+})();
+</script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var list = [], size = 10, page = 1, pers = [], editing = null;
+  var EDIT = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>';
+  var DEL = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>';
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function render() {
+    var q = $('pv-q').value.trim().toLowerCase();
+    var all = list.filter(function (v) { return (!q || v.name.toLowerCase().indexOf(q) > -1) && (!pers.length || pers.indexOf(v.per) > -1); });
+    var pages = Math.max(1, Math.ceil(all.length / size)); page = Math.min(Math.max(page, 1), pages);
+    var start = (page - 1) * size, rows = all.slice(start, start + size);
+    $('pv-rows').innerHTML = rows.length ? rows.map(function (v) { var i = list.indexOf(v), n = esc(v.name); return '<tr><td>' + n + '</td><td>' + v.price.toFixed(2) + '</td><td>' + v.per + '</td><td class="pv-act"><button type="button" class="dg-btn" data-edit="' + i + '" title="Edit" aria-label="Edit ' + n + '">' + EDIT + '</button><button type="button" class="dg-btn" data-del="' + i + '" title="Delete" aria-label="Delete ' + n + '">' + DEL + '</button></td></tr>'; }).join('') : '<tr class="empty"><td colspan="4">' + (list.length ? 'No vendors match your filters.' : '<b>No prices yet</b>Add a vendor to see each team\u2019s seat spend.') + '</td></tr>';
+    $('pv-count').textContent = '(' + list.length + ')';
+    $('pv-pg-range').textContent = all.length ? (start + 1) + '\u2013' + (start + rows.length) + ' of ' + all.length : '0 of 0';
+    $('pv-pg-size').textContent = size; $('pv-prev').disabled = page <= 1; $('pv-next').disabled = page >= pages;
+    $('pv-pg-menu').innerHTML = [10, 25, 50].map(function (n) { return '<button type="button" class="fd-opt" role="option" data-n="' + n + '" aria-selected="' + (n === size) + '"><i></i><span>' + n + ' rows</span></button>'; }).join('');
+    $('pv-per-btn').classList.toggle('is-active', pers.length > 0);
+    $('pv-clear').hidden = !(q || pers.length);
+  }
+  var pops = [['pv-per-btn', 'pv-per-pop'], ['pv-pg-btn', 'pv-pg-menu']];
+  function closeAll(keep) { pops.forEach(function (p) { if (p[1] !== keep) { $(p[1]).hidden = true; $(p[0]).setAttribute('aria-expanded', 'false'); } }); }
+  pops.forEach(function (p) {
+    $(p[0]).addEventListener('click', function (e) { e.stopPropagation(); var open = $(p[1]).hidden; closeAll(p[1]); $(p[1]).hidden = !open; $(p[0]).setAttribute('aria-expanded', String(open)); });
+    $(p[1]).addEventListener('click', function (e) { e.stopPropagation(); });
+  });
+  function openModal(i) {
+    editing = i; var v = i === null ? { name: '', price: '', per: 'Month' } : list[i];
+    $('pv-name').value = v.name; $('pv-price').value = v.price; $('pv-unit').value = v.per; $('pv-err').hidden = true;
+    $('pv-mh').textContent = i === null ? 'Add a vendor' : 'Edit vendor'; $('pv-save').textContent = i === null ? 'Add vendor' : 'Save';
+    $('pv-modal').hidden = false; $('pv-name').focus();
+  }
+  function shut() { $('pv-modal').hidden = true; }
+  $('pv-add').addEventListener('click', function () { openModal(null); });
+  $('pv-cancel').addEventListener('click', shut);
+  $('pv-x').addEventListener('click', shut);
+  $('pv-modal').addEventListener('click', function (e) { if (e.target === this) shut(); });
+  $('pv-modal').querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('pv-name').value.trim(), price = parseFloat($('pv-price').value);
+    var dup = list.some(function (v, i) { return i !== editing && v.name.toLowerCase() === name.toLowerCase(); });
+    var err = !name ? 'Enter the vendor\u2019s name.' : dup ? 'This vendor is already listed.' : !(price >= 0) ? 'Enter a price of 0 or more.' : '';
+    if (err) { $('pv-err').textContent = err; $('pv-err').hidden = false; return; }
+    var row = { name: name, price: price, per: $('pv-unit').value };
+    if (editing === null) list.push(row); else list[editing] = row;
+    shut(); render();
+  });
+  document.addEventListener('click', function () { closeAll(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(); shut(); } });
+  $('pv-apply').addEventListener('click', function () { pers = [].map.call($('pv-per-pop').querySelectorAll('input:checked'), function (c) { return c.value; }); page = 1; closeAll(); render(); });
+  $('pv-clear').addEventListener('click', function () { pers = []; $('pv-q').value = ''; $('pv-per-pop').querySelectorAll('input').forEach(function (c) { c.checked = false; }); page = 1; render(); });
+  $('pv-q').addEventListener('input', function () { page = 1; render(); });
+  $('pv-pg-menu').addEventListener('click', function (e) { var o = e.target.closest('[data-n]'); if (!o) return; size = +o.getAttribute('data-n'); page = 1; closeAll(); render(); });
+  $('pv-prev').addEventListener('click', function () { page--; render(); });
+  $('pv-next').addEventListener('click', function () { page++; render(); });
+  $('pv-rows').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-edit')) openModal(+b.getAttribute('data-edit'));
+    else { list.splice(+b.getAttribute('data-del'), 1); render(); }
+  });
+  render();
+})();
+</script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var R = 'Right away', H = 'Hourly', D = 'Daily', W = 'Weekly';
+  var groups = [
+    { name: 'Findings', desc: 'Something needs attention.', finding: true, items: [['A critical finding is raised', R, [R], true], ['High or medium findings are raised', D, [H, D, W]], ['A finding is due soon or overdue', D, [R, H, D, W]], ['A finding is assigned to you', R, [R, H, D]], ['An accepted risk is due for review', R, [R, H, D, W]]] },
+    { name: 'Reports', desc: 'Something is ready to read.', items: [['The Monthly Brief is ready', 'Monthly', ['Monthly'], true], ['The daily digest is ready', D, [D, W]]] },
+    { name: 'People and teams', desc: 'Who joined, left or changed.', items: [['A new team member is added', W, [R, H, D, W]], ['A team head is added or changed', R, [R, H, D, W]], ['Someone leaves but keeps AI access', R, [R, H, D], true]] },
+    { name: 'Sources and setup', desc: 'Something needs your action.', items: [['An upload is about to expire', R, [R, H, D, W]], ['A source stops sending data', R, [R, H, D]]] }
+  ];
+  var all = [], cats = [], stats = [];
+  groups.forEach(function (g) { g.items = g.items.map(function (x) { var n = { name: x[0], freq: x[1], opts: x[2], on: !!x[3], day: 'Mon', time: '09:00' }; all.push(n); return n; }); });
+  var ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  var CLOCK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  function options(list, value) { return list.map(function (o) { return '<option' + (o === value ? ' selected' : '') + '>' + o + '</option>'; }).join(''); }
+  function row(n) {
+    var i = all.indexOf(n);
+    var freq = n.opts.length > 1 ? '<select class="nt-sel" data-freq="' + i + '" aria-label="Frequency: ' + n.name + '">' + options(n.opts, n.freq) + '</select>' : '<span class="nt-fix">' + n.freq + '</span>';
+    var time = '<span class="nt-fix">' + (n.freq === 'Monthly' ? 'When ready' : n.freq === H ? 'Every hour' : 'As it happens') + '</span>';
+    if (n.freq === D || n.freq === W) {
+      time = (n.freq === W ? '<select class="nt-sel nt-day" data-day="' + i + '" aria-label="Day: ' + n.name + '">' + options(DAYS, n.day) + '</select>' : '') + '<button type="button" class="nt-tbtn" data-time="' + i + '" aria-expanded="false" aria-label="Time: ' + n.name + ', ' + n.time + '">' + n.time + CLOCK + '</button>';
+    }
+    return '<div class="nt-item' + (n.on ? '' : ' is-unticked') + '"><span>' + n.name + '</span>' + freq + '<div class="nt-when">' + time + '</div><label class="fchk nt-ck"><input type="checkbox" data-tg="' + i + '"' + (n.on ? ' checked' : '') + ' aria-label="Email me: ' + n.name + '"></label></div>';
+  }
+  function render() {
+    var q = $('nt-q').value.trim().toLowerCase();
+    var html = groups.map(function (g) {
+      if (cats.length && cats.indexOf(g.name) < 0) return '';
+      var list = g.items.filter(function (n) { return (!q || (g.name + ' ' + n.name).toLowerCase().indexOf(q) > -1) && (!stats.length || stats.indexOf(n.on ? 'On' : 'Off') > -1); });
+      return list.length ? '<div class="nt-g"><div><h2>' + g.name + '</h2><p>' + g.desc + '</p></div><div>' + list.map(row).join('') + '</div></div>' : '';
+    }).join('');
+    $('nt-groups').innerHTML = html || '<p class="nt-none">No notifications match your search.</p>';
+    $('nt-cat-btn').classList.toggle('is-active', cats.length > 0); $('nt-st-btn').classList.toggle('is-active', stats.length > 0);
+    $('nt-clear').hidden = !(q || cats.length || stats.length);
+    var off = $('nt-master').getAttribute('aria-checked') !== 'true';
+    $('nt-groups').classList.toggle('is-off', off);
+    $('nt-groups').querySelectorAll('input, select, button').forEach(function (c) { c.disabled = off; });
+  }
+  var toast;
+  function saved() { $('nt-saved').hidden = false; clearTimeout(toast); toast = setTimeout(function () { $('nt-saved').hidden = true; }, 2000); }
+  /* one time picker shared by every row */
+  var pop = $('nt-tp'), cols = pop.querySelectorAll('.tp__col'), cur = null, before = '';
+  function mark(scroll) {
+    var v = all[cur].time.split(':');
+    cols.forEach(function (col, c) { [].forEach.call(col.children, function (b) { var on = b.textContent === v[c]; b.setAttribute('aria-selected', String(on)); if (on && scroll) col.scrollTop = b.offsetTop - col.clientHeight / 2 + b.offsetHeight / 2; }); });
+  }
+  function shutTime() { if (pop.hidden) return; pop.hidden = true; if (all[cur].time !== before) saved(); render(); }
+  [24, 60].forEach(function (n, c) {
+    for (var i = 0; i < n; i++) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'option'); b.textContent = (i < 10 ? '0' : '') + i; cols[c].appendChild(b); }
+    cols[c].addEventListener('click', function (e) {
+      if (e.target.tagName !== 'BUTTON') return;
+      var v = all[cur].time.split(':'); v[c] = e.target.textContent; all[cur].time = v.join(':'); mark(false);
+      if (c === 1) shutTime();
+    });
+  });
+  function openTime(btn) {
+    cur = +btn.getAttribute('data-time'); before = all[cur].time; btn.setAttribute('aria-expanded', 'true'); pop.hidden = false;
+    var r = btn.getBoundingClientRect();
+    pop.style.left = r.left + 'px';
+    pop.style.top = (r.bottom + pop.offsetHeight + 6 > innerHeight ? Math.max(8, r.top - pop.offsetHeight - 6) : r.bottom + 6) + 'px';
+    mark(true);
+  }
+  pop.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('click', shutTime);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shutTime(); });
+  window.addEventListener('scroll', function () { shutTime(); });
+  function closePops(keep) { ['cat', 'st'].forEach(function (k) { if (k !== keep) { $('nt-' + k + '-pop').hidden = true; $('nt-' + k + '-btn').setAttribute('aria-expanded', 'false'); } }); }
+  ['cat', 'st'].forEach(function (k) {
+    var btn = $('nt-' + k + '-btn'), box = $('nt-' + k + '-pop');
+    btn.addEventListener('click', function (e) { e.stopPropagation(); shutTime(); var open = box.hidden; closePops(k); box.hidden = !open; btn.setAttribute('aria-expanded', String(open)); });
+    box.addEventListener('click', function (e) {
+      e.stopPropagation(); if (!e.target.closest('[data-apply]')) return;
+      var picked = [].map.call(box.querySelectorAll('input:checked'), function (c) { return c.value; });
+      if (k === 'cat') cats = picked; else stats = picked;
+      closePops(); render();
+    });
+  });
+  document.addEventListener('click', function () { closePops(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePops(); });
+  $('nt-q').addEventListener('input', function () { shutTime(); render(); });
+  $('nt-clear').addEventListener('click', function () { cats = []; stats = []; $('nt-q').value = ''; $('nt-tools').querySelectorAll('input[type="checkbox"]').forEach(function (c) { c.checked = false; }); render(); });
+  function shut() { $('nt-panel').hidden = true; }
+  $('nt-groups').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-time]');
+    if (b) { e.stopPropagation(); var same = !pop.hidden && cur === +b.getAttribute('data-time'), k = b.getAttribute('data-time'); shutTime(); if (!same) openTime($('nt-groups').querySelector('[data-time="' + k + '"]')); }
+  });
+  $('nt-groups').addEventListener('change', function (e) {
+    var f = e.target.getAttribute('data-freq'), d = e.target.getAttribute('data-day'), t = e.target.getAttribute('data-tg');
+    if (t !== null) { shutTime(); all[+t].on = e.target.checked; render(); saved(); $('nt-groups').querySelector('[data-tg="' + t + '"]').focus(); return; }
+    if (f !== null) all[+f].freq = e.target.value; else if (d !== null) all[+d].day = e.target.value; else return;
+    render(); saved();
+  });
+  $('nt-master').addEventListener('click', function () { shutTime(); this.setAttribute('aria-checked', String(this.getAttribute('aria-checked') !== 'true')); render(); saved(); });
+  $('nt-change').addEventListener('click', function () { $('nt-err').hidden = true; $('nt-email').value = $('nt-pend').hidden ? $('nt-mail').textContent : $('nt-pend').getAttribute('data-mail'); $('nt-panel').hidden = false; $('nt-email').focus(); });
+  $('nt-panel').addEventListener('click', function (e) { if (e.target === this || e.target.closest('[data-close]')) shut(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+  $('nt-panel').querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var mail = $('nt-email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { $('nt-err').hidden = false; return; }
+    var changed = mail !== $('nt-mail').textContent;
+    $('nt-pend').hidden = !changed; $('nt-pend').setAttribute('data-mail', mail); $('nt-pend').textContent = changed ? mail + ' waiting for verification' : '';
+    shut();
+  });
+  render();
+})();
+</script>
+<script>
+/* Value setup: each setting is declared in a sidebar; answers show in the table (not saved). */
+(function () {
+  var box = document.getElementById('st-modal'), form = box.querySelector('form'), fields = document.getElementById('st-fields'), err = document.getElementById('st-err');
+  var vals = {}, cur = null, opener = null;
+  function list(a) { return a.map(function (o) { return '<option>' + o + '</option>'; }).join(''); }
+  function select(label, first, a, hint) { return '<label class="st-lab" for="st-in">' + label + '</label><select class="vs-in" id="st-in"><option value="">' + first + '</option>' + list(a) + '</select><p class="st-hint">' + hint + '</p>'; }
+  var effects = { 'Yes, a consulting firm': ['Shows fixed-fee margin on Value Delivered', 'Needs your project export and fixed-fee maps'], 'No': ['Hides the project export and fixed-fee maps'] };
+  function showEffect() { var box = document.getElementById('st-effect'), p = effects[document.getElementById('st-in').value]; if (!box) return; box.hidden = !p; box.innerHTML = p ? '<b>What changes</b><ul><li>' + p.join('</li><li>') + '</li></ul>' : ''; }
+  fields.addEventListener('change', showEffect);
+  var defs = {
+    fy: { title: 'Financial year starts in', html: select('Which month does it start?', 'Choose a month', 'January February March April May June July August September October November December'.split(' '), 'You can change it later.') },
+    firm: { title: 'Consulting firm', html: select('Are you a consulting firm?', 'Choose', ['Yes, a consulting firm', 'No'], '') + '<div id="st-effect" aria-live="polite" hidden></div>' },
+    owner: { title: 'Named owner', html: select('Who are the daily digests for?', 'Choose a member', ['Mark Ellery', 'Jordan Hayes'], 'Cygnos does not email them yet. An administrator downloads each day\u2019s file under Daily digests.') },
+    ven: { title: 'AI vendors in use', html: '<label class="st-lab" for="st-in">Vendor names, separated by commas</label><input type="text" class="vs-in" id="st-in" autocomplete="off"><p class="st-hint">Include every AI vendor you use, connected or not, so none is counted as zero.</p>' }
+  };
+  function shut() { if (box.hidden) return; box.hidden = true; if (opener) opener.focus(); }
+  document.querySelectorAll('.st-open').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      opener = btn; cur = btn.closest('tr').getAttribute('data-k');
+      document.getElementById('st-mh').textContent = defs[cur].title; fields.innerHTML = defs[cur].html; err.hidden = true;
+      var v = vals[cur] || '';
+      document.getElementById('st-in').value = v; showEffect();
+      box.hidden = false; fields.querySelector('input, select').focus();
+    });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pick = document.getElementById('st-in');
+    var v = pick ? pick.value.trim() : '';
+    if (!v) { err.textContent = cur === 'ven' ? 'Enter at least one vendor.' : 'Choose an answer first.'; err.hidden = false; return; }
+    vals[cur] = v;
+    var row = document.querySelector('#st tr[data-k="' + cur + '"]'), cell = row.querySelector('.st-val');
+    cell.textContent = v; cell.classList.remove('is-miss');
+    opener.textContent = 'Edit'; opener.setAttribute('aria-label', 'Edit: ' + defs[cur].title);
+    shut();
+  });
+  box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('[data-close]')) shut(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+})();
+</script>
+<script>
+/* Safe Use: each policy answer is edited in a sidebar (not saved). */
+(function () {
+  var box = document.getElementById('sp-modal'), fields = document.getElementById('sp-fields'), err = document.getElementById('sp-err');
+  var vals = { pol: 'Yes', cover: ['Employees', 'Contractors'], sep: 'Yes', conn: ['google_drive', 'github', 'slack', 'jira'], days: '7' }, cur = null, opener = null;
+  function $(id) { return document.getElementById(id); }
+  function select(label, a, v) { return '<label class="st-lab" for="sp-in">' + label + '</label><select id="sp-in">' + a.map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>'; }
+  var titles = { pol: 'Written policy', cover: 'Who it covers', sep: 'Contractor workspaces', conn: 'Allowed connectors', days: 'Leaver access' };
+  function build(k) {
+    if (k === 'pol') return select('Does your company have a written AI acceptable-use policy?', ['Yes', 'No'], vals.pol);
+    if (k === 'sep') return select('Are contractors kept in separate AI workspaces from employees?', ['Yes', 'No'], vals.sep);
+    if (k === 'cover') return '<fieldset><legend>Who does it cover?</legend>' + ['Employees', 'Contractors'].map(function (o) { return '<label class="sp-check"><input type="checkbox" value="' + o + '"' + (vals.cover.indexOf(o) > -1 ? ' checked' : '') + '><span>' + o + '</span></label>'; }).join('') + '</fieldset>';
+    if (k === 'conn') return select('Is there a list of AI connectors people may turn on?', ['Yes', 'No'], vals.conn === null ? 'No' : 'Yes') + '<div id="sp-more"><label class="st-lab" for="sp-text">The connectors on the list</label><textarea id="sp-text" rows="5">' + (vals.conn || []).join('\n').replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</textarea><p class="st-hint">One per line, or separated by commas. Leave it empty if the list allows none.</p></div>';
+    return select('How many days after someone leaves must their AI access be removed?', ['A number of days', 'We don’t set one'], vals.days === null ? 'We don’t set one' : 'A number of days') + '<div id="sp-more"><label class="st-lab" for="sp-num">Days</label><input type="number" id="sp-num" min="0" max="365" value="' + (vals.days === null ? '' : vals.days) + '"><p class="st-hint">A whole number from 0 to 365.</p></div>';
+  }
+  function follow() { var m = $('sp-more'); if (m) m.hidden = $('sp-in').value === 'No' || $('sp-in').value === 'We don’t set one'; }
+  function show() {
+    document.querySelectorAll('#sp tbody tr').forEach(function (tr) {
+      var k = tr.getAttribute('data-k'), v = vals[k];
+      tr.querySelector('.sp-val').textContent = k === 'conn' ? (v === null ? 'No list' : v.join(', ') || 'None allowed') : k === 'cover' ? v.join(', ') : k === 'days' && v === null ? 'Not set' : v;
+      if (k === 'cover') tr.hidden = vals.pol === 'No';
+    });
+  }
+  function shut() { if (box.hidden) return; box.hidden = true; if (opener) opener.focus(); }
+  document.querySelectorAll('.sp-open').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      opener = btn; cur = btn.closest('tr').getAttribute('data-k'); $('sp-mh').textContent = titles[cur]; fields.innerHTML = build(cur); err.hidden = true; follow();
+      box.hidden = false; fields.querySelector('input, select').focus();
+    });
+  });
+  fields.addEventListener('change', function (e) { if (e.target.id === 'sp-in') follow(); err.hidden = true; });
+  box.querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v, msg = '';
+    if (cur === 'cover') { v = [].map.call(fields.querySelectorAll('input:checked'), function (c) { return c.value; }); if (!v.length) msg = 'Pick at least one.'; }
+    else if (cur === 'conn') v = $('sp-in').value === 'No' ? null : $('sp-text').value.split(/[,;\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    else if (cur === 'days') { if ($('sp-in').value === 'We don’t set one') v = null; else { v = $('sp-num').value.trim(); if (!/^\d+$/.test(v) || +v > 365) msg = 'Enter a whole number from 0 to 365.'; } }
+    else v = $('sp-in').value;
+    if (msg) { err.textContent = msg; err.hidden = false; return; }
+    vals[cur] = v; show(); shut();
+  });
+  box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('[data-close]')) shut(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
 })();
 </script>
 </body>

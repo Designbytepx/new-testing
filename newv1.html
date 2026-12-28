@@ -1879,6 +1879,81 @@
       </div>
 
       <div id="ov-view">
+      <style>
+    #og-setup { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 20px; padding: 10px 12px 10px 24px; border: 1px solid #f2dc9b; border-radius: 12px; background: #fff6da; color: #5c3d00; }
+    #og-setup p { margin: 0; font-size: 14px; }
+    #og-setup b { margin-right: 12px; font-weight: 600; }
+    #og-setup[hidden], #og-box [hidden] { display: none !important; }
+    #og-open, #og-box .tbtn--primary { border-color: var(--accent-btn); background: var(--accent-btn); color: #fff; box-shadow: none; }
+    #og-open { border-color: #d5dbe4; background: #fff; color: var(--ink); }
+    #og-open:hover { background: #f7f8fa; }
+    #og-box h2 { margin: 0; font-size: 18px; }
+    #og-box .og-sub { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+    #og-box a.tbtn { text-decoration: none; }
+    .og-h3 { margin: 16px 0 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .og-steps { margin: 0; padding: 0; list-style: none; }
+    .og-steps li { display: flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid #edf0f4; font-size: 14px; }
+    .og-steps li i { width: 16px; height: 16px; border: 1.5px solid #cfd4dc; border-radius: 50%; }
+    .og-steps li .ico { width: 16px; height: 16px; color: #15803d; }
+    .og-steps li .tbtn { margin-left: auto; }
+    .og-steps li.is-done { min-height: 36px; color: var(--muted); }
+    #og-done li:last-child { border-bottom: 0; }
+    .og-more { display: block; margin: 10px 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    #og-box .og-foot { justify-content: space-between; }
+    #og-box .og-foot--end { justify-content: flex-end; }
+    #og-reset { color: #c4342b; }
+    #og-yes { border-color: #c4342b; background: #c4342b; color: #fff; }
+      </style>
+      <section id="og-setup" aria-label="Company setup">
+        <p><b>Finish setting up your company</b><span id="og-setup-text"></span></p>
+        <button type="button" class="tbtn" id="og-open" aria-haspopup="dialog"></button>
+      </section>
+      <div class="cm-scrim" id="og-scrim" hidden></div>
+      <div class="cm" id="og-modal" role="dialog" aria-modal="true" aria-labelledby="og-title" hidden>
+        <div class="cm__box" id="og-box" tabindex="-1">
+          <div id="og-list">
+            <div class="cm__head"><div><h2 id="og-title">Finish setting up your company</h2><p class="og-sub" id="og-count"></p></div><button type="button" class="dbtn" id="og-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+            <h3 class="og-h3">Left to do</h3><ul class="og-steps" id="og-left"></ul>
+            <button type="button" class="og-more" id="og-more" aria-expanded="false" aria-controls="og-done"></button><ul class="og-steps" id="og-done" hidden></ul>
+            <div class="cm__foot og-foot"><button type="button" class="tbtn" id="og-reset">Reset</button><button type="button" class="tbtn" id="og-close">Close</button></div>
+          </div>
+          <div id="og-confirm" hidden>
+            <h2>Reset company setup?</h2>
+            <p class="og-sub" id="og-ask-msg"></p>
+            <div class="cm__foot og-foot og-foot--end"><button type="button" class="tbtn" id="og-no">Cancel</button><button type="button" class="tbtn" id="og-yes">Yes, reset</button></div>
+          </div>
+        </div>
+      </div>
+      <script>
+    (function () {
+      var $ = function (i) { return document.getElementById(i); };
+      /* the questions asked during onboarding, in the order they are asked */
+      var steps = [['Company name', 'welcome.html'], ['Company type', 'describe.html'], ['Company website', 'company.html'], ['Country', 'company.html'], ['Employee count', 'company.html'], ['Your role', 'team.html'], ['AI tools your company uses', 'tools.html'], ['Teams using each tool', 'onboard.html'], ['Team member sheet', 'onboard.html']];
+      var done = 7, total = steps.length;
+      var TICK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+      function paint() {
+        var left = total - done, count = done + ' of ' + total + ' done';
+        $('og-setup').hidden = !left;
+        $('og-setup-text').textContent = count; $('og-count').textContent = count;
+        $('og-open').textContent = done ? 'Finish setup' : 'Get started';
+        $('og-left').innerHTML = steps.slice(done).map(function (x) { return '<li><i></i><span>' + x[0] + '</span><a class="tbtn" href="' + x[1] + '" aria-label="Add ' + x[0] + '">Add</a></li>'; }).join('');
+        $('og-done').innerHTML = steps.slice(0, done).map(function (x) { return '<li class="is-done">' + TICK + '<span>' + x[0] + '</span></li>'; }).join('');
+        $('og-more').hidden = !done; $('og-more').textContent = done + ' completed \u00B7 ' + ($('og-done').hidden ? 'Show' : 'Hide');
+        $('og-reset').style.visibility = done ? '' : 'hidden';
+      }
+      function confirming(on) { $('og-list').hidden = on; $('og-confirm').hidden = !on; (on ? $('og-no') : $('og-box')).focus(); }
+      function show(open) { $('og-modal').hidden = !open; $('og-scrim').hidden = !open; if (open) confirming(false); else $('og-open').focus(); }
+      $('og-open').addEventListener('click', function () { show(true); });
+      ['og-x', 'og-close', 'og-scrim'].forEach(function (k) { $(k).addEventListener('click', function () { show(false); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('og-modal').hidden) show(false); });
+      $('og-more').addEventListener('click', function () { $('og-done').hidden = !$('og-done').hidden; this.setAttribute('aria-expanded', String(!$('og-done').hidden)); paint(); });
+      $('og-reset').addEventListener('click', function () { $('og-ask-msg').textContent = 'This removes the ' + done + ' details you have entered. This can\u2019t be undone.'; confirming(true); });
+      $('og-no').addEventListener('click', function () { confirming(false); });
+      $('og-yes').addEventListener('click', function () { done = 0; paint(); confirming(false); });
+      paint();
+    })();
+      </script>
+
       <section class="hero">
         <h1>This week: one critical finding due <span class="hl hl--late">Fri 16 Oct</span>, one overdue finding moved up to the executive team, <span class="hl hl--ok">9 fixed</span>.</h1>
         <p>Where your company's AI stands today, and what needs you now.</p>
@@ -5810,7 +5885,7 @@ var pa = s.val(idx[n - 2]), pb = s.val(idx[n - 1]), dl = pb - pa; tip.innerHTML 
       '<section data-pane="security"><h3>Security</h3>' +
         '<div class="ac-row"><b>Password</b><div><div class="ac-val">\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022</div><span class="ac-note" hidden>Changing the password is not set up in this prototype.</span></div><button type="button" class="ac-btn" data-act="password">Update password</button></div>' +
         '<div class="ac-row"><b>Active devices</b><div><div class="ac-val">Windows<span class="ac-tag">This device</span></div><span class="ac-note">Chrome<br>Bengaluru, India<br>Active now</span></div><span></span></div>' +
-        '<div class="ac-row"><b>Delete account</b><div><span class="ac-note" hidden style="line-height:30px;margin:0">Deleting an account is not set up in this prototype.</span></div><button type="button" class="ac-btn ac-btn--bad" data-act="delete">Delete account</button></div>' +
+        '<div class="ac-row"><b>Delete account</b><div><div class="ac-val" style="line-height:1.5;padding-top:5px">Only your super admin can remove your account.</div><span class="ac-note" hidden >Sending a request is not set up in this prototype.</span></div><button type="button" class="ac-btn" data-act="delete">Request removal</button></div>' +
       '</section>' +
     '</div><button type="button" class="ac-x" aria-label="Close">' + svg('<path d="M6 6l12 12M18 6 6 18"/>') + '</button></div>';
   document.body.appendChild(scrim);

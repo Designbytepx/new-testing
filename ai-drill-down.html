@@ -1476,7 +1476,8 @@
 #view-employees .hero #ad-head .hl-r{ color: #c8342c; }
 #view-employees .ad-pts{ display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 17px; font-weight: 600; color: var(--ink); }
 #view-employees .ad-pts li{ display: flex; align-items: center; gap: 10px; }
-#view-employees .pf-pts{ margin: 4px 0 4px; font-size: 15px; font-weight: 500; }
+#view-employees .pf-pts{ margin: 4px 0 4px; font-size: 15px; font-weight: 400; color: var(--muted); }
+#view-employees .pf-pts b{ font-weight: 600; color: var(--ink); }
 #view-employees .ad-pts li::before{ content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #98a1b2; }
 #view-employees .hero-meta{ grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
 #view-employees .hero-meta p{ margin: 0; }
@@ -1485,6 +1486,12 @@
 #view-employees .hero h1#ad-head{ padding-right: 140px; }
 #view-employees .hero .hero-meta{ margin: 10px 0 0; }
 #view-employees .hero .ad-pts{ margin-top: 16px; }
+#view-employees .hero .ad-hline{ grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-right: 140px; }
+#view-employees .hero .ad-hline h1#ad-head{ margin: 0; padding-right: 0; }
+#view-employees .hero .ad-hline .hero-meta{ margin: 0; }
+#view-employees .hero ul.ad-lead{ grid-column: 1 / -1; gap: 4px; margin: 10px 0 0; font-size: 16px; font-weight: 400; line-height: 1.5; color: var(--muted); }
+#view-employees .hero ul.ad-lead b{ font-weight: 600; color: var(--ink); }
+#view-employees .hero ul.ad-lead li::before{ width: 6px; height: 6px; }
 /* Scope tabs: no scrolling arrows; overflow goes into the More menu */
 #view-employees #aa-top .ad__view{ position: relative; background: none; }
 #view-employees #aa-top .ad__view::after{ content: ""; position: absolute; left: -40px; right: -40px; bottom: 0; height: 1px; background: #cfd5de; z-index: 0; pointer-events: none; }
@@ -1541,6 +1548,18 @@
 #view-employees #e-adoption > .sc-ttl{ margin: 0; font-size: 20px; font-weight: 700; color: var(--ink); }
 #view-employees #e-adoption > .sc-sub{ margin: 24px 0 20px; font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
 #view-employees #aa-top .e-hbtns{ position: static; margin: 0 0 0 auto; padding: 0; }
+/* the selected tab and everything it changes share one light tint, so they read as one surface */
+#view-employees #aa-top .sc-car, #view-employees #aa-top .sc-pills{ flex: 1 1 auto; width: 100%; }
+#view-employees #aa-top .sc-pill{ flex: 1 1 0; width: auto; min-width: 0; }
+#view-employees #aa-top .sc-pill:not([aria-pressed="true"]){ background: none; }
+#view-employees #aa-top .sc-pill:not([aria-pressed="true"]):hover{ background: #f7f8fa; }
+#view-employees #aa-top .sc-pill[aria-pressed="true"]{ background: #f1f3f6; border-bottom-color: #f1f3f6; }
+#view-employees #e-adoption{ margin: 0 -40px; padding: 16px 40px 32px; background: #f1f3f6; }
+@media (max-width: 980px){ #view-employees #e-adoption{ margin: 0 -20px; padding-inline: 20px; } }
+#view-employees #e-adoption + #aa{ margin: 0 -40px; padding: 1px 40px 32px; background: #f1f3f6; }
+@media (max-width: 980px){ #view-employees #e-adoption + #aa{ margin: 0 -20px; padding-inline: 20px; } }
+#view-employees #e-adoption > .sc-sub{ margin: 0 0 16px; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+@media (max-width: 980px){ #view-employees #e-adoption{ margin: 0 -20px; padding-inline: 20px; } }
 .ad-dtag{ display: inline-flex; align-items: center; height: 24px; margin: 0 2px; padding-inline: 8px; border-radius: 4px; background: #e6e8ec; font-size: 12.5px; font-weight: 500; color: #4d5362; white-space: nowrap; vertical-align: 1px; }
 #e-people.in-adoption .rt-card{ display: none; }
 #e-people.in-adoption .e-teamh{ display: block; margin-top: 0; }
@@ -1751,9 +1770,9 @@
       <div class="view" id="view-employees" hidden>
         <section class="hero">
           <div class="e-hbtns"><button type="button" class="tbtn e-actlog" id="e-actlog" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Activity log</button></div>
-          <h1 id="ad-head" aria-live="polite">AI adoption</h1>
-          <div class="ad__meta hero-meta"><p class="ad__sub">9 Nov – 8 Dec 2026</p></div>
-          <ul class="ad-pts" id="ad-pts" aria-live="polite"></ul>
+          <div class="ad-hline"><h1 id="ad-head" aria-live="polite">AI adoption</h1><div class="ad__meta hero-meta"><p class="ad__sub">9 Nov – 8 Dec 2026</p></div></div>
+          <ul class="ad-pts ad-lead" id="ad-pts" aria-live="polite"></ul>
+          
           
           <span id="e-upd" hidden></span>
         </section>
@@ -3242,10 +3261,11 @@
         var hab = everyone.filter(function (e) { return e.stage === 'Habitual'; }).length, ns = everyone.filter(function (e) { return e.stage === 'Not started'; }).length;
         var t = hab >= m / 2 ? 'AI is a daily habit' : k >= m / 2 ? 'AI is part of the week for most' : 'AI is not yet a habit';
         var pts = [];
-        if (teams.length > 1) { var hi = teams[0], lo = teams[teams.length - 1]; pts.push('<li class="hl-g"><span>' + esc(hi.t) + ' leads at ' + hi.p + '%</span></li>', '<li class="hl-r"><span>' + esc(lo.t) + ' trails at ' + lo.p + '%</span></li>'); }
-        pts.push('<li><span>' + (ns ? ns + (ns === 1 ? ' hasn’t' : ' haven’t') + ' started' : 'Everyone has started') + '</span></li>');
+        var notYet = ns ? (ns === 1 ? '1 person hasn’t' : ns + ' people haven’t') + ' started' : 'everyone has started';
+        if (teams.length > 1) { var hi = teams[0], lo = teams[teams.length - 1]; pts.push(hi.t + ' leads at ' + hi.p + '%', lo.t + ' trails at ' + lo.p + '%'); }
+        pts.push(notYet);
         $('ad-head').innerHTML = t;
-        $('ad-pts').innerHTML = pts.join('');
+        $('ad-pts').innerHTML = pts.map(function (x) { return '<li><span>' + esc(x.charAt(0).toUpperCase() + x.slice(1)).replace(/\d+%?/g, '<b>$&</b>') + '</span></li>'; }).join('');
       })();
       ppl.forEach(function (e) { c[e.stage] = (c[e.stage] || 0) + 1; });
       var reg = (c.Habitual || 0) + (c.Regular || 0), notReg = n - reg, C = 301.6, arc = (reg / n * C).toFixed(1);
@@ -3266,7 +3286,7 @@
       var sc = [0, 0, 0, 0]; ppl.forEach(function (e) { var k = e.surf ? e.surf.split(', ').length : 0; sc[k]++; });
       h += '<div class="ad-card ad-card--bare ad-wk"><h3>Working days in the last week</h3><p class="ad-sub">5 of the last 7 days had adoption data.</p><div class="ad-3"><div><span>All</span><b>0</b></div><div><span>By people</span><b>0</b></div><div><span>Not attributed to a person</span><b>0</b></div></div></div>' +
         '<ul class="ad-bl"><li>Stages for 111 people come from your usage report for <span class="ad-dtag">1 Nov \u2013 30 Nov</span>; 59 come from daily data.</li><li>Records from this machine claim to be someone else.</li></ul>';
-      h = '<p class="sc-sub">' + (scope ? 'Everything in this section is for the ' + n + (n === 1 ? ' person' : ' people') + ' in ' + esc(scope) + '.' : 'Everything in this section is for all ' + n + ' people on your list.') + '</p>' + h;
+      h = '<p class="sc-sub">' + (scope ? 'Showing the ' + n + (n === 1 ? ' person' : ' people') + ' in ' + esc(scope) + '.' : 'Showing all ' + n + ' people on your list.') + '</p>' + h;
       $('e-adoption').innerHTML = h;
     }
     $('e-adoption').addEventListener('keydown', function (ev) { var tr = ev.target.closest('tr.ad-row'); if (tr && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); tr.click(); } });
@@ -3542,9 +3562,9 @@
         var ul = document.getElementById('pf-pts'); if (!ul) return;
         var oc = rows().filter(function (x) { return x.r[1] === 'Occasional'; });
         var one = oc.filter(function (x) { return vals('tool', x.r).filter(function (v) { return v && v !== 'None'; }).length === 1; }).length;
-        ul.innerHTML = '<li><span>12 people moved up a stage this month.</span></li>'
-          + '<li><span>9 people haven\u2019t used AI in the last 30 days.</span></li>'
-          + '<li><span>' + (one * 2 > oc.length ? 'Most' : 'Some') + ' people at Occasional (' + one + ' of ' + oc.length + ') use only one tool.</span></li>';
+        ul.innerHTML = '<li><span><b>12</b> people moved up a stage this month.</span></li>'
+          + '<li><span><b>9</b> people haven\u2019t used AI in the last 30 days.</span></li>'
+          + '<li><span>' + (one * 2 > oc.length ? 'Most' : 'Some') + ' people at Occasional (<b>' + one + '</b> of <b>' + oc.length + '</b>) use only one tool.</span></li>';
       })();
       function options(k) {
         var o = []; rows().forEach(function (x) { vals(k, x.r).forEach(function (v) { if (o.indexOf(v) < 0) o.push(v); }); });
@@ -4076,7 +4096,7 @@
       '<section data-pane="security"><h3>Security</h3>' +
         '<div class="ac-row"><b>Password</b><div><div class="ac-val">\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022</div><span class="ac-note" hidden>Changing the password is not set up in this prototype.</span></div><button type="button" class="ac-btn" data-act="password">Update password</button></div>' +
         '<div class="ac-row"><b>Active devices</b><div><div class="ac-val">Windows<span class="ac-tag">This device</span></div><span class="ac-note">Chrome<br>Bengaluru, India<br>Active now</span></div><span></span></div>' +
-        '<div class="ac-row"><b>Delete account</b><div><span class="ac-note" hidden style="line-height:30px;margin:0">Deleting an account is not set up in this prototype.</span></div><button type="button" class="ac-btn ac-btn--bad" data-act="delete">Delete account</button></div>' +
+        '<div class="ac-row"><b>Delete account</b><div><div class="ac-val" style="line-height:1.5;padding-top:5px">Only your super admin can remove your account.</div><span class="ac-note" hidden >Sending a request is not set up in this prototype.</span></div><button type="button" class="ac-btn" data-act="delete">Request removal</button></div>' +
       '</section>' +
     '</div><button type="button" class="ac-x" aria-label="Close">' + svg('<path d="M6 6l12 12M18 6 6 18"/>') + '</button></div>';
   document.body.appendChild(scrim);
