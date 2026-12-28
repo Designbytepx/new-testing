@@ -1915,7 +1915,7 @@
             <div class="cm__head"><div><h2 id="og-title">Finish setting up your company</h2><p class="og-sub" id="og-count"></p></div><button type="button" class="dbtn" id="og-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
             <h3 class="og-h3">Left to do</h3><ul class="og-steps" id="og-left"></ul>
             <button type="button" class="og-more" id="og-more" aria-expanded="false" aria-controls="og-done"></button><ul class="og-steps" id="og-done" hidden></ul>
-            <div class="cm__foot og-foot"><button type="button" class="tbtn" id="og-reset">Reset</button><button type="button" class="tbtn" id="og-close">Close</button></div>
+            <div class="cm__foot og-foot"><button type="button" class="tbtn" id="og-close">Close</button><button type="button" class="tbtn" id="og-reset">Reset</button></div>
           </div>
           <div id="og-confirm" hidden>
             <h2>Reset company setup?</h2>
@@ -5928,5 +5928,9 @@ var pa = s.val(idx[n - 2]), pb = s.val(idx[n - 1]), dl = pb - pa; tip.innerHTML 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
 })();
 </script>
+<style>
+/* Popups and side panels: Cancel sits in the far left corner */
+:is(.cm__foot, .dp__foot, .ck-foot, .cm-foot, .oc-foot, .exd__foot, .dw-foot, .rd__foot) > button:first-child:not(:only-child) { margin-right: auto !important; }
+</style>
 </body>
 </html>

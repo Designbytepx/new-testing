@@ -1392,5 +1392,9 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
 })();
 </script>
+<style>
+/* Popups and side panels: Cancel sits in the far left corner */
+:is(.cm__foot, .dp__foot, .ck-foot, .cm-foot, .oc-foot, .exd__foot, .dw-foot, .rd__foot) > button:first-child:not(:only-child) { margin-right: auto !important; }
+</style>
 </body>
 </html>
